@@ -1,0 +1,11 @@
+data/
+results/
+docs/
+tests/
+scripts/
+demo_site/
+browser_demo/
+**/__pycache__/
+*.sqlite3
+.venv/
+models/*.joblib

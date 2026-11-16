@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant W as Flask web app
+    participant A as PhishoraAnalyzer
+    participant F as Feature extractor
+    participant M as URL model
+    participant I as Investigator
+    participant S as Target website
+    participant R as Risk engine
+    participant D as SQLite history
+    U->>W: POST / (url, mode)
+    W->>A: analyze(url, mode)
+    A->>F: extract_features(url)
+    F-->>A: 40-feature vector
+    A->>M: predict_proba + TreeSHAP
+    M-->>A: P(url), top reasons
+    alt P(url) >= tau or mode = always
+        A->>I: investigate(url)
+        I->>S: GET (manual redirects, no JS)
+        S-->>I: HTML
+        I-->>A: page features, indicators, forms
+        A->>A: P(page) from page model
+    end
+    A->>R: fuse(P(url), P(page), indicators)
+    R-->>A: score, verdict, rule reasons
+    A-->>W: result dictionary
+    W->>D: save_scan(result)
+    W-->>U: verdict page with explanation

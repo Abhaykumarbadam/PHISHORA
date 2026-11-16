@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{% if result %}{{ result.verdict }} - {% endif %}Phishora AI{% endblock %}
+{% block content %}
+<h1>Is this link safe to open?</h1>
+<p class="lede">Paste a link from an e-mail, SMS or chat. Phishora checks the address first and, when it looks risky, inspects the page without logging in or submitting anything.</p>
+
+<form class="check" method="post" action="{{ url_for('index') }}">
+  <label for="url">Link to check</label>
+  <div class="row">
+    <input type="text" id="url" name="url" value="{{ raw }}" placeholder="https://example.com/login" autocomplete="off" spellcheck="false" required>
+    <button type="submit">Check link</button>
+  </div>
+  <div class="opts" role="radiogroup" aria-label="Page inspection">
+    <label><input type="radio" name="deep" value="auto" checked> Inspect the page only if the address looks risky</label>
+    <label><input type="radio" name="deep" value="always"> Always inspect the page</label>
+    <label><input type="radio" name="deep" value="never"> Address only</label>
+  </div>
+</form>
+
+{% if error %}<div class="error" role="alert"><b>This link can't be checked.</b> {{ error }}</div>{% endif %}
+
+{% if result %}
+<section class="verdict v-{{ result.verdict }}" aria-live="polite">
+  <div class="head">
+    <div class="word">{{ result.verdict }}</div>
+    <div class="score"><b>{{ '%.0f'|format(result.score) }}</b><span> / 100 risk</span></div>
+    <div class="sub">
+      {% if result.verdict == 'Phishing' %}Do not open this link or enter any information on it.
+      {% elif result.verdict == 'Suspicious' %}Treat this link with caution and verify it through an official channel.
+      {% else %}No significant warning signs were found.{% endif %}
+    </div>
+  </div>
+  <div class="scale" aria-hidden="true">
+    <div class="bar">
+      <i style="width:{{ safe_upper }}%;background:var(--safe)"></i>
+      <i style="width:{{ phish_lower - safe_upper }}%;background:var(--warn)"></i>
+      <i style="width:{{ 100 - phish_lower }}%;background:var(--bad)"></i>
+    </div>
+    <div class="marker" style="left:{{ result.score }}%"></div>
+    <div class="ticks"><span>0 Safe</span><span>{{ safe_upper|int }}</span><span>{{ phish_lower|int }}</span><span>Phishing 100</span></div>
+  </div>
+  <div class="dissect">
+    <p>Where this link really goes</p>
+    <div class="url">{% for kind, text in parts %}<span class="seg-{{ kind }}">{{ text }}</span>{% endfor %}</div>
+    {% for kind, text in parts if kind == 'domain' %}
+    <div class="real">The site that controls this page is <code>{{ text }}</code>.</div>
+    {% endfor %}
+  </div>
+</section>
+
+{% for n in result.notes %}<div class="note">{{ n }}</div>{% endfor %}
+
+<h2>Why Phishora reached this result</h2>
+<ul class="reasons">
+  {% for r in result.rule_reasons %}<li class="rule"><span class="src">page inspection</span>{{ r }}</li>{% endfor %}
+  {% for r in result.url_reasons %}
+  <li class="{{ 'up' if r.contribution > 0 else 'down' }}"><span class="src">address · {{ r.direction }} risk</span>{{ r.text }}</li>
+  {% endfor %}
+  {% for r in result.page_reasons %}
+  <li class="{{ 'up' if r.contribution > 0 else 'down' }}"><span class="src">page · {{ r.direction }} risk</span>{{ r.text }}</li>
+  {% endfor %}
+</ul>
+{% if not result.rule_reasons and not result.url_reasons and not result.page_reasons %}<p class="empty">No individual factor stood out.</p>{% endif %}
+
+<h2>Details</h2>
+<table class="kv">
+  <tr><th>Checked address</th><td class="mono">{{ result.url }}</td></tr>
+  <tr><th>Address model (Stage 1)</th><td>{{ '%.1f'|format(result.p_url * 100) }}% likely phishing · {{ result.model_label or result.model }} · {{ result.stage1_ms }} ms</td></tr>
+  <tr><th>Page inspection (Stage 2)</th><td>
+    {% if not result.stage2_run %}Not needed
+    {% elif not result.stage2_fetched %}Page could not be fetched
+    {% elif result.p_page is none %}Page content not used (see note above)
+    {% else %}{{ '%.1f'|format(result.p_page * 100) }}% likely phishing · {{ '%.0f'|format(result.page.elapsed_ms) }} ms{% endif %}</td></tr>
+  <tr><th>Warning-rule points</th><td>{{ result.rule_points }}</td></tr>
+  <tr><th>Total time</th><td>{{ result.total_ms }} ms</td></tr>
+  {% if result.page and result.page.fetched %}
+  <tr><th>Final page address</th><td class="mono">{{ result.page.final_url }}</td></tr>
+  <tr><th>Page title</th><td>{{ result.page.title or '(none)' }}</td></tr>
+  <tr><th>Redirects followed</th><td>{{ result.page.redirect_chain|length - 1 }}</td></tr>
+  {% endif %}
+</table>
+
+{% if result.page and result.page.forms %}
+<h2>Forms found on the page</h2>
+<table class="list">
+  <tr><th>Sends data to</th><th>Method</th><th>Password field</th><th>Other domain</th></tr>
+  {% for f in result.page.forms %}
+  <tr><td class="mono">{{ f.action }}</td><td>{{ f.method|upper }}</td><td>{{ 'Yes' if f.has_password else 'No' }}</td><td>{{ 'Yes' if f.external else 'No' }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<details>
+  <summary>All address features</summary>
+  <table class="kv" style="margin-top:10px">
+    {% for k, v in result.url_features.items() %}<tr><th class="mono">{{ k }}</th><td>{{ '%.3g'|format(v) }}</td></tr>{% endfor %}
+  </table>
+</details>
+{% endif %}
+{% endblock %}

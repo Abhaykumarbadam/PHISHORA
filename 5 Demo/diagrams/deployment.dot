@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=LR, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.35, ranksep=0.6]; node [fontname="DejaVu Sans", fontsize=10, shape=box3d, style=filled, fillcolor="#eef2f8"]; edge [fontname="DejaVu Sans", fontsize=8.5];
+  b [label="Client device\n«web browser»"];
+  srv [label="Phishora server\n«Docker container / Python 3.10+»\n- gunicorn + Flask app\n- phishora package\n- models/*.json\n- SQLite history\nPHISHORA_PUBLIC=1 on the Internet"];
+  st [label="Static host\n«browser demo»\nindex.html, phishora-core.js,\nmodel.json (Stage 1 in JavaScript)"];
+  inet [label="Internet\n«target websites»"];
+  lab [label="Optional test lab\n«lab_server.py»\nsynthetic pages (local only)"];
+  b -> srv [label="HTTPS"]; b -> st [label="HTTPS (files only)"]; srv -> inet [label="HTTP(S) GET\n(Stage 2 only)"]; srv -> lab [style=dashed, label="host mapping\n(local mode)"];
+}

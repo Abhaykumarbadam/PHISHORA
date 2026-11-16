@@ -1,0 +1,8 @@
+{
+  "chosen_model": "xgb",
+  "params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.1
+  }
+}

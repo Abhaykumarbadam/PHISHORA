@@ -1,0 +1,14 @@
+digraph G { graph [rankdir=TB, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.4, ranksep=0.6]; node [shape=record, fontname="DejaVu Sans", fontsize=9.5, style=filled, fillcolor="#ffffff", color="#1b2a41"]; edge [fontname="DejaVu Sans", fontsize=8, color="#1b2a41"];
+  A [label="{PhishoraAnalyzer|url_model\lurl_model_name : str\lurl_features : list\lpage_model\lescalation : float\l|stage1(url) : dict\lstage2(url) : (dict, PageReport)\lanalyze(raw_url, deep) : dict\l}"];
+  P [label="{ParsedURL|url, scheme, host : str\lport : int\lpath, query : str\lsubdomain, domain, suffix : str\lis_ip : bool\l|registered_domain() : str\l}"];
+  F [label="{features (module)|FEATURES : list\lDEPLOY_FEATURE_NAMES : list\l|extract_features(url) : dict\lextract_batch(urls) : DataFrame\l}"];
+  R [label="{PageReport|requested_url, final_url : str\lstatus_code : int\lredirect_chain : list\lfeatures : dict\lindicators : list[Indicator]\lforms : list\l|to_dict() : dict\l}"];
+  I [label="{Indicator|code, severity, message : str\lpoints : float\l}"];
+  V [label="{investigator (module)|PAGE_FEATURE_NAMES\l|safe_fetch(url) : (str, PageReport)\lanalyse_html(html, url) : tuple\linvestigate(url) : PageReport\l}"];
+  K [label="{RiskResult|score : float\lverdict : str\lp_url, p_page : float\lstage2_run : bool\lrule_points : float\lreasons : list\l}"];
+  E [label="{risk_engine (module)|CRITICAL_FLOOR, RULE_POINTS_CAP\l|fuse(p_url, p_page, indicators, alpha) : RiskResult\lverdict_for(score) : str\l}"];
+  X [label="{explain (module)||tree_shap_xgb(model, X)\llinear_shap(pipeline, X)\ltop_reasons(names, values, contribs)\l}"];
+  D [label="{db (module)||save_scan(result) : int\lrecent(limit) : list\lget_scan(id) : dict\l}"];
+  W [label="{Flask app (webapp/app.py)||index()  scan(id)  history()\labout()  api_analyze()  health()\l}"];
+  W -> A [label="uses"]; W -> D [label="uses"]; A -> F; A -> V; A -> E; A -> X; F -> P [label="parses"]; V -> R [label="creates"]; R -> I [label="1..*", arrowhead=odiamond]; E -> K [label="returns"]; E -> I [style=dashed];
+}

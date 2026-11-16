@@ -1,0 +1,5 @@
+transformation,url_model_full_features,url_model_deployed,two_stage,fusion_always,escalation_rate
+original,0.9664,0.7722,0.994,0.9942,0.9998
+https_www,0.5358,0.7722,0.994,0.9942,0.9998
+root_only,0.428,0.7014,0.9934,0.9936,0.9998
+keyword_strip,0.9596,0.765,0.9934,0.994,0.9994

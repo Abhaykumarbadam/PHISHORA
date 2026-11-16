@@ -1,0 +1,28 @@
+{
+  "url": "http://secure-paypa1-login.xyz/signin/verify.php",
+  "verdict": "Phishing",
+  "score": 100.0,
+  "p_url": 1.0,
+  "p_page": 1.0,
+  "stage2_run": true,
+  "rule_points": 30.0,
+  "rule_reasons": [
+    "A login form sends the password to a different domain.",
+    "The page presents itself as Paypal but is hosted on secure-paypa1-login.xyz.",
+    "A password would be sent over unencrypted HTTP."
+  ],
+  "url_reasons": [
+    {
+      "feature": "suspicious_keywords",
+      "contribution": 2.926,
+      "text": "The URL contains phishing-style words (login, verify, secure, ...)"
+    },
+    {
+      "feature": "suspicious_extension",
+      "contribution": 1.987,
+      "text": "The URL points directly to a script or executable file"
+    }
+  ],
+  "stage1_ms": 5.68,
+  "total_ms": 10.6
+}

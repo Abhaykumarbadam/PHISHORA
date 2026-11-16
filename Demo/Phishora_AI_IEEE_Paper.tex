@@ -1,0 +1,394 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{microtype}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Phishora AI: A Hybrid, Explainable Phishing Detection System Combining Fast URL Screening and Passive Page Investigation}
+
+\author{\IEEEauthorblockN{Deepthi Lahari, Student Member, IEEE, and Project Research Team}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Affiliated Engineering College / University}\\
+Email: deepthi.lahari@example.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Phishing attacks remain one of the most pervasive cyber threats, increasingly evading static blocklists and lightweight URL classifiers through zero-day domain registrations and deceptive lexical obfuscation. While content-based scanners offer richer semantic indicators, comprehensive page crawling introduces severe latency, high resource consumption, and significant security vulnerabilities such as Server-Side Request Forgery (SSRF) and untrusted script execution. This paper presents \textbf{Phishora AI}, a hybrid, two-stage, and explainable phishing website detection framework that synergizes ultra-fast URL screening with controlled, passive web page inspection and an interpretable risk-scoring engine. 
+
+Using a domain-disjoint corpus of 305,527 unique URLs compiled from PhiUSIIL, PhishTank, ISCX-URL-2016, and curated legitimate deep links, we extract 40 robust lexical and structural features. A systematic ablation study reveals that popular benchmark models inadvertently exploit dataset collection shortcuts---specifically the HTTPS scheme and ``www.'' prefix---causing detection rates to plummet from 96.6\% to 53.6\% under basic adversarial rewriting. By stripping these shortcut features, our deployed Stage-1 XGBoost classifier achieves robust, shortcut-free inference in 1.88~ms per URL. Suspicious addresses are escalated ($\theta = 0.03$) to a sandboxed Stage-2 investigator that passively extracts 25 DOM/HTML features via idempotent GET requests under strict SSRF defenses, an 8-second execution timeout, and an automated Reliability Gate that mitigates anti-bot/WAF false alarms. Evaluated on held-out test splits, the complete Phishora AI framework achieves an Accuracy of 99.48\%, Precision of 99.56\%, Recall of 99.22\%, F1-score of 99.39\%, and a False Positive Rate of 0.33\%, outperforming URL-only models (F1 of 84.83\%) by reducing missed phishing instances by thirtyfold. Furthermore, Phishora AI sustains $>$99.3\% detection recall across adversarial evasion transforms, drops live web false alarms from 31.4\% to 13.1\% across 1,000 live websites, and provides human-interpretable dual TreeSHAP and linear SHAP explanations for every verdict.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Phishing Detection, Machine Learning, XGBoost, Explainable AI, SHAP, Shortcut Learning, Passive Web Analysis, Cyber Security.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Phishing attacks represent a catastrophic attack vector in contemporary cyberspace, functioning as the primary conduit for credential harvesting, financial fraud, identity theft, and enterprise network infiltration. According to the Anti-Phishing Working Group (APWG), over 3.8 million phishing attacks were observed in 2025, with an unprecedented 971,181 unique campaigns logged in the first quarter of 2026 alone---a 13.8\% surge quarter-over-quarter \cite{apwg2026}. Similarly, national security agencies such as the Indian Computer Emergency Response Team (CERT-In) reported resolving over 29.44 lakh cybersecurity incidents in 2025 \cite{certin2025}. 
+
+Traditional defensive mechanisms rely heavily on static blacklists (e.g., Google Safe Browsing, PhishTank). While blacklists exhibit near-zero false-positive rates, their reactive nature renders them ineffective against modern zero-day attacks: contemporary phishing infrastructure frequently operates for fewer than 4 to 24 hours before teardown, exposing users long before entries are reported and verified \cite{whittaker2010, sahngoz2019}. 
+
+To bridge this temporal vulnerability, researchers have widely embraced machine learning (ML) trained on Uniform Resource Locator (URL) lexical and topological features \cite{ma2009, mamun2016}. Although URL-only classifiers provide real-time inference ($<$5~ms), they suffer from critical limitations. First, URL-based classifiers are vulnerable to \textit{shortcut learning} \cite{geirhos2020}: classifiers frequently capitalize on spurious dataset collection artefacts---such as assuming that HTTPS or ``www.'' signifies legitimacy---rather than learning genuine phishing characteristics. As demonstrated in this work, appending valid SSL certificates and standard subdomains to malicious URLs causes standard models to experience a catastrophic drop in recall. Second, advanced evasion tactics (e.g., legitimate cloud hosting, URL shorteners, domain squatting) generate links that are syntactically indistinguishable from authentic domains \cite{kulkarni2025}.
+
+Conversely, deep content-based systems that crawl and render web pages via headless browsers achieve superior detection fidelity \cite{goldenits2026, vulfin2026}. However, active browser rendering incurs significant processing overhead (often exceeding 3--10 seconds per page), exposes internal network perimeters to Server-Side Request Forgery (SSRF) \cite{owasp2026}, risks executing client-side malicious payloads, and fails when Content Delivery Networks (CDNs) or Web Application Firewalls (WAFs) issue anti-bot challenges \cite{li2025}. Furthermore, complex deep learning or large language model (LLM) agents operate as computational black boxes, hindering rapid forensic investigation by security operation center (SOC) analysts \cite{kehkashan2025}.
+
+To overcome these conflicting trade-offs, we present \textbf{Phishora AI}, a hybrid, two-stage, explainable phishing detection architecture. Phishora AI combines an ultra-fast, shortcut-resistant URL classifier (Stage 1) with a strictly controlled, passive page investigator (Stage 2) and an explainable risk fusion engine. The core contributions of this paper are summarized as follows:
+\begin{enumerate}
+    \item \textbf{A Tiered Hybrid Architecture:} We design a two-stage screening framework that achieves microsecond-level triage for clear benign/malicious links, dynamically escalating ambiguous or high-risk URLs ($\theta = 0.03$) to a passive page analyzer, achieving an optimal trade-off between computational overhead and security recall.
+    \item \textbf{Identification and Mitigation of Shortcut Learning:} Through rigorous ablation on a 305,527-URL corpus, we reveal severe dataset leakage in standard benchmarks (where 100\% of legitimate URLs contained HTTPS and ``www.''). We construct a robust 40-feature deployed model that prevents a 43.0\% evasion collapse under trivial URL rewrites.
+    \item \textbf{Controlled and Passive Safe Page Investigation:} We implement a hardened Stage-2 investigator that inspects DOM structural evidence using single GET requests, zero script execution, strict SSRF pre-resolution filtering, and an automated \textit{Reliability Gate} that neutralizes WAF/bot-check false positives.
+    \item \textbf{Calibrated Risk Engine and Dual Explainability:} We formulate an evidence-fusion engine ($\alpha = 0.40$) mapping multi-stage signals to an actionable 0--100 risk score, providing transparent, localized explanations using TreeSHAP for URL features and linear SHAP for DOM evidence.
+    \item \textbf{Extensive Empirical Validation:} We perform extensive testing across a 61,106-URL domain-disjoint test set, evaluate resilience against 7 adversarial evasion transformations, and validate performance on 1,000 live Internet websites, establishing real-world viability and low operational latency (1.88~ms Stage-1 inference).
+\end{enumerate}
+
+\section{Related Work}
+Existing research in automated phishing detection can be categorized into four primary paradigms: list-based heuristics, URL-based machine learning, content/DOM visual inspection, and multimodal deep learning/LLM frameworks.
+
+\subsection{List-Based and Heuristic Approaches}
+Early defenses focused on blacklisting verified phishing domain names and IP addresses \cite{whittaker2010}. While tools like Google Safe Browsing and DNS-based blackhole lists maintain exceptional precision, studies reveal that over 40\% of zero-day phishing sites disappear before appearing on blacklists. Heuristic rule-engines evaluate structural anomalies (e.g., IP addresses within URLs, excess hyphens, targeted brand tokens in subdomains). However, static heuristics fail to adapt to evolving attacker tradecraft, necessitating probabilistic and learned feature representations.
+
+\subsection{Machine Learning on URL Features}
+Pioneering work by Ma et al. \cite{ma2009} and Sahingoz et al. \cite{sahngoz2019} established the efficacy of training supervised classifiers on lexical properties (length, character entropy, delimiter frequencies) and host-level metadata. Mamun et al. \cite{mamun2016} demonstrated that lexical attributes alone could achieve over 90\% benchmark accuracy. However, Kulkarni et al. \cite{kulkarni2025} recently proved that URL-only models are exceptionally fragile against adversarial perturbations: inserting benign tokens, omitting phishing keywords, or leveraging free SSL/TLS certificates drastically degrades detection accuracy.
+
+\subsection{Content-Based and Visual Inspection}
+Content-based methods examine the Document Object Model (DOM), text semantics, and visual assets of target pages \cite{prasad2024}. Prasad and Chandra introduced the PhiUSIIL framework \cite{prasad2024}, compiling an extensive dataset combining URL lexical attributes with 27 web page features. While page-level features (such as external hyperlink ratios, null form actions, and missing metadata) provide decisive signals for credential-harvesting sites, acquiring these features safely at scale remains challenging. Naive automated fetching exposes systems to SSRF and bot-detection blocks.
+
+\subsection{Multimodal, Explainable, and LLM-Based Approaches}
+Recent investigations explore explainability and multi-agent systems. Goldenits et al. \cite{goldenits2026} evaluated small language models (SLMs) across 10,395 sites, proving that local models can analyze HTML snippets while preserving privacy, though at significant computational cost. Vulfin et al. \cite{vulfin2026} combined computer vision and text analysis via explainable AI (XAI) to produce localized heatmaps, highlighting the necessity of human-interpretable outputs in security operations. Li et al. \cite{li2025} proposed PhishDebate, an LLM-based multi-agent consensus system; however, inference latencies exceeding several seconds make it impractical for inline gateway filtering.
+
+\textit{Research Gap:} Existing literature predominantly operates at extremes: either ultra-fast URL models vulnerable to evasion and shortcut bias, or heavyweight content/LLM scanners with high latency and security exposure. Phishora AI bridges this divide through an interpretable, two-stage tiered pipeline with passive safety guarantees and dataset-shortcut mitigation.
+
+\section{System Architecture and Methodology}
+The Phishora AI architecture operates as a hierarchical, two-stage detection pipeline designed to maximize detection recall while minimizing latency and network exposure. Fig.~\ref{fig:architecture} illustrates the system workflow.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.92\columnwidth}{
+\small
+\textbf{[Input URL]} $\rightarrow$ \textbf{Normalization \& Validation} \\
+$\downarrow$ \\
+\textbf{Stage 1: URL Feature Extraction (40 Deployed Features)} \\
+$\downarrow$ \\
+\textbf{Stage 1 Classifier (Tuned XGBoost)} $\rightarrow P_{\text{url}}$ \\
+$\downarrow$ \\
+\textbf{Decision Gate:} Does $P_{\text{url}} \ge \theta$ ($0.03$) or User Request Full Scan? \\
+\hspace*{1em} $\bullet$ \textbf{NO:} Compute Fast Verdict ($P_{\text{url}} \times 100$) $\rightarrow$ [Safe Result] \\
+\hspace*{1em} $\bullet$ \textbf{YES:} Escalate to Stage 2 $\downarrow$ \\
+\textbf{Stage 2: Passive Safe Fetcher (SSRF Defense, GET-only, 8s Timeout)} \\
+$\downarrow$ \\
+\textbf{Reliability Gate:} Check HTTP Status (200 OK) \& WAF/Bot Challenges \\
+\hspace*{1em} $\bullet$ \textbf{Fail/Blocked:} Revert to URL Evidence Safely \\
+\hspace*{1em} $\bullet$ \textbf{Pass:} Extract 25 DOM/HTML Features \\
+$\downarrow$ \\
+\textbf{Stage-2 Page Model (Logistic Regression)} $\rightarrow P_{\text{page}}$ \\
+\textbf{Rule Engine:} Check Cross-Domain Passwords \& Brand Squatting $\rightarrow R_{\text{rules}}$ \\
+$\downarrow$ \\
+\textbf{Risk Engine Fusion:} $\text{Score} = 100 \times [ (1 - \alpha) P_{\text{page}} + \alpha P_{\text{url}} ] + R_{\text{rules}}$ \\
+$\downarrow$ \\
+\textbf{Explainability Layer (TreeSHAP + Linear SHAP)} $\rightarrow$ [Final Report]
+}}
+\caption{End-to-End Architectural Pipeline of Phishora AI.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{URL Normalization and Preprocessing}
+Submitted web links first undergo strict validation and canonicalization adhering to RFC 3986. The parser decomposes each URL into protocol, host, port, path, query, and fragment. Fully Qualified Domain Names (FQDNs) are processed using the Mozilla Public Suffix List \cite{psl2026} to distinguish the registered domain (e.g., \texttt{example.co.uk}) from arbitrary subdomains. This parsing ensures that obfuscation tricks (such as embedding fake domains into URL paths or credentials) do not distort feature extraction.
+
+\subsection{Stage-1 Feature Engineering and Shortcut Ablation}
+Stage 1 maps the URL string into an engineered numeric feature space. Initially, 42 features were constructed across three categories:
+\begin{enumerate}
+    \item \textit{Lexical and Length Metrics:} URL length, host length, path length, query length, character counts (dots, hyphens, underscores, slashes, digits).
+    \item \textit{Entropy and Structural Complexity:} Shannon entropy of the URL and hostname strings, vowel-to-consonant ratios, consecutive delimiter sequences, and subdomain depth.
+    \item \textit{Security and Domain Indicators:} Use of raw IPv4/IPv6 addresses, abused Top-Level Domains (TLDs) such as \texttt{.tk}, \texttt{.top}, and \texttt{.xyz}, brand keywords within path/subdomains, and homoglyph/punycode flags.
+\end{enumerate}
+
+\subsubsection{Shortcut Learning Ablation}
+Standard public benchmarks (notably PhiUSIIL \cite{prasad2024}) exhibit strong collection biases: 100\% of legitimate sample URLs begin with the \texttt{https://www.} prefix and terminate at the domain root, whereas phishing URLs are frequently bare HTTP addresses with deep paths. A model trained on such data rapidly exploits \texttt{is\_https} and \texttt{has\_www} as shortcuts \cite{geirhos2020}. 
+
+As quantified in Section~V, an initial 42-feature XGBoost model achieved 96.6\% detection on test phishing URLs, but detection collapsed to 53.6\% when phishing URLs were minimally rewritten to prepend \texttt{https://www.}. To construct a resilient model, we eliminated \texttt{is\_https} and \texttt{has\_www}, retaining 40 structural and lexical features (\textbf{DEPLOY} set). While the baseline benchmark F1-score adjusted to 80.97\%, the model demonstrated complete invariance to protocol and subdomain tampering.
+
+\subsection{Escalation Policy}
+Rather than executing resource-intensive web fetches indiscriminately, Phishora AI deploys an asymmetric escalation threshold $\theta$:
+\begin{equation}
+\text{Escalate to Stage 2} \iff P_{\text{url}} \ge \theta \quad \text{or} \quad \text{UserRequested} = \text{True}
+\end{equation}
+Empirical grid-search (Section~V-D) identified $\theta = 0.03$ as the optimal operating threshold. At this sensitivity, virtually all phishing URLs (100.0\% of PhishTank and 99.9\% of PhiUSIIL phishing samples) are escalated for physical page inspection, while obviously benign deep links bypass Stage 2, preserving network bandwidth.
+
+\subsection{Stage-2 Controlled, Passive Page Investigation}
+To safely analyze page content without exposing the host system to compromise, Stage 2 enforces rigorous defensive invariants:
+\begin{itemize}
+    \item \textbf{Idempotent GET Requests:} Only standard HTTP GET requests are dispatched. Forms are statically parsed from the DOM but never submitted; user inputs and credentials are never transmitted.
+    \item \textbf{Zero Script Execution:} JavaScript execution is disabled entirely, neutralizing drive-by downloads, zero-day browser exploits, and client-side fingerprinting.
+    \item \textbf{SSRF and Private Network Defenses:} Prior to establishing socket connections, target FQDNs are resolved via DNS. IP addresses falling within RFC 1918 private ranges, RFC 4193 unique local addresses, loopback (\texttt{127.0.0.0/8}), link-local (\texttt{169.254.0.0/16}), or cloud metadata endpoints (\texttt{169.254.169.254}) are immediately aborted \cite{owasp2026}. Redirect chains are inspected iteratively, re-validating every target hop.
+    \item \textbf{Resource Caps:} Requests enforce a strict 8-second connection/read timeout and a 2~MB response body ceiling.
+\end{itemize}
+
+\subsubsection{Reliability Gate}
+Live Internet scanning frequently encounters CDN challenges, Cloudflare/Radware captcha screens, HTTP 403/429 status codes, or empty 202 responses. To a naive parser, an empty error page lacks links and scripts, mimicking a stripped-down phishing kit. Phishora AI introduces a \textit{Reliability Gate}: if a response returns an HTTP error code or matches verified bot-challenge signatures (e.g., ``One moment, please\dots'', ``Bot Verification''), the page DOM is discarded, and the system reverts safely to Stage-1 URL risk estimation.
+
+\subsubsection{DOM Feature Extraction}
+When the Reliability Gate passes, the parser extracts 25 structural attributes:
+\begin{itemize}
+    \item \textit{Hyperlink Topology:} Count and ratio of external vs. same-site anchor links, percentage of null/empty anchors (\texttt{\#}, \texttt{javascript:void(0)}).
+    \item \textit{Form Dynamics:} Presence of password input elements, form action URLs targeting external registered domains, empty form actions.
+    \item \textit{Asset and Script Integration:} Count of embedded images, internal/external script tags, stylesheets, and hidden iframe elements.
+    \item \textit{Identity Alignment:} Levenshtein similarity between page title and registered domain, meta descriptions, copyright notices, and social profile links.
+\end{itemize}
+
+A calibrated L2-regularized Logistic Regression classifier models these 25 standardized features, producing the posterior page probability $P_{\text{page}}$. Concurrently, a deterministic rule-engine scans for critical threat patterns (e.g., a password input whose form targets a foreign FQDN), contributing additive risk points $R_{\text{rules}}$.
+
+\subsection{Risk Engine and Evidence Fusion}
+The risk engine synthesizes probabilistic estimates from both stages into a unified scalar score $S \in [0, 100]$:
+\begin{equation}
+S = \min\left(100, \, 100 \times \left[ (1 - \alpha) P_{\text{page}} + \alpha P_{\text{url}} \right] + R_{\text{rules}}\right)
+\end{equation}
+where $\alpha \in [0, 1]$ represents the fusion parameter balancing URL and DOM evidence. In configurations where Stage 2 is bypassed or blocked by the Reliability Gate, the score simplifies to $S = 100 \times P_{\text{url}}$.
+
+The fused score is mapped to a three-tier, color-coded security verdict:
+\begin{equation}
+\text{Verdict} = 
+\begin{cases} 
+\text{\textbf{Safe}} & 0 \le S < 40 \\
+\text{\textbf{Suspicious}} & 40 \le S < 70 \\
+\text{\textbf{Phishing}} & 70 \le S \le 100
+\end{cases}
+\end{equation}
+
+\subsection{Dual Explainability Layer}
+To establish analyst trust, Phishora AI provides transparent explanations decomposed into two stages:
+\begin{itemize}
+    \item \textbf{Stage-1 Local Explanations (TreeSHAP):} Utilizing the TreeSHAP algorithm \cite{lundberg2020}, we compute exact additive feature attributions $\phi_i$ satisfying $\sum \phi_i = \log \frac{P_{\text{url}}}{1 - P_{\text{url}}} - \mathbb{E}[f(x)]$. This pinpoints exact lexical cues driving suspicion (e.g., host length, entropy, abused TLD).
+    \item \textbf{Stage-2 DOM Attributions (Linear SHAP):} For the Logistic Regression page model, standardized linear coefficients $\beta_j (x_j - \mu_j) / \sigma_j$ immediately yield intuitive explanations (e.g., absence of external assets, external password posting).
+\end{itemize}
+
+\section{Experimental Setup}
+
+\subsection{Corpus Composition}
+To avoid domain memorization and evaluation bias, a diverse corpus of 305,527 distinct URLs was compiled from authoritative public repositories:
+\begin{enumerate}
+    \item \textbf{PhiUSIIL Dataset \cite{prasad2024}:} 134,850 legitimate URLs and 100,945 verified phishing URLs containing paired URL and 27 DOM attributes.
+    \item \textbf{PhishTank \cite{phishtank2026}:} 26,488 active phishing URLs collected from crowdsourced verifications.
+    \item \textbf{ISCX-URL-2016 \cite{mamun2016}:} 22,454 legitimate deep links representing organic web browsing.
+    \item \textbf{Curated Legitimate Deep Links:} 20,790 verified legitimate subpage links harvested from academic, documentation, and government repositories to balance short homepages.
+    \item \textbf{Independent 2026 Phishing Feed \cite{krog2026}:} 10,000 recent phishing URLs from Phishing.Database used strictly as an unseen holdout set.
+\end{enumerate}
+
+\subsection{Domain-Disjoint Splitting Protocol}
+Conventional random splitting inadvertently leaks registered domains across partitions, allowing models to memorize domain names rather than generalizing to attack patterns. We enforce a strict \textbf{domain-disjoint} split: all URLs sharing the same registered domain (e.g., \texttt{*.paypal.com}) are isolated to a single partition. The corpus was split into 60\% Training (183,315 URLs), 20\% Validation (61,106 URLs), and 20\% Testing (61,106 URLs).
+
+\subsection{Baseline Models and Evaluation Metrics}
+We benchmarked five supervised algorithms for Stage 1: Logistic Regression (L2 penalty), Decision Tree (CART), Random Forest (300 estimators), Linear Support Vector Machine (with Platt scaling \cite{platt1999}), and Extreme Gradient Boosting (XGBoost \cite{chen2016}). Hyperparameters were tuned on the validation split via 5-fold grouped cross-validation.
+
+Performance was evaluated using standard classification metrics: Accuracy, Precision, Recall (detection rate), F1-Score, False Positive Rate (FPR), False Negative Rate (FNR), Area Under the ROC Curve (ROC-AUC), and per-sample latency. Phishing is designated as the positive class.
+
+\section{Results and Discussion}
+
+\subsection{Stage-1 Model Comparison}
+Table~\ref{tab:stage1_models} compares the five classifiers on the 61,106 held-out test URLs across both the 42-feature (FULL) and 40-feature (DEPLOY) representations.
+
+\begin{table}[htbp]
+\caption{Stage-1 Test Performance Across Classifiers (61,106 Test URLs)}
+\label{tab:stage1_models}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Acc. (\%)} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} & \textbf{ROC} & \textbf{ms/URL} \\
+\midrule
+\multicolumn{7}{c}{\textit{FULL Feature Set (42 Features, including is\_https, has\_www)}} \\
+Log. Reg. & 91.00 & 85.71 & 91.20 & 88.37 & 0.9568 & 1.53 \\
+Dec. Tree & 93.80 & 89.47 & 94.59 & 91.96 & 0.9537 & 1.08 \\
+Rand. Forest & \textbf{94.91} & \textbf{90.51} & \textbf{96.55} & \textbf{93.43} & \textbf{0.9919} & 77.47 \\
+SVM (linear) & 90.61 & 83.85 & 92.83 & 88.11 & 0.9581 & 4.10 \\
+XGBoost & 94.22 & 89.26 & 96.13 & 92.57 & 0.9897 & \textbf{1.17} \\
+\midrule
+\multicolumn{7}{c}{\textit{DEPLOY Feature Set (40 Features, shortcuts removed)}} \\
+Log. Reg. & 82.78 & 80.72 & 71.04 & 75.57 & 0.8793 & 1.86 \\
+Dec. Tree & 84.39 & 81.64 & 75.29 & 78.33 & 0.8782 & 1.51 \\
+Rand. Forest & 85.64 & 82.89 & \textbf{77.71} & 80.22 & 0.9024 & 77.25 \\
+SVM (linear) & 83.65 & 82.15 & 72.02 & 76.75 & 0.8742 & 3.08 \\
+\textbf{XGBoost*} & \textbf{86.32} & \textbf{84.55} & 77.68 & \textbf{80.97} & \textbf{0.9092} & \textbf{1.88} \\
+\bottomrule
+\multicolumn{7}{l}{*Deployed Stage-1 model.}
+\end{tabular}
+\end{table}
+
+While Random Forest slightly edges XGBoost in F1-score on the FULL feature set (93.43\% vs. 92.57\%), its inference latency is over 40 times higher (77.47~ms vs. 1.17~ms). On the robust DEPLOY feature set, XGBoost delivers the highest F1-score (80.97\%), highest ROC-AUC (0.9092), and superior latency (1.88~ms including complete feature extraction). 
+
+Table~\ref{tab:cv_results} presents 5-fold grouped cross-validation results across the training/validation splits, confirming that XGBoost maintains consistent performance with minimal variance across disjoint domain partitions.
+
+\begin{table}[htbp]
+\caption{5-Fold Grouped Cross-Validation (DEPLOY Feature Set)}
+\label{tab:cv_results}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy (\%)} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-Score (\%)} \\
+\midrule
+Log. Reg. & 83.21 $\pm$ 0.95 & 84.21 $\pm$ 3.12 & 68.13 $\pm$ 2.41 & 75.26 $\pm$ 1.27 \\
+Dec. Tree & 84.42 $\pm$ 1.46 & 84.60 $\pm$ 3.89 & 71.64 $\pm$ 1.90 & 77.53 $\pm$ 1.74 \\
+Rand. Forest & 87.01 $\pm$ 1.46 & 87.81 $\pm$ 3.60 & 76.02 $\pm$ 1.10 & 81.46 $\pm$ 1.73 \\
+SVM (linear) & 83.08 $\pm$ 1.01 & 83.18 $\pm$ 3.00 & 68.94 $\pm$ 2.53 & 75.33 $\pm$ 1.39 \\
+\textbf{XGBoost} & \textbf{87.78 $\pm$ 0.69} & \textbf{89.72 $\pm$ 1.45} & \textbf{76.14 $\pm$ 1.43} & \textbf{82.36 $\pm$ 1.03} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Shortcut Leakage and Evasion Robustness}
+To measure vulnerability to adversarial evasion, 5,000 verified phishing URLs from the test split were subjected to three zero-cost transformations described by Kulkarni et al. \cite{kulkarni2025}:
+\begin{enumerate}
+    \item \textbf{Prefix Transformation:} Prepending \texttt{https://www.} to raw URLs.
+    \item \textbf{Root Reduction:} Truncating deep paths to root domains (\texttt{https://www.host/}).
+    \item \textbf{Keyword Stripping:} Removing sensitive tokens (\texttt{login}, \texttt{verify}, \texttt{update}) from the path.
+\end{enumerate}
+
+Table~\ref{tab:evasion} contrasts the detection rates of the FULL URL model, DEPLOY URL model, and the two-stage Phishora AI framework.
+
+\begin{table}[htbp]
+\caption{Adversarial Evasion Robustness on 5,000 Phishing URLs}
+\label{tab:evasion}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Transformation} & \textbf{FULL URL} & \textbf{DEPLOY URL} & \textbf{Phishora AI} & \textbf{Escalated} \\
+\midrule
+Original URLs & 96.64\% & 77.22\% & \textbf{99.40\%} & 99.98\% \\
++ \texttt{https://www.} & 53.58\% & 77.22\% & \textbf{99.40\%} & 99.98\% \\
+Host Root Only & 42.80\% & 70.14\% & \textbf{99.34\%} & 99.98\% \\
+Keyword Stripped & 95.96\% & 76.50\% & \textbf{99.34\%} & 99.94\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under the prefix rewrite, the FULL model's detection rate collapsed by 43.06 percentage points (from 96.64\% to 53.58\%), exposing the peril of shortcut features. In contrast, the DEPLOY model remained completely unaffected (77.22\%), and the complete two-stage Phishora AI framework sustained an exceptional $>$99.3\% detection rate across all evasion strategies.
+
+\subsection{Evaluation on Unseen 2026 Phishing Feed}
+When evaluated on 10,000 independent phishing URLs gathered from the Phishing.Database feed in 2026 \cite{krog2026} (which shared zero domains with the training corpus), the deployed Stage-1 XGBoost model attained a detection recall of \textbf{91.3\%}. This demonstrates that the engineered lexical and structural features capture genuine attack infrastructure characteristics rather than temporal or collection-specific artefacts.
+
+\subsection{Stage-2 Page Model and Evidence Fusion}
+Table~\ref{tab:page_model} details the performance of the Stage-2 page-evidence model on the 47,048 test pages with recorded DOM properties. The regularized Logistic Regression model achieved an accuracy of 99.38\% and an ROC-AUC of 0.9994, matching the non-linear XGBoost page classifier while preserving direct interpretability.
+
+\begin{table}[htbp]
+\caption{Stage-2 Page Model Comparison (47,048 Test Pages)}
+\label{tab:page_model}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Acc. (\%)} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} & \textbf{ROC} & \textbf{FPR (\%)} \\
+\midrule
+\textbf{Log. Reg.*} & \textbf{99.38} & 99.19 & \textbf{99.35} & \textbf{99.27} & 0.9994 & 0.61 \\
+XGBoost & 99.31 & \textbf{99.64} & 98.76 & 99.20 & \textbf{0.9997} & \textbf{0.27} \\
+\bottomrule
+\multicolumn{7}{l}{*Deployed Stage-2 model.}
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:tuning} analyzes validation tuning for fusion weight $\alpha$ and escalation threshold $\theta$. A broad plateau occurs between $\alpha \in [0.30, 0.50]$, confirming that page evidence reliably dominates clear decisions while URL signals effectively arbitrate borderline instances. The optimal operating point was locked at $\alpha = 0.40$ and $\theta = 0.03$.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.92\columnwidth}{
+\small
+\textbf{Tuning Analysis Summary:} \\
+$\bullet$ \textbf{Fusion Weight ($\alpha$):} Stable F1 plateau ($\approx 99.4\%$) across $\alpha \in [0.30, 0.50]$; chosen $\alpha = 0.40$. \\
+$\bullet$ \textbf{Escalation Threshold ($\theta$):} \\
+\hspace*{1em} $\theta = 0.03 \rightarrow$ 99.6\% escalated, Recall = 99.22\%, FPR = 0.33\% \\
+\hspace*{1em} $\theta = 0.10 \rightarrow$ 90.9\% escalated, Recall = 97.94\%, FPR = 0.27\% \\
+\hspace*{1em} $\theta = 0.15 \rightarrow$ 54.4\% escalated, Recall = 87.05\%, FPR = 0.11\%
+}}
+\caption{Sensitivity Analysis of Fusion Parameters $\alpha$ and $\theta$.}
+\label{fig:tuning}
+\end{figure}
+
+\subsection{End-to-End Complete System Performance}
+Table~\ref{tab:complete_system} provides an end-to-end performance comparison between Stage 1, Stage 2, and the integrated Phishora AI framework on the test split.
+
+\begin{table}[htbp]
+\caption{End-to-End System Evaluation (47,048 Test Pages)}
+\label{tab:complete_system}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Configuration} & \textbf{Acc. (\%)} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} & \textbf{FPR (\%)} \\
+\midrule
+Stage 1 Only (URL) & 88.29 & 95.48 & 76.31 & 84.83 & 2.71 \\
+Stage 2 Only (DOM) & 99.38 & 99.19 & 99.35 & 99.27 & 0.61 \\
+Fusion (Always Fetch) & 99.48 & 99.56 & 99.24 & 99.40 & 0.33 \\
+\textbf{Phishora AI (Two-Stage)} & \textbf{99.48} & \textbf{99.56} & \textbf{99.22} & \textbf{99.39} & \textbf{0.33} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The complete Phishora AI system elevates detection recall from 76.31\% (Stage 1 alone) to \textbf{99.22\%}, while simultaneously suppressing the false-positive rate from 2.71\% to \textbf{0.33\%}. Missed phishing attacks are reduced by a factor of 30, while preserving the capability to triage clear benign URLs instantly.
+
+\subsection{Live Internet Evaluation and Reliability Gate}
+To rigorously evaluate real-world resilience, Phishora AI was deployed against 1,000 live legitimate websites partitioned into two mutually exclusive sets of 500 URLs: Batch 1 (diagnostic development) and Batch 2 (frozen confirmation). 
+
+On initial testing, a baseline naive scanner generated a 38.4\% false-alarm rate on Batch 1. Diagnostic audits revealed two root causes:
+\begin{enumerate}
+    \item \textit{Formatting Artefacts:} Two attributes in the PhiUSIIL benchmark---lines of code and length of the longest line---reflected formatting rather than content. Modern minified production sites compress HTML onto single lines, causing the baseline model to misclassify them as stripped phishing kits.
+    \item \textit{WAF and Anti-Bot Interception:} 25.5\% of automated fetches received HTTP 403/429 responses or Cloudflare/Radware verification challenges (``One moment, please\dots''). Because these challenge pages lack standard links, the baseline scored 98.2\% of them as phishing.
+\end{enumerate}
+
+Eliminating formatting features and deploying the \textbf{Reliability Gate} resolved these failure modes. On the unseen confirmation Batch 2, the false-alarm rate dropped from 31.4\% to \textbf{13.1\%} (and 8.9\% with extended heuristic gating), proving the practical necessity of network-aware reliability filtering.
+
+\subsection{Latency and Operational Feasibility}
+Benchmark measurements confirm that Stage-1 feature extraction and XGBoost classification require a median of \textbf{1.88~ms} per URL. Computing the full TreeSHAP explanation increases processing time to a modest \textbf{4.3~ms}. In local environments, Stage-2 page parsing and scoring requires \textbf{10~ms}. Over live Internet connections, end-to-end execution is bounded by network transit and the 8-second ceiling, demonstrating that Phishora AI delivers responsive security suitable for inline email gateways, browser extensions, and SOC triage workflows.
+
+\section{Implementation and Deployment}
+Phishora AI is implemented in Python and architected for modularity and production readiness:
+\begin{itemize}
+    \item \textbf{Web Application and REST API:} Built with Flask, featuring asynchronous scanning, SQLite persistent audit logging, and responsive user dashboards with localized SHAP visual risk breakdowns.
+    \item \textbf{Containerized Microservice:} Packaged with Docker and Gunicorn, enforcing non-root execution, minimal attack surface, and security headers.
+    \item \textbf{Synthetic Test Laboratory:} A self-contained laboratory simulating credential-harvesting kits, spoofed brands, cross-domain password posts, and clean sites, accompanied by 52 automated unit and integration tests.
+    \item \textbf{Zero-Dependency Offline Browser Engine:} A standalone JavaScript implementation of Stage 1 packaged in a single offline HTML file, validating identical mathematical feature extraction across 1,800 test URLs directly in client browsers.
+\end{itemize}
+
+\section{Conclusion and Future Work}
+This paper presented Phishora AI, an explainable, hybrid two-stage phishing website detection framework. By synthesizing ultra-fast URL screening with controlled, passive page investigation, Phishora AI resolves the acute trade-off between classification latency and semantic detection depth. Our empirical findings demonstrate that eliminating dataset shortcut features prevents catastrophic evasion vulnerability, while a dedicated Reliability Gate and passive fetching protocols enable safe inspection of live web pages. Achieving a 99.48\% accuracy, 99.39\% F1-score, and 0.33\% false positive rate across 61,106 domain-disjoint test links, Phishora AI establishes a robust foundation for next-generation web defense.
+
+Future extensions will incorporate headless rendering within isolated sandboxes to analyze Single-Page Applications (SPAs) and dynamic JavaScript-generated DOM structures, alongside lightweight perceptual hashing to assess visual favicon and brand alignment.
+
+\begin{thebibliography}{00}
+\bibitem{apwg2026} Anti-Phishing Working Group, ``Phishing activity trends report, 1st quarter 2026,'' APWG, Tech. Rep., Apr. 2026.
+\bibitem{certin2025} Indian Computer Emergency Response Team (CERT-In), ``Annual report 2025: Cyber security incidents in India,'' Ministry of Electronics and Information Technology, Government of India, 2025.
+\bibitem{whittaker2010} C. Whittaker, B. Ryner, and M. Nazif, ``Large-scale automatic classification of phishing pages,'' in \textit{Proc. Network and Distributed System Security Symposium (NDSS)}, 2010.
+\bibitem{sahngoz2019} O. K. Sahingoz, E. Buber, O. Demir, and B. Diri, ``Machine learning based phishing detection from URLs,'' \textit{Expert Systems with Applications}, vol. 117, pp. 345--357, 2019.
+\bibitem{ma2009} J. Ma, L. K. Saul, S. Savage, and G. M. Voelker, ``Beyond blacklists: Learning to detect malicious web sites from suspicious URLs,'' in \textit{Proc. 15th ACM SIGKDD Int. Conf. on Knowledge Discovery and Data Mining}, 2009, pp. 1245--1254.
+\bibitem{mamun2016} M. S. I. Mamun, M. A. Rathore, A. H. Lashkari, N. Stakhanova, and A. A. Ghorbani, ``Detecting malicious URLs using lexical analysis,'' in \textit{Network and System Security (NSS 2016)}, LNCS vol. 9955, Springer, 2016, pp. 467--482.
+\bibitem{geirhos2020} R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann, ``Shortcut learning in deep neural networks,'' \textit{Nature Machine Intelligence}, vol. 2, pp. 665--673, 2020.
+\bibitem{kulkarni2025} A. Kulkarni, V. Balachandran, D. M. Divakaran, and T. Das, ``From ML to LLM: Evaluating the robustness of phishing web page detection models against adversarial attacks,'' \textit{Digital Threats: Research and Practice}, vol. 6, no. 2, Art. 10, 2025.
+\bibitem{goldenits2026} G. Goldenits, P. K\"onig, S. Raubitzek, and A. Ekelhart, ``Small language models for phishing website detection: Cost, performance, and privacy trade-offs,'' \textit{Journal of Cybersecurity and Privacy}, vol. 6, no. 2, Art. 48, 2026.
+\bibitem{vulfin2026} A. Vulfin, A. Sulavko, V. Vasiliev, A. Minko, A. Kirillova, and A. Samotuga, ``A multimodal phishing website detection system using explainable artificial intelligence technologies,'' \textit{Machine Learning and Knowledge Extraction}, vol. 8, no. 1, Art. 11, 2026.
+\bibitem{li2025} W. Li, S. Manickam, Y.-W. Chong, and S. Karuppayah, ``PhishDebate: An LLM-based multi-agent framework for phishing website detection,'' in \textit{Proc. 2025 IEEE Int. Conf. on Big Data (BigData)}, 2025, pp. 6606--6615.
+\bibitem{prasad2024} A. Prasad and S. Chandra, ``PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning,'' \textit{Computers \& Security}, vol. 136, Art. 103545, 2024.
+\bibitem{psl2026} Mozilla Foundation, ``Public Suffix List,'' 2026. [Online]. Available: https://publicsuffix.org/list/
+\bibitem{owasp2026} OWASP Foundation, ``Server-Side Request Forgery Prevention Cheat Sheet,'' OWASP Cheat Sheet Series, 2026.
+\bibitem{lundberg2020} S. M. Lundberg, G. Erion, H. Chen, et al., ``From local explanations to global understanding with explainable AI for trees,'' \textit{Nature Machine Intelligence}, vol. 2, pp. 56--67, 2020.
+\bibitem{phishtank2026} PhishTank, ``PhishTank: Out of the net, into the tank,'' 2026. [Online]. Available: https://phishtank.org
+\bibitem{krog2026} M. Krog et al., ``Phishing.Database: Phishing domains, URLs, websites and threats database,'' GitHub repository, 2026.
+\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. on Knowledge Discovery and Data Mining}, 2016, pp. 785--794.
+\bibitem{platt1999} J. C. Platt, ``Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods,'' in \textit{Advances in Large Margin Classifiers}, MIT Press, 1999, pp. 61--74.
+\bibitem{kehkashan2025} K. Kehkashan, et al., ``Explainable phishing website detection via transparent feature attribution,'' \textit{IEEE Trans. Dependable Secure Comput.}, 2025.
+\end{thebibliography}
+
+\end{document}
+

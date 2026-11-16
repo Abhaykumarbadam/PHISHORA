@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phishora AI Link Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+/* Layout: one reading column; the verdict panel is the page's single strong object. */
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --ink: #1b2a41; --soft: #4a5a72; --line: #d5dce6;
+  --signal: #2847b8; --signal-ink: #ffffff; --chip: #e9eef6;
+  --safe: #17795a; --safe-bg: #e3f3ec; --warn: #9a5c07; --warn-bg: #fbf0dc; --bad: #b3261e; --bad-bg: #fbe6e4;
+  --domain-bg: #1b2a41; --domain-fg: #ffffff;
+  --sans: "Public Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111823; --card: #182232; --ink: #e6ebf3; --soft: #a3b0c3; --line: #2c3a50;
+  --signal: #7f9bff; --signal-ink: #0d1424; --chip: #22304a;
+  --safe: #5ccf9f; --safe-bg: #15342a; --warn: #f0b456; --warn-bg: #3a2c12; --bad: #ff8a80; --bad-bg: #40201e;
+  --domain-bg: #e6ebf3; --domain-fg: #111823; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111823; --card: #182232; --ink: #e6ebf3; --soft: #a3b0c3; --line: #2c3a50;
+  --signal: #7f9bff; --signal-ink: #0d1424; --chip: #22304a;
+  --safe: #5ccf9f; --safe-bg: #15342a; --warn: #f0b456; --warn-bg: #3a2c12; --bad: #ff8a80; --bad-bg: #40201e;
+  --domain-bg: #e6ebf3; --domain-fg: #111823; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); margin: 0; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.wrap > * { min-width: 0; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; }
+.brand { font-weight: 800; font-size: 1.15rem; }
+.brand span { font-weight: 400; color: var(--soft); margin-left: .4rem; font-size: .92rem; }
+.tag { font-size: .85rem; color: var(--soft); }
+h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; margin: 0; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--soft); max-width: 62ch; }
+form { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+form > * { min-width: 0; }
+label { font-weight: 600; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+#url { flex: 1 1 360px; min-width: 0; font: .98rem var(--mono); padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+button.go { background: var(--signal); color: var(--signal-ink); border: 0; border-radius: 8px; padding: 12px 22px; font: 600 1rem var(--sans); cursor: pointer; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .88rem; color: var(--soft); }
+.examples button { font: .82rem var(--mono); background: var(--chip); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.error { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 12px 14px; }
+.verdict { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.vhead { padding: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.vword { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.vscore { font-variant-numeric: tabular-nums; } .vscore b { font-size: 2.4rem; line-height: 1; } .vscore span { color: var(--soft); }
+.vsub { width: 100%; color: var(--soft); margin: 0; }
+.v-Safe .vhead { background: var(--safe-bg); } .v-Safe .vword { color: var(--safe); }
+.v-Suspicious .vhead { background: var(--warn-bg); } .v-Suspicious .vword { color: var(--warn); }
+.v-Phishing .vhead { background: var(--bad-bg); } .v-Phishing .vword { color: var(--bad); }
+.scale { position: relative; margin: 18px 20px 4px; }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+.marker { position: absolute; top: -8px; width: 4px; height: 26px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); transition: left .5s ease-out; }
+.ticks { display: flex; justify-content: space-between; font-size: .78rem; color: var(--soft); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.dissect { padding: 10px 20px 20px; display: grid; gap: 6px; }
+.dissect .lbl { font-size: .9rem; color: var(--soft); }
+.urlbox { font: .95rem/1.7 var(--mono); word-break: break-all; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.seg-dim { color: var(--soft); } .seg-sub { color: var(--ink); }
+.seg-domain { background: var(--domain-bg); color: var(--domain-fg); padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+.note { border-left: 4px solid var(--signal); background: var(--card); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .95rem; }
+h2 { font-size: 1.15rem; margin: 0; }
+ul.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ul.reasons li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 0 8px 8px 0; padding: 9px 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+ul.reasons li.up { border-left-color: var(--bad); } ul.reasons li.down { border-left-color: var(--safe); }
+.dir { font-size: .8rem; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+section.about { display: grid; gap: 10px; color: var(--ink); }
+section.about p { margin: 0; max-width: 68ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.stat b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; } .stat span { font-size: .85rem; color: var(--soft); }
+details summary { cursor: pointer; font-weight: 600; }
+.ftable { overflow-x: auto; margin-top: 8px; }
+.ftable table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.ftable td { border-bottom: 1px solid var(--line); padding: 4px 8px; font-variant-numeric: tabular-nums; }
+.ftable td:first-child { font-family: var(--mono); }
+footer { font-size: .82rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .marker { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Phishora AI<span>phishing link checker</span></div>
+    <div class="tag">Address check runs in your browser. Nothing is sent anywhere.</div>
+  </header>
+
+  <div>
+    <h1>Is this link safe to open?</h1>
+    <p class="lede">Paste a link from an e-mail, SMS or chat. This demo runs Phishora's first stage: a machine-learning model that judges the address itself and explains its reasoning.</p>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="url">Link to check</label>
+    <div class="row">
+      <input id="url" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com/login">
+      <button class="go" type="submit">Check link</button>
+    </div>
+    <div class="examples" id="examples">Try:</div>
+  </form>
+
+  <div id="err" class="error" hidden></div>
+
+  <div id="result" hidden>
+    <section class="verdict" id="verdict">
+      <div class="vhead">
+        <div class="vword" id="vword"></div>
+        <div class="vscore"><b id="vscore"></b><span> / 100 risk</span></div>
+        <p class="vsub" id="vsub"></p>
+      </div>
+      <div class="scale" aria-hidden="true">
+        <div class="bar"><i style="width:35%;background:var(--safe)"></i><i style="width:30%;background:var(--warn)"></i><i style="width:35%;background:var(--bad)"></i></div>
+        <div class="marker" id="marker" style="left:0%"></div>
+        <div class="ticks"><span>0 Safe</span><span>35</span><span>65</span><span>100 Phishing</span></div>
+      </div>
+      <div class="dissect">
+        <div class="lbl">Where this link really goes</div>
+        <div class="urlbox" id="urlbox"></div>
+        <div id="owner"></div>
+      </div>
+    </section>
+    <div class="note" id="stage2note" style="margin-top:14px"></div>
+    <div style="display:grid;gap:10px;margin-top:18px">
+      <h2>Why the address model reached this result</h2>
+      <ul class="reasons" id="reasons"></ul>
+      <details>
+        <summary>All 40 address features</summary>
+        <div class="ftable"><table id="ftable"></table></div>
+      </details>
+    </div>
+  </div>
+
+  <section class="about">
+    <h2>About Phishora AI</h2>
+    <p>Phishora AI is a B.Tech CSE final-year project. The full system has two stages. The address model shown here scores 40 lexical and structural features of a URL with an XGBoost model trained on 213,869 labelled URLs, and explains each result with exact TreeSHAP values. When the address looks even slightly risky, the full server version downloads the page once, without running scripts or submitting forms, checks its forms, links, frames, redirects and brand use, and combines both kinds of evidence into the final score.</p>
+    <div class="stats">
+      <div class="stat"><b>80.97 %</b><span>F1, address model alone (test set)</span></div>
+      <div class="stat"><b>99.58 %</b><span>F1, full two-stage system (test pages)</span></div>
+      <div class="stat"><b>0.29 %</b><span>False-alarm rate, full system</span></div>
+      <div class="stat"><b>≈ 2 ms</b><span>Address check per URL</span></div>
+    </div>
+    <p>This page runs a JavaScript port of the Python address model; on 1,800 test URLs its features match the Python version exactly and its probabilities agree to within 0.000001. A browser cannot read other websites' pages, so the page-inspection stage needs the server version.</p>
+  </section>
+
+  <footer>Phishora AI · address-model demo. A Safe result is not a guarantee; when in doubt, open the service by typing its address yourself.</footer>
+</div>
+
+<script src="phishora-core.js"></script>
+<script>
+(function () {
+  const EXAMPLES = [
+    "https://github.com/explore",
+    "http://paypal.com.account-verify.secure-login.tk/webscr?cmd=_login",
+    "https://www.irctc.co.in/nget/train-search",
+    "http://sbi-kyc-update.in/login.php",
+    "https://appleid.apple.com.verify-account.info/",
+  ];
+  const $ = (id) => document.getElementById(id);
+  let C = null, ready = false;
+
+  const DESC = {}; let TEMPL = {}, NEG = {};
+  function reasonText(r) {
+    if (r.contribution > 0 && TEMPL[r.feature]) return TEMPL[r.feature];
+    if (r.contribution <= 0 && r.value === 0 && NEG[r.feature]) return NEG[r.feature];
+    const v = Number.isInteger(r.value) ? r.value : Number(r.value.toPrecision(3));
+    return `${DESC[r.feature] || r.feature} = ${v}`;
+  }
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function render(raw) {
+    $("err").hidden = true;
+    let out;
+    try { out = Phishora.predict(raw); }
+    catch (e) {
+      $("result").hidden = true; $("err").hidden = false;
+      $("err").textContent = "This link can't be checked. " + (e.message || "Enter a web address that starts with http:// or https://.");
+      return;
+    }
+    const score = Math.round(out.prob * 1000) / 10;
+    const verdict = score >= C.risk.phishing_lower ? "Phishing" : score >= C.risk.safe_upper ? "Suspicious" : "Safe";
+    $("verdict").className = "verdict v-" + verdict;
+    $("vword").textContent = verdict;
+    $("vscore").textContent = Math.round(score);
+    $("vsub").textContent = verdict === "Phishing" ? "Do not open this link or enter any information on it."
+      : verdict === "Suspicious" ? "Treat this link with caution and verify it through an official channel."
+      : "The address shows no significant warning signs.";
+    $("marker").style.left = Math.min(100, Math.max(0, score)) + "%";
+    const p = out.parsed;
+    let html = `<span class="seg-dim">${esc(p.scheme)}://</span>`;
+    if (p.subdomain) html += `<span class="seg-sub">${esc(p.subdomain)}.</span>`;
+    html += `<span class="seg-domain">${esc(p.isIp ? p.host : (p.domain + (p.suffix ? "." + p.suffix : "")))}</span>`;
+    if (p.port && p.port !== 80 && p.port !== 443) html += `<span class="seg-dim">:${p.port}</span>`;
+    html += `<span class="seg-dim">${esc(p.path)}${p.query ? "?" + esc(p.query) : ""}</span>`;
+    $("urlbox").innerHTML = html;
+    $("owner").innerHTML = `The site that controls this page is <b style="font-family:var(--mono)">${esc(p.registeredDomain)}</b>.`;
+    const tau = C.risk.ESCALATION_THRESHOLD;
+    $("stage2note").textContent = out.prob >= tau
+      ? `In the full system this link would also go to page inspection, because the address model's phishing probability (${(out.prob * 100).toFixed(1)} %) is at least ${tau * 100} %. The final score would then combine both stages.`
+      : `In the full system this link would not need page inspection: the address model's phishing probability (${(out.prob * 100).toFixed(1)} %) is below ${tau * 100} %.`;
+    const top = out.contribs.slice().sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution)).slice(0, 6).filter((r) => Math.abs(r.contribution) > 1e-6);
+    $("reasons").innerHTML = top.map((r) => `<li class="${r.contribution > 0 ? "up" : "down"}"><span>${esc(reasonText(r))}</span><span class="dir">${r.contribution > 0 ? "raises" : "lowers"} risk · ${r.contribution > 0 ? "+" : ""}${r.contribution.toFixed(2)}</span></li>`).join("");
+    $("ftable").innerHTML = C.model_features.map((n) => `<tr><td>${n}</td><td>${Number(out.features[n].toPrecision(4))}</td></tr>`).join("");
+    $("result").hidden = false;
+  }
+
+  $("f").addEventListener("submit", (e) => { e.preventDefault(); if (ready) render($("url").value); });
+  EXAMPLES.forEach((u) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = u.replace(/^https?:\/\//, "");
+    b.title = u; b.addEventListener("click", () => { $("url").value = u; if (ready) render(u); });
+    $("examples").appendChild(b);
+  });
+
+  Promise.all([fetch("phishora_data.json").then((r) => r.json()), fetch("model.json").then((r) => r.json())])
+    .then(([constants, model]) => {
+      C = constants; Phishora.init(constants, model);
+      constants.features.forEach(([n, d]) => (DESC[n] = d)); TEMPL = constants.templates; NEG = constants.neg_templates || {};
+      ready = true;
+      $("url").value = EXAMPLES[1]; render(EXAMPLES[1]);
+    })
+    .catch(() => { $("err").hidden = false; $("err").textContent = "The model could not be loaded. Reload the page to try again."; });
+})();
+</script>
+</body>
+</html>

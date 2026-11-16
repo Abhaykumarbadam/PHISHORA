@@ -1,0 +1,57 @@
+[FULL] logreg  {'C': 0.1} val-F1=0.8621 (1.2s)
+[FULL] logreg  {'C': 1.0} val-F1=0.8630 (1.6s)
+[FULL] logreg  {'C': 10.0} val-F1=0.8630 (1.5s)
+==> [FULL] logreg: test F1=0.8837 recall=0.9120 FPR=0.0912 ext-recall=0.9688
+[FULL] dtree   {'max_depth': 10, 'min_samples_leaf': 1} val-F1=0.9349 (2.1s)
+[FULL] dtree   {'max_depth': 10, 'min_samples_leaf': 5} val-F1=0.9305 (1.3s)
+[FULL] dtree   {'max_depth': 20, 'min_samples_leaf': 1} val-F1=0.9352 (2.1s)
+[FULL] dtree   {'max_depth': 20, 'min_samples_leaf': 5} val-F1=0.9359 (2.0s)
+[FULL] dtree   {'max_depth': 30, 'min_samples_leaf': 1} val-F1=0.9306 (2.1s)
+[FULL] dtree   {'max_depth': 30, 'min_samples_leaf': 5} val-F1=0.9373 (2.5s)
+[FULL] dtree   {'max_depth': None, 'min_samples_leaf': 1} val-F1=0.9355 (2.4s)
+[FULL] dtree   {'max_depth': None, 'min_samples_leaf': 5} val-F1=0.9348 (2.4s)
+==> [FULL] dtree: test F1=0.9196 recall=0.9459 FPR=0.0667 ext-recall=0.9223
+[FULL] rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1} val-F1=0.9498 (50.7s)
+[FULL] rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 2} val-F1=0.9519 (47.8s)
+[FULL] rf      {'n_estimators': 300, 'max_depth': 30, 'min_samples_leaf': 1} val-F1=0.9509 (49.4s)
+[FULL] rf      {'n_estimators': 300, 'max_depth': 30, 'min_samples_leaf': 2} val-F1=0.9508 (51.6s)
+==> [FULL] rf: test F1=0.9343 recall=0.9655 FPR=0.0607 ext-recall=0.9687
+[FULL] svm     {'C': 0.1} val-F1=0.8587 (12.7s)
+[FULL] svm     {'C': 1.0} val-F1=0.8581 (13.2s)
+==> [FULL] svm: test F1=0.8811 recall=0.9283 FPR=0.1072 ext-recall=0.9732
+[FULL] xgb     {'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1} val-F1=0.9553 (5.4s)
+[FULL] xgb     {'n_estimators': 300, 'max_depth': 8, 'learning_rate': 0.1} val-F1=0.9533 (6.0s)
+[FULL] xgb     {'n_estimators': 300, 'max_depth': 10, 'learning_rate': 0.1} val-F1=0.9526 (8.0s)
+[FULL] xgb     {'n_estimators': 600, 'max_depth': 6, 'learning_rate': 0.1} val-F1=0.9533 (9.9s)
+[FULL] xgb     {'n_estimators': 600, 'max_depth': 8, 'learning_rate': 0.1} val-F1=0.9536 (11.8s)
+[FULL] xgb     {'n_estimators': 600, 'max_depth': 10, 'learning_rate': 0.1} val-F1=0.9523 (17.1s)
+==> [FULL] xgb: test F1=0.9257 recall=0.9613 FPR=0.0693 ext-recall=0.9621
+[DEPLOY] logreg  {'C': 0.1} val-F1=0.7200 (1.3s)
+[DEPLOY] logreg  {'C': 1.0} val-F1=0.7222 (1.0s)
+[DEPLOY] logreg  {'C': 10.0} val-F1=0.7198 (1.3s)
+==> [DEPLOY] logreg: test F1=0.7557 recall=0.7104 FPR=0.1017 ext-recall=0.8999
+[DEPLOY] dtree   {'max_depth': 10, 'min_samples_leaf': 1} val-F1=0.7166 (1.8s)
+[DEPLOY] dtree   {'max_depth': 10, 'min_samples_leaf': 5} val-F1=0.7844 (1.7s)
+[DEPLOY] dtree   {'max_depth': 20, 'min_samples_leaf': 1} val-F1=0.7368 (2.2s)
+[DEPLOY] dtree   {'max_depth': 20, 'min_samples_leaf': 5} val-F1=0.7999 (2.2s)
+[DEPLOY] dtree   {'max_depth': 30, 'min_samples_leaf': 1} val-F1=0.7266 (2.7s)
+[DEPLOY] dtree   {'max_depth': 30, 'min_samples_leaf': 5} val-F1=0.7942 (2.7s)
+[DEPLOY] dtree   {'max_depth': None, 'min_samples_leaf': 1} val-F1=0.7202 (3.0s)
+[DEPLOY] dtree   {'max_depth': None, 'min_samples_leaf': 5} val-F1=0.7931 (3.3s)
+==> [DEPLOY] dtree: test F1=0.7833 recall=0.7529 FPR=0.1015 ext-recall=0.8728
+[DEPLOY] rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1} val-F1=0.7994 (63.3s)
+[DEPLOY] rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 2} val-F1=0.8058 (51.4s)
+[DEPLOY] rf      {'n_estimators': 300, 'max_depth': 30, 'min_samples_leaf': 1} val-F1=0.8008 (57.3s)
+[DEPLOY] rf      {'n_estimators': 300, 'max_depth': 30, 'min_samples_leaf': 2} val-F1=0.8048 (49.4s)
+==> [DEPLOY] rf: test F1=0.8022 recall=0.7771 FPR=0.0961 ext-recall=0.9176
+[DEPLOY] svm     {'C': 0.1} val-F1=0.7097 (33.1s)
+[DEPLOY] svm     {'C': 1.0} val-F1=0.7118 (37.7s)
+==> [DEPLOY] svm: test F1=0.7675 recall=0.7202 FPR=0.0938 ext-recall=0.8979
+[DEPLOY] xgb     {'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1} val-F1=0.8226 (5.2s)
+[DEPLOY] xgb     {'n_estimators': 300, 'max_depth': 8, 'learning_rate': 0.1} val-F1=0.8097 (5.5s)
+[DEPLOY] xgb     {'n_estimators': 300, 'max_depth': 10, 'learning_rate': 0.1} val-F1=0.8050 (7.9s)
+[DEPLOY] xgb     {'n_estimators': 600, 'max_depth': 6, 'learning_rate': 0.1} val-F1=0.8147 (14.0s)
+[DEPLOY] xgb     {'n_estimators': 600, 'max_depth': 8, 'learning_rate': 0.1} val-F1=0.8140 (10.8s)
+[DEPLOY] xgb     {'n_estimators': 600, 'max_depth': 10, 'learning_rate': 0.1} val-F1=0.8047 (14.2s)
+==> [DEPLOY] xgb: test F1=0.8097 recall=0.7768 FPR=0.0851 ext-recall=0.9132
+Deployed Stage-1 model: XGBoost {'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1}

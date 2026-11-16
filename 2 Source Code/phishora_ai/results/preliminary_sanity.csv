@@ -1,0 +1,10 @@
+url,p_url_preliminary
+https://www.google.com/,0.142
+https://www.wikipedia.org/,0.134
+https://github.com/explore,0.999
+https://www.amazon.in/gp/cart/view.html,0.998
+https://nptel.ac.in/courses,0.999
+https://docs.python.org/3/library/os.html,1.000
+https://www.irctc.co.in/nget/train-search,0.999
+https://stackoverflow.com/questions/231767,0.999
+https://en.wikipedia.org/wiki/Phishing,1.000

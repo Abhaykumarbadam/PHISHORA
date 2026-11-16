@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}History - Phishora AI{% endblock %}
+{% block content %}
+<h1>Checked links</h1>
+<p class="lede">{% if public %}The links you have checked in this browser.{% else %}The most recent 100 checks made on this computer.{% endif %}</p>
+<div class="stats">
+  <div><b>{{ stats.get('Safe', 0) }}</b>Safe</div>
+  <div><b>{{ stats.get('Suspicious', 0) }}</b>Suspicious</div>
+  <div><b>{{ stats.get('Phishing', 0) }}</b>Phishing</div>
+</div>
+{% if scans %}
+<table class="list">
+  <tr><th>When (UTC)</th><th>Link</th><th>Result</th><th>Risk</th><th>Page inspected</th></tr>
+  {% for s in scans %}
+  <tr>
+    <td>{{ s.created_at.replace('T', ' ')[:16] }}</td>
+    <td class="mono"><a href="{{ url_for('scan', scan_id=s.id) }}">{{ s.url[:70] }}{% if s.url|length > 70 %}…{% endif %}</a></td>
+    <td><span class="pill {{ s.verdict }}">{{ s.verdict }}</span></td>
+    <td>{{ '%.0f'|format(s.score) }}</td>
+    <td>{{ 'Yes' if s.stage2_run else 'No' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="empty">No links checked yet. <a href="{{ url_for('index') }}">Check your first link</a>.</p>
+{% endif %}
+{% endblock %}

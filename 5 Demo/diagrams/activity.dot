@@ -1,0 +1,13 @@
+digraph G { graph [rankdir=TB, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef2f8"]; edge [fontname="DejaVu Sans", fontsize=8.5];
+  s [label="", shape=circle, width=0.25, style=filled, fillcolor=black];
+  a1 [label="Enter URL and scan mode"]; d1 [label="Valid http(s)\nURL?", shape=diamond, fillcolor="#fbf0dc"];
+  err [label="Show validation error"]; a2 [label="Normalise URL, extract 40 features"]; a3 [label="Predict P(phish | URL)\nand TreeSHAP reasons"];
+  d2 [label="mode = always, or\nauto and P ≥ τ?", shape=diamond, fillcolor="#fbf0dc"]; a4 [label="Safe fetch: check host is public,\nfollow redirects manually, ≤ 2 MB"];
+  d3 [label="Page\nfetched?", shape=diamond, fillcolor="#fbf0dc"]; a5 [label="Analyse HTML: forms, links, iframes,\nredirects, scripts, brand"]; a6 [label="Predict P(phish | page),\ncollect rule indicators"];
+  a7 [label="Score = 100·P(url)"]; a8 [label="Score = 100·(α·P(url) + (1-α)·P(page))\n+ rule points; critical floor"];
+  a9 [label="Map score to Safe / Suspicious / Phishing"]; a10 [label="Display verdict, reasons, details;\nstore in history"];
+  e [label="", shape=doublecircle, width=0.2, style=filled, fillcolor=black];
+  s -> a1 -> d1; d1 -> err [label="no"]; err -> a1; d1 -> a2 [label="yes"]; a2 -> a3 -> d2;
+  d2 -> a7 [label="no"]; d2 -> a4 [label="yes"]; a4 -> d3; d3 -> a7 [label="no (note added)"]; d3 -> a5 [label="yes"]; a5 -> a6 -> a8;
+  a7 -> a9; a8 -> a9 -> a10 -> e;
+}

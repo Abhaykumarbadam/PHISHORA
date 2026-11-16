@@ -1,0 +1,16 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=220, pad=0.2]; node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+  t [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="5" color="#1b2a41">
+  <tr><td bgcolor="#1b2a41" colspan="3"><font color="white"><b>scans</b></font></td></tr>
+  <tr><td><b>Column</b></td><td><b>Type</b></td><td><b>Constraint</b></td></tr>
+  <tr><td>id</td><td>INTEGER</td><td>PK, AUTOINCREMENT</td></tr>
+  <tr><td>created_at</td><td>TEXT (ISO-8601)</td><td>NOT NULL, indexed</td></tr>
+  <tr><td>url</td><td>TEXT</td><td>NOT NULL</td></tr>
+  <tr><td>verdict</td><td>TEXT</td><td>NOT NULL</td></tr>
+  <tr><td>score</td><td>REAL</td><td>NOT NULL (0-100)</td></tr>
+  <tr><td>p_url</td><td>REAL</td><td>NOT NULL (0-1)</td></tr>
+  <tr><td>p_page</td><td>REAL</td><td>NULL if Stage 2 not run</td></tr>
+  <tr><td>stage2_run</td><td>INTEGER</td><td>NOT NULL (0/1)</td></tr>
+  <tr><td>total_ms</td><td>REAL</td><td>NOT NULL</td></tr>
+  <tr><td>result_json</td><td>TEXT</td><td>NOT NULL (full report)</td></tr>
+  </table>>];
+}

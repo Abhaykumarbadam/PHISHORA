@@ -1,0 +1,96 @@
+{
+ "n_urls": 500,
+ "n_fetched": 443,
+ "n_unreliable": 113,
+ "status_counts": {
+  "200.0": 326,
+  "403.0": 83,
+  "429.0": 17,
+  "404.0": 6,
+  "202.0": 4,
+  "406.0": 2,
+  "500.0": 1,
+  "405.0": 1,
+  "520.0": 1,
+  "522.0": 1,
+  "503.0": 1
+ },
+ "median_fetch_ms": 1124.6,
+ "escalation_rate": 0.956,
+ "all": {
+  "n": 443,
+  "base_fp": 0.3837471783295711,
+  "final_fp": 0.09255079006772009,
+  "base_verdicts": {
+   "Safe": 0.6027,
+   "Phishing": 0.3657,
+   "Suspicious": 0.0316
+  },
+  "final_verdicts": {
+   "Safe": 0.86,
+   "Suspicious": 0.0767,
+   "Phishing": 0.0632
+  }
+ },
+ "reliable_pages": {
+  "n": 330,
+  "base_fp": 0.1787878787878788,
+  "final_fp": 0.10909090909090909,
+  "base_verdicts": {
+   "Safe": 0.803,
+   "Phishing": 0.1545,
+   "Suspicious": 0.0424
+  },
+  "final_verdicts": {
+   "Safe": 0.8515,
+   "Phishing": 0.0788,
+   "Suspicious": 0.0697
+  }
+ },
+ "unreliable_pages": {
+  "n": 113,
+  "base_fp": 0.9823008849557522,
+  "final_fp": 0.04424778761061947,
+  "base_verdicts": {
+   "Phishing": 0.9823,
+   "Safe": 0.0177
+  },
+  "final_verdicts": {
+   "Safe": 0.885,
+   "Suspicious": 0.0973,
+   "Phishing": 0.0177
+  }
+ },
+ "by_group": {
+  "PhiUSIIL legitimate home pages": {
+   "n": 266,
+   "base_fp": 0.38721804511278196,
+   "final_fp": 0.05263157894736842,
+   "base_verdicts": {
+    "Safe": 0.609,
+    "Phishing": 0.3835,
+    "Suspicious": 0.0075
+   },
+   "final_verdicts": {
+    "Safe": 0.9248,
+    "Phishing": 0.0414,
+    "Suspicious": 0.0338
+   }
+  },
+  "Curated legitimate deep links": {
+   "n": 177,
+   "base_fp": 0.3785310734463277,
+   "final_fp": 0.15254237288135594,
+   "base_verdicts": {
+    "Safe": 0.5932,
+    "Phishing": 0.339,
+    "Suspicious": 0.0678
+   },
+   "final_verdicts": {
+    "Safe": 0.7627,
+    "Suspicious": 0.1412,
+    "Phishing": 0.096
+   }
+  }
+ }
+}

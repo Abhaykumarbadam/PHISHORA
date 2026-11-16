@@ -1,0 +1,70 @@
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+TC-S01 auto Safe 3.6 0.1373 0.0017 []
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET / HTTP/1.1" 200 -
+TC-S01 always Safe 3.6 0.1373 0.0017 []
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+TC-S02 auto Phishing 100.0 1.0 1.0 ['PASSWORD_FORM', 'CREDENTIALS_TO_OTHER_DOMAIN', 'PASSWORD_OVER_HTTP', 'RIGHT_CLICK_DISABLED', 'BRAND_IMPERSONATION']
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /signin/verify.php HTTP/1.1" 200 -
+TC-S02 always Phishing 100.0 1.0 1.0 ['PASSWORD_FORM', 'CREDENTIALS_TO_OTHER_DOMAIN', 'PASSWORD_OVER_HTTP', 'RIGHT_CLICK_DISABLED', 'BRAND_IMPERSONATION']
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:04] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+TC-S03 auto Phishing 100.0 0.9342 1.0 ['PASSWORD_FORM', 'CREDENTIALS_TO_OTHER_DOMAIN', 'HIDDEN_IFRAME', 'OBFUSCATED_JS', 'BRAND_IMPERSONATION']
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET /account/ HTTP/1.1" 200 -
+TC-S03 always Phishing 100.0 0.9342 1.0 ['PASSWORD_FORM', 'CREDENTIALS_TO_OTHER_DOMAIN', 'HIDDEN_IFRAME', 'OBFUSCATED_JS', 'BRAND_IMPERSONATION']
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET / HTTP/1.1" 200 -
+TC-S04 auto Phishing 100.0 0.9991 1.0 ['PAGE_REDIRECT', 'OBFUSCATED_JS', 'POPUP']
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET / HTTP/1.1" 200 -
+TC-S04 always Phishing 100.0 0.9991 1.0 ['PAGE_REDIRECT', 'OBFUSCATED_JS', 'POPUP']
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+TC-S05 auto Phishing 100.0 0.9599 1.0 ['PASSWORD_FORM', 'CREDENTIALS_TO_OTHER_DOMAIN', 'PASSWORD_OVER_HTTP', 'RIGHT_CLICK_DISABLED', 'BRAND_IMPERSONATION', 'CROSS_DOMAIN_REDIRECT']
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:06] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:07] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:07] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:07] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:07] "GET /signin/verify.php HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 07:32:07] "GET /x7Kp2 HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 07:32:07] "GET /signin/verify.php HTTP/1.1" 200 -
+TC-S05 always Phishing 100.0 0.9599 1.0 ['PASSWORD_FORM', 'CREDENTIALS_TO_OTHER_DOMAIN', 'PASSWORD_OVER_HTTP', 'RIGHT_CLICK_DISABLED', 'BRAND_IMPERSONATION', 'CROSS_DOMAIN_REDIRECT']

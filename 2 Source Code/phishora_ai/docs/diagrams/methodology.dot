@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=LR, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.25, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef2f8"]; edge [arrowsize=0.7];
+  a [label="Data\ncollection"]; b [label="Cleaning &\nde-duplication"]; c [label="Domain-disjoint\n70/10/20 split"]; d [label="Feature\nengineering"];
+  e [label="Model training\n& tuning"]; f [label="Investigator &\npage model"]; g [label="Fusion\ntuning"]; h [label="Evaluation\n& ablation"]; i [label="Web app &\ndeployment"];
+  a -> b -> c -> d -> e -> f -> g -> h -> i;
+}

@@ -1,0 +1,130 @@
+{
+  "raw_counts": [
+    {
+      "source": "CuratedLinks-2026",
+      "label": 0,
+      "n": 21617
+    },
+    {
+      "source": "ISCX-URL-2016",
+      "label": 0,
+      "n": 35378
+    },
+    {
+      "source": "PhiUSIIL-2024",
+      "label": 0,
+      "n": 134850
+    },
+    {
+      "source": "PhiUSIIL-2024",
+      "label": 1,
+      "n": 100945
+    },
+    {
+      "source": "PhishTank-2020",
+      "label": 1,
+      "n": 14858
+    }
+  ],
+  "total_raw": 307648,
+  "invalid_removed": 4,
+  "conflicting_urls_removed": 1,
+  "duplicates_removed": 2115,
+  "final_total": 305527,
+  "final_by_source_label": [
+    {
+      "source": "CuratedLinks-2026",
+      "label": 0,
+      "n": 20790
+    },
+    {
+      "source": "ISCX-URL-2016",
+      "label": 0,
+      "n": 35378
+    },
+    {
+      "source": "PhiUSIIL-2024",
+      "label": 0,
+      "n": 134849
+    },
+    {
+      "source": "PhiUSIIL-2024",
+      "label": 1,
+      "n": 99834
+    },
+    {
+      "source": "PhishTank-2020",
+      "label": 1,
+      "n": 14676
+    }
+  ],
+  "split_counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 38204
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 22902
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "n": 133712
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "n": 80157
+    },
+    {
+      "split": "val",
+      "label": 0,
+      "n": 19101
+    },
+    {
+      "split": "val",
+      "label": 1,
+      "n": 11451
+    }
+  ],
+  "unique_domains": 213929,
+  "page_rows": 234683,
+  "page_split_counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 26863
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 20185
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "n": 94510
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "n": 69449
+    },
+    {
+      "split": "val",
+      "label": 0,
+      "n": 13476
+    },
+    {
+      "split": "val",
+      "label": 1,
+      "n": 10200
+    }
+  ],
+  "external_rows": 10000,
+  "external_unique_domains": 9342,
+  "domain_overlap_train_test": 0
+}

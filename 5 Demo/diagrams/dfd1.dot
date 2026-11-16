@@ -1,0 +1,15 @@
+digraph G { graph [rankdir=LR, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.35, ranksep=0.55]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=8.5];
+  user [label="User", shape=box, style=filled, fillcolor="#eef2f8"];
+  site [label="Website", shape=box, style=filled, fillcolor="#eef2f8"];
+  node [shape=circle, style=filled, fillcolor="#fbf0dc", fixedsize=true, width=1.25];
+  p1 [label="1.0\nValidate &\nnormalise URL"]; p2 [label="2.0\nExtract URL\nfeatures"]; p3 [label="3.0\nClassify URL\n(Stage 1)"];
+  p4 [label="4.0\nInvestigate\npage (Stage 2)"]; p5 [label="5.0\nFuse evidence\n& score"]; p6 [label="6.0\nExplain &\npresent result"];
+  node [shape=record, style=filled, fillcolor="#ffffff", fixedsize=false, width=0];
+  d1 [label="D1 | Trained models"]; d2 [label="D2 | Scan history"]; d3 [label="D3 | Brand & suffix lists"];
+  user -> p1 [label="raw URL"]; p1 -> user [label="validation error", style=dashed];
+  p1 -> p2 [label="normalised URL"]; d3 -> p2; p2 -> p3 [label="feature vector"]; d1 -> p3;
+  p3 -> p5 [label="P(url), low risk"]; p3 -> p4 [label="P(url) ≥ τ"];
+  p4 -> site [label="GET"]; site -> p4 [label="HTML"]; d1 -> p4 [label="page model"]; d3 -> p4;
+  p4 -> p5 [label="P(page), indicators"]; p5 -> p6 [label="score, verdict"];
+  p6 -> user [label="report"]; p6 -> d2 [label="scan record"]; d2 -> p6 [label="history"];
+}

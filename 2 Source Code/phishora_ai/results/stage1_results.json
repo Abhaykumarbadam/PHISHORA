@@ -1,0 +1,492 @@
+[
+  {
+    "feature_set": "FULL",
+    "model": "logreg",
+    "label": "Logistic Regression",
+    "params": "{'C': 10.0}",
+    "val_f1": 0.8630455602681626,
+    "accuracy": 0.9100252021078127,
+    "precision": 0.8570783750512926,
+    "recall": 0.9120164177801066,
+    "f1": 0.8836943645286851,
+    "roc_auc": 0.9567968866099755,
+    "pr_auc": 0.9353291823837274,
+    "fpr": 0.09116846403517956,
+    "fnr": 0.08798358221989346,
+    "tn": 34721,
+    "fp": 3483,
+    "fn": 2015,
+    "tp": 20887,
+    "external_recall": 0.9688,
+    "train_seconds": 1.5002245840000796,
+    "batch_ms_per_url": 0.00022706418355427342,
+    "single_url_ms_median": 1.5307885000765964,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.9687978234994049,
+        "recall": 0.929650730740649,
+        "fpr": 0.0017868443584111975
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.7810084652189916,
+        "recall": 0.7810084652189916,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.6954399665318645,
+        "recall": null,
+        "fpr": 0.30456003346813554
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7,
+        "recall": null,
+        "fpr": 0.3
+      }
+    }
+  },
+  {
+    "feature_set": "FULL",
+    "model": "dtree",
+    "label": "Decision Tree",
+    "params": "{'max_depth': 30, 'min_samples_leaf': 5}",
+    "val_f1": 0.937322672169203,
+    "accuracy": 0.9380093607829019,
+    "precision": 0.8946890228793261,
+    "recall": 0.9459435857130382,
+    "f1": 0.9196026827404703,
+    "roc_auc": 0.9536988065238272,
+    "pr_auc": 0.8998608110017425,
+    "fpr": 0.06674693749345618,
+    "fnr": 0.05405641428696184,
+    "tn": 35654,
+    "fp": 2550,
+    "fn": 1238,
+    "tp": 21664,
+    "external_recall": 0.9223,
+    "train_seconds": 2.490643699999964,
+    "batch_ms_per_url": 0.00012606097600574708,
+    "single_url_ms_median": 1.0786865000227408,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.980721816017684,
+        "recall": 0.9563041862769384,
+        "fpr": 0.0009306481033391654
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.8689731321310269,
+        "recall": 0.8689731321310269,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.810486682471064,
+        "recall": null,
+        "fpr": 0.189513317528936
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7203836930455636,
+        "recall": null,
+        "fpr": 0.27961630695443646
+      }
+    }
+  },
+  {
+    "feature_set": "FULL",
+    "model": "rf",
+    "label": "Random Forest",
+    "params": "{'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 2}",
+    "val_f1": 0.9518826657517797,
+    "accuracy": 0.9491211992275718,
+    "precision": 0.9050796119684008,
+    "recall": 0.9655051960527465,
+    "f1": 0.934316438848161,
+    "roc_auc": 0.9918869167823741,
+    "pr_auc": 0.9885685093060308,
+    "fpr": 0.060700450214637214,
+    "fnr": 0.034494803947253516,
+    "tn": 35885,
+    "fp": 2319,
+    "fn": 790,
+    "tp": 22112,
+    "external_recall": 0.9687,
+    "train_seconds": 47.84879303700018,
+    "batch_ms_per_url": 0.022520012290117682,
+    "single_url_ms_median": 77.47137450019181,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.987034517939126,
+        "recall": 0.9706217488233837,
+        "fpr": 0.0006328407102706324
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.9274935590725064,
+        "recall": 0.9274935590725064,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.8240133872542184,
+        "recall": null,
+        "fpr": 0.17598661274578162
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.750599520383693,
+        "recall": null,
+        "fpr": 0.24940047961630696
+      }
+    }
+  },
+  {
+    "feature_set": "FULL",
+    "model": "svm",
+    "label": "Support Vector Machine",
+    "params": "{'C': 0.1}",
+    "val_f1": 0.8586523393776584,
+    "accuracy": 0.9061303309004026,
+    "precision": 0.8384997633696166,
+    "recall": 0.9283468692690595,
+    "f1": 0.8811388785279125,
+    "roc_auc": 0.9581115990151498,
+    "pr_auc": 0.9514942181277204,
+    "fpr": 0.10718772903360904,
+    "fnr": 0.07165313073094053,
+    "tn": 34109,
+    "fp": 4095,
+    "fn": 1641,
+    "tp": 21261,
+    "external_recall": 0.9732,
+    "train_seconds": 12.66523110099979,
+    "batch_ms_per_url": 0.0006498982751330212,
+    "single_url_ms_median": 4.103144500049893,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.967033667743581,
+        "recall": 0.9440178350260094,
+        "fpr": 0.015672114060231546
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.8119249171880751,
+        "recall": 0.8119249171880751,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.6851206247385302,
+        "recall": null,
+        "fpr": 0.3148793752614698
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.660431654676259,
+        "recall": null,
+        "fpr": 0.339568345323741
+      }
+    }
+  },
+  {
+    "feature_set": "FULL",
+    "model": "xgb",
+    "label": "XGBoost",
+    "params": "{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1}",
+    "val_f1": 0.9552922864060879,
+    "accuracy": 0.9421660720714824,
+    "precision": 0.8926370418423614,
+    "recall": 0.9613134224085232,
+    "f1": 0.9257032334020099,
+    "roc_auc": 0.9896979387145483,
+    "pr_auc": 0.984631362440726,
+    "fpr": 0.06931211391477332,
+    "fnr": 0.03868657759147673,
+    "tn": 35556,
+    "fp": 2648,
+    "fn": 886,
+    "tp": 22016,
+    "external_recall": 0.9621,
+    "train_seconds": 5.4463355910002065,
+    "batch_ms_per_url": 0.0033570340392117012,
+    "single_url_ms_median": 1.1650804999590036,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.9854191464036729,
+        "recall": 0.9666584097101808,
+        "fpr": 0.000483937013736366
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.9216047110783953,
+        "recall": 0.9216047110783953,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.7535908520429507,
+        "recall": null,
+        "fpr": 0.2464091479570492
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7918465227817746,
+        "recall": null,
+        "fpr": 0.2081534772182254
+      }
+    }
+  },
+  {
+    "feature_set": "DEPLOY",
+    "model": "logreg",
+    "label": "Logistic Regression",
+    "params": "{'C': 1.0}",
+    "val_f1": 0.7222055738687444,
+    "accuracy": 0.8278401466304455,
+    "precision": 0.8071541972613614,
+    "recall": 0.7103746397694525,
+    "f1": 0.7556783872915602,
+    "roc_auc": 0.8793007309755484,
+    "pr_auc": 0.8643732379564049,
+    "fpr": 0.10174327295571145,
+    "fnr": 0.2896253602305475,
+    "tn": 34317,
+    "fp": 3887,
+    "fn": 6633,
+    "tp": 16269,
+    "external_recall": 0.8999,
+    "train_seconds": 1.019328148999648,
+    "batch_ms_per_url": 0.0002978408175970386,
+    "single_url_ms_median": 1.857453499951589,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.8500255058663493,
+        "recall": 0.7079514490958633,
+        "fpr": 0.043219297919070844
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.7283768862716231,
+        "recall": 0.7283768862716231,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.7839910751638545,
+        "recall": null,
+        "fpr": 0.2160089248361456
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7177458033573142,
+        "recall": null,
+        "fpr": 0.28225419664268586
+      }
+    }
+  },
+  {
+    "feature_set": "DEPLOY",
+    "model": "dtree",
+    "label": "Decision Tree",
+    "params": "{'max_depth': 20, 'min_samples_leaf': 5}",
+    "val_f1": 0.7998860561173622,
+    "accuracy": 0.8439105816122803,
+    "precision": 0.8163825757575758,
+    "recall": 0.7528600122260065,
+    "f1": 0.7833356049248104,
+    "roc_auc": 0.8782404319731875,
+    "pr_auc": 0.8098789905523591,
+    "fpr": 0.10150769552926395,
+    "fnr": 0.24713998777399354,
+    "tn": 34326,
+    "fp": 3878,
+    "fn": 5660,
+    "tp": 17242,
+    "external_recall": 0.8728,
+    "train_seconds": 2.228367832999993,
+    "batch_ms_per_url": 0.00012763895525943537,
+    "single_url_ms_median": 1.5074684997671284,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.8719818058153376,
+        "recall": 0.7415407480802576,
+        "fpr": 0.030004094851654693
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.8369525211630475,
+        "recall": 0.8369525211630475,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.7033886487240273,
+        "recall": null,
+        "fpr": 0.29661135127597266
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7733812949640287,
+        "recall": null,
+        "fpr": 0.22661870503597123
+      }
+    }
+  },
+  {
+    "feature_set": "DEPLOY",
+    "model": "rf",
+    "label": "Random Forest",
+    "params": "{'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 2}",
+    "val_f1": 0.8057710501419111,
+    "accuracy": 0.8563643504729487,
+    "precision": 0.8289320478785338,
+    "recall": 0.777137367915466,
+    "f1": 0.8021995357537242,
+    "roc_auc": 0.9024093309324959,
+    "pr_auc": 0.8984965821604591,
+    "fpr": 0.09614176526018219,
+    "fnr": 0.2228626320845341,
+    "tn": 34531,
+    "fp": 3673,
+    "fn": 5104,
+    "tp": 17798,
+    "external_recall": 0.9176,
+    "train_seconds": 51.3663471509999,
+    "batch_ms_per_url": 0.031460377196999526,
+    "single_url_ms_median": 77.25352950001252,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.8812276823669444,
+        "recall": 0.7621996532078276,
+        "fpr": 0.029334028217250493
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.8881118881118881,
+        "recall": 0.8881118881118881,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.7240273323106958,
+        "recall": null,
+        "fpr": 0.2759726676893041
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7827338129496403,
+        "recall": null,
+        "fpr": 0.21726618705035972
+      }
+    }
+  },
+  {
+    "feature_set": "DEPLOY",
+    "model": "svm",
+    "label": "Support Vector Machine",
+    "params": "{'C': 1.0}",
+    "val_f1": 0.7117986470354158,
+    "accuracy": 0.8364645043039963,
+    "precision": 0.8214552517555656,
+    "recall": 0.7201991092481006,
+    "f1": 0.7675019194527815,
+    "roc_auc": 0.874182195977981,
+    "pr_auc": 0.8623047450298239,
+    "fpr": 0.09383834153491781,
+    "fnr": 0.2798008907518994,
+    "tn": 34619,
+    "fp": 3585,
+    "fn": 6408,
+    "tp": 16494,
+    "external_recall": 0.8979,
+    "train_seconds": 37.67514606400027,
+    "batch_ms_per_url": 0.0005241663993743153,
+    "single_url_ms_median": 3.082776999917769,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.8468585274613161,
+        "recall": 0.721377260341838,
+        "fpr": 0.05885418605516882
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.7114464482885535,
+        "recall": 0.7114464482885535,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.8703109747594477,
+        "recall": null,
+        "fpr": 0.12968902524055223
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7424460431654676,
+        "recall": null,
+        "fpr": 0.25755395683453236
+      }
+    }
+  },
+  {
+    "feature_set": "DEPLOY",
+    "model": "xgb",
+    "label": "XGBoost",
+    "params": "{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1}",
+    "val_f1": 0.8225715889949466,
+    "accuracy": 0.8631558275783066,
+    "precision": 0.845532319391635,
+    "recall": 0.7767880534451139,
+    "f1": 0.8097037003322561,
+    "roc_auc": 0.9092429958421027,
+    "pr_auc": 0.8970992170969486,
+    "fpr": 0.08506962621715004,
+    "fnr": 0.22321194655488605,
+    "tn": 34954,
+    "fp": 3250,
+    "fn": 5112,
+    "tp": 17790,
+    "external_recall": 0.9132,
+    "train_seconds": 5.22194125399983,
+    "batch_ms_per_url": 0.0032408102804914523,
+    "single_url_ms_median": 1.880161499911992,
+    "per_source": {
+      "PhiUSIIL-2024": {
+        "n": 47048,
+        "accuracy": 0.882864308791022,
+        "recall": 0.7630914045082983,
+        "fpr": 0.027137698693370065
+      },
+      "PhishTank-2020": {
+        "n": 2717,
+        "accuracy": 0.8785425101214575,
+        "recall": 0.8785425101214575,
+        "fpr": null
+      },
+      "ISCX-URL-2016": {
+        "n": 7171,
+        "accuracy": 0.7668386556965555,
+        "recall": null,
+        "fpr": 0.23316134430344443
+      },
+      "CuratedLinks-2026": {
+        "n": 4170,
+        "accuracy": 0.7964028776978417,
+        "recall": null,
+        "fpr": 0.20359712230215826
+      }
+    }
+  }
+]

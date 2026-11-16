@@ -1,0 +1,14 @@
+# Render Blueprint: New > Blueprint > connect the GitHub repository that contains this file.
+services:
+  - type: web
+    name: phishora-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PHISHORA_PUBLIC
+        value: "1"
+      - key: PHISHORA_SECRET_KEY
+        generateValue: true
+      - key: PHISHORA_RATE_LIMIT
+        value: "20"

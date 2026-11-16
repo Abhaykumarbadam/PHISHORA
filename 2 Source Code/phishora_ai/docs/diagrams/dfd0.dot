@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=LR, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.6]; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9];
+  user [label="User", shape=box, style=filled, fillcolor="#eef2f8"];
+  site [label="Website under\ninvestigation", shape=box, style=filled, fillcolor="#eef2f8"];
+  p0 [label="0\nPhishora AI\nphishing detection\nsystem", shape=circle, style=filled, fillcolor="#fbf0dc", width=1.9, fixedsize=true];
+  user -> p0 [label="URL, scan mode"]; p0 -> user [label="verdict, risk score,\nexplanation, history"];
+  p0 -> site [label="HTTP GET request"]; site -> p0 [label="HTML, headers,\nredirects"];
+}

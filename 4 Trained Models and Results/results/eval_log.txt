@@ -1,0 +1,10 @@
+tuned alpha=0.4 tau=0.03
+{'transformation': 'original', 'url_model_full_features': 0.9664, 'url_model_deployed': 0.7722, 'two_stage': 0.994, 'fusion_always': 0.9942, 'escalation_rate': 0.9998}
+{'transformation': 'https_www', 'url_model_full_features': 0.5358, 'url_model_deployed': 0.7722, 'two_stage': 0.994, 'fusion_always': 0.9942, 'escalation_rate': 0.9998}
+{'transformation': 'root_only', 'url_model_full_features': 0.428, 'url_model_deployed': 0.7014, 'two_stage': 0.9934, 'fusion_always': 0.9936, 'escalation_rate': 0.9998}
+{'transformation': 'keyword_strip', 'url_model_full_features': 0.9596, 'url_model_deployed': 0.765, 'two_stage': 0.9934, 'fusion_always': 0.994, 'escalation_rate': 0.9994}
+                      variant  accuracy  precision    recall        f1       fpr       fnr  escalation_rate
+0    Stage 1 only (URL model)  0.882864   0.954810  0.763091  0.848253  0.027138  0.236909           0.0000
+1          Page evidence only  0.993751   0.991937  0.993510  0.992723  0.006068  0.006490           1.0000
+2  Fusion, always investigate  0.994835   0.995577  0.992371  0.993971  0.003313  0.007629           1.0000
+3       Phishora AI two-stage  0.994793   0.995625  0.992222  0.993921  0.003276  0.007778           0.9956

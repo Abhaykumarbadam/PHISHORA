@@ -1,0 +1,15 @@
+# Phishora AI - tested with Python 3.10 - 3.13
+# Needed to run the web application with the shipped models
+numpy>=1.24
+scikit-learn>=1.3
+joblib>=1.3
+xgboost>=2.0
+flask>=3.0
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=4.9
+
+# Needed only to retrain the models and reproduce the thesis results
+pandas>=2.0
+matplotlib>=3.7
+pytest>=7.4

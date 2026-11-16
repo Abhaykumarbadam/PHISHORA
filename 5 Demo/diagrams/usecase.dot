@@ -1,0 +1,14 @@
+digraph G { graph [rankdir=LR, fontname="DejaVu Sans", dpi=220, pad=0.2, nodesep=0.25, ranksep=1.0]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=8, arrowhead=none];
+  user [label="End user", shape=plaintext, image="", labelloc=b];
+  admin [label="Developer /\nadministrator", shape=plaintext];
+  site [label="Target website\n(external system)", shape=plaintext];
+  subgraph cluster_s { label="Phishora AI"; style=rounded; color="#1b2a41"; node [shape=ellipse, style=filled, fillcolor="#eef2f8"];
+    uc1 [label="Submit URL for checking"]; uc2 [label="Choose scan mode"]; uc3 [label="View verdict & risk score"];
+    uc4 [label="View explanation"]; uc5 [label="View scan history"]; uc6 [label="Call REST API"];
+    uc7 [label="Investigate page"]; uc8 [label="Prepare datasets"]; uc9 [label="Train & evaluate models"]; uc10 [label="Tune risk engine"];
+  }
+  user -> uc1; user -> uc2; user -> uc3; user -> uc4; user -> uc5; user -> uc6;
+  uc1 -> uc7 [style=dashed, arrowhead=vee, label="«extend»"]; uc7 -> site;
+  admin -> uc8; admin -> uc9; admin -> uc10;
+  uc9 -> uc8 [style=dashed, arrowhead=vee, label="«include»"];
+}

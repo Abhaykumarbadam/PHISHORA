@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}How it works - Phishora AI{% endblock %}
+{% block content %}
+<div class="prose">
+<h1>How Phishora checks a link</h1>
+<p class="lede">Two stages of evidence are combined into one risk score from 0 to 100.</p>
+
+<h2>Stage 1: the address</h2>
+<p>Forty lexical and structural features of the address are measured, such as its length, the number of sub-domains, phishing-style words, brand names used by a site that does not own them, raw IP addresses and abused domain endings. An XGBoost model trained on more than 200,000 labelled addresses estimates how likely the link is to be phishing. This takes a few milliseconds and never contacts the site.</p>
+
+<h2>Stage 2: the page</h2>
+<p>If the address model gives a phishing probability of at least {{ '%.0f'|format(tau * 100) }}%, Phishora downloads the page once, the way a browser would, but without running its scripts, logging in or submitting forms. It looks for password forms that send data to another domain, hidden frames, redirects, obfuscated scripts, brand impersonation in the title, and the overall structure of the page.</p>
+
+<h2>Combining the evidence</h2>
+<p>The two probabilities are weighted ({{ '%.0f'|format(alpha * 100) }}% address, {{ '%.0f'|format((1 - alpha) * 100) }}% page) and points are added for strong warning rules. A score below {{ safe_upper|int }} is Safe, {{ phish_lower|int }} or more is Phishing, and anything in between is Suspicious. Every result lists the factors that moved the score most.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>A Safe result is not a guarantee. New phishing techniques appear daily.</li>
+  <li>Pages that need JavaScript to show their content may be judged on less evidence.</li>
+  <li>Private network addresses are never fetched, to protect the computer running Phishora.</li>
+</ul>
+</div>
+{% endblock %}

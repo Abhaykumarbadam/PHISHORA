@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, nodesep=0.35, ranksep=0.45, pad=0.2, dpi=220];
+  node [shape=box, style="rounded,filled", fillcolor="#eef2f8", color="#1b2a41", fontname="DejaVu Sans", fontsize=11, penwidth=1.2];
+  edge [color="#1b2a41", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+  user [label="User\n(browser / REST client)", shape=box, fillcolor="#ffffff"];
+  subgraph cluster_ui { label="Presentation layer"; style="rounded,dashed"; color="#7a879b"; ui [label="Flask web application\n(templates, REST API /api/analyze)"]; }
+  subgraph cluster_core { label="Phishora AI core (phishora package)"; style="rounded,dashed"; color="#7a879b";
+    val [label="URL validator &\nnormaliser (url_utils)"];
+    fe [label="Stage 1: URL feature\nextractor (40 features)"];
+    ml [label="Stage 1: URL classifier\n(tuned ML model)"];
+    gate [label="Escalate?\nP(phish | URL) ≥ τ", shape=diamond, fillcolor="#fbf0dc"];
+    inv [label="Stage 2: Controlled investigator\n(safe fetch, HTML/form/redirect\n& brand analysis)"];
+    pm [label="Stage 2: Page-evidence\nmodel (27 features)"];
+    risk [label="Risk engine\n(weighted fusion + rules)", fillcolor="#fbe6e4"];
+    xai [label="Explainability\n(TreeSHAP / linear SHAP\n+ rule messages)"];
+  }
+  subgraph cluster_data { label="Data & models"; style="rounded,dashed"; color="#7a879b";
+    models [label="Trained models\n(url_model, page_model,\nrisk_config)", shape=cylinder, fillcolor="#ffffff"];
+    db [label="SQLite scan\nhistory", shape=cylinder, fillcolor="#ffffff"];
+  }
+  web [label="Target website\n(GET only, no JS,\nno form submission)", shape=box, style="rounded,dashed", fillcolor="#ffffff"];
+  user -> ui [label=" URL"]; ui -> val -> fe -> ml -> gate;
+  gate -> risk [label=" no (low risk)"]; gate -> inv [label=" yes"];
+  inv -> web [dir=both, style=dashed, label=" HTTP(S)"]; inv -> pm -> risk; inv -> risk [label=" rule\n indicators"];
+  ml -> xai; pm -> xai; xai -> risk [style=dotted];
+  risk -> ui [label=" score, verdict,\n reasons"]; ui -> db [style=dashed];
+  models -> ml [style=dotted]; models -> pm [style=dotted];
+  ui -> user [label=" Safe / Suspicious /\n Phishing"];
+}
