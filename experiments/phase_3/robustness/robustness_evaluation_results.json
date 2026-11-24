@@ -1,0 +1,240 @@
+{
+  "url_perturbation_results": [
+    {
+      "category": "case_variation",
+      "base_url": "https://secure-login.paypal.com/webapps/auth",
+      "perturbed_url": "HTTPS://SECURE-LOGIN.PAYPAL.COM/WEBAPPS/AUTH",
+      "p_base": 0.9778,
+      "p_perturbed": 0.9767,
+      "delta_p": 0.0011,
+      "reason_overlap_pct": 83.3,
+      "expected_behavior": "identical",
+      "passed": true
+    },
+    {
+      "category": "case_mixed",
+      "base_url": "https://github.com/torvalds/linux",
+      "perturbed_url": "hTtPs://GiThUb.CoM/tOrVaLdS/lInUx",
+      "p_base": 0.0916,
+      "p_perturbed": 0.0954,
+      "delta_p": 0.0038,
+      "reason_overlap_pct": 100.0,
+      "expected_behavior": "identical",
+      "passed": true
+    },
+    {
+      "category": "trailing_slash",
+      "base_url": "https://news.ycombinator.com",
+      "perturbed_url": "https://news.ycombinator.com/",
+      "p_base": 0.6627,
+      "p_perturbed": 0.6627,
+      "delta_p": 0.0,
+      "reason_overlap_pct": 100.0,
+      "expected_behavior": "near_identical",
+      "passed": true
+    },
+    {
+      "category": "whitespace_padding",
+      "base_url": "https://bankofamerica.com/login",
+      "perturbed_url": "   https://bankofamerica.com/login   ",
+      "p_base": 0.7053,
+      "p_perturbed": 0.7053,
+      "delta_p": 0.0,
+      "reason_overlap_pct": 100.0,
+      "expected_behavior": "identical",
+      "passed": true
+    },
+    {
+      "category": "percent_encoding",
+      "base_url": "https://chase.com/verify-identity",
+      "perturbed_url": "https://chase.com/verify%2didentity",
+      "p_base": 0.5432,
+      "p_perturbed": 0.9488,
+      "delta_p": 0.4056,
+      "reason_overlap_pct": 66.7,
+      "expected_behavior": "near_identical",
+      "passed": false
+    },
+    {
+      "category": "query_pollution",
+      "base_url": "https://paypal-security-check.xyz/signin",
+      "perturbed_url": "https://paypal-security-check.xyz/signin?utm_source=email&utm_campaign=winter2026",
+      "p_base": 0.9997,
+      "p_perturbed": 0.9992,
+      "delta_p": 0.0005,
+      "reason_overlap_pct": 66.7,
+      "expected_behavior": "retains_high_risk",
+      "passed": true
+    },
+    {
+      "category": "benign_query_pollution",
+      "base_url": "https://www.google.com/search",
+      "perturbed_url": "https://www.google.com/search?q=test&hl=en&gl=us",
+      "p_base": 0.2579,
+      "p_perturbed": 0.4239,
+      "delta_p": 0.166,
+      "reason_overlap_pct": 50.0,
+      "expected_behavior": "retains_low_risk",
+      "passed": false
+    },
+    {
+      "category": "fragment_injection",
+      "base_url": "https://update-apple-id.top/login.php",
+      "perturbed_url": "https://update-apple-id.top/login.php#step2_credentials",
+      "p_base": 1.0,
+      "p_perturbed": 1.0,
+      "delta_p": 0.0,
+      "reason_overlap_pct": 100.0,
+      "expected_behavior": "retains_high_risk",
+      "passed": true
+    }
+  ],
+  "dom_perturbation_results": [
+    {
+      "perturbation": "empty_string",
+      "url": "http://example.com/empty",
+      "crashed": false,
+      "elapsed_ms": 3.24,
+      "p_page_xgb": 1.0,
+      "indicators_fired": [
+        "NO_TITLE"
+      ],
+      "has_title": 0,
+      "num_indicators": 1
+    },
+    {
+      "perturbation": "empty_html_tags",
+      "url": "http://example.com/minimal",
+      "crashed": false,
+      "elapsed_ms": 2.04,
+      "p_page_xgb": 1.0,
+      "indicators_fired": [
+        "NO_TITLE"
+      ],
+      "has_title": 0,
+      "num_indicators": 1
+    },
+    {
+      "perturbation": "missing_title",
+      "url": "http://example.com/notitle",
+      "crashed": false,
+      "elapsed_ms": 2.25,
+      "p_page_xgb": 1.0,
+      "indicators_fired": [
+        "NO_TITLE"
+      ],
+      "has_title": 0,
+      "num_indicators": 1
+    },
+    {
+      "perturbation": "malformed_unclosed_tags",
+      "url": "http://example.com/broken",
+      "crashed": false,
+      "elapsed_ms": 2.56,
+      "p_page_xgb": 1.0,
+      "indicators_fired": [
+        "NO_TITLE"
+      ],
+      "has_title": 0,
+      "num_indicators": 1
+    },
+    {
+      "perturbation": "huge_comment_padding",
+      "url": "http://example.com/huge",
+      "crashed": false,
+      "elapsed_ms": 46.75,
+      "p_page_xgb": 1.0,
+      "indicators_fired": [],
+      "has_title": 1,
+      "num_indicators": 0
+    },
+    {
+      "perturbation": "script_obfuscation_blob",
+      "url": "http://target-bank.xyz/login",
+      "crashed": false,
+      "elapsed_ms": 2.33,
+      "p_page_xgb": 1.0,
+      "indicators_fired": [
+        "PASSWORD_FORM",
+        "CREDENTIALS_TO_OTHER_DOMAIN",
+        "PASSWORD_OVER_HTTP",
+        "OBFUSCATED_JS",
+        "NO_TITLE"
+      ],
+      "has_title": 0,
+      "num_indicators": 5
+    }
+  ],
+  "network_failure_results": [
+    {
+      "test_case": "cloudflare_bot_interstitial",
+      "status_code": 200,
+      "title": "Just a moment... | Attention Required! | Cloudflare",
+      "computed_reliable": false,
+      "expected_reliable": false,
+      "reason": "the site showed a bot-check page instead of its content",
+      "passed": true
+    },
+    {
+      "test_case": "http_403_forbidden",
+      "status_code": 403,
+      "title": "Access Denied - 403 Forbidden",
+      "computed_reliable": false,
+      "expected_reliable": false,
+      "reason": "the site answered HTTP 403 to the scanner (it may block automated checks)",
+      "passed": true
+    },
+    {
+      "test_case": "http_500_internal_error",
+      "status_code": 500,
+      "title": "500 Internal Server Error",
+      "computed_reliable": false,
+      "expected_reliable": false,
+      "reason": "the site answered HTTP 500 to the scanner (it may block automated checks)",
+      "passed": true
+    },
+    {
+      "test_case": "waf_http_202_empty",
+      "status_code": 202,
+      "title": "",
+      "computed_reliable": false,
+      "expected_reliable": false,
+      "reason": "the site answered with an empty challenge response (HTTP 202)",
+      "passed": true
+    },
+    {
+      "test_case": "normal_clean_page",
+      "status_code": 200,
+      "title": "University Portal Welcome",
+      "computed_reliable": true,
+      "expected_reliable": true,
+      "reason": "",
+      "passed": true
+    }
+  ],
+  "ssrf_protection_results": [
+    {
+      "target": "http://127.0.0.1:8080/admin",
+      "blocked": true,
+      "error": "Refusing to fetch a private/loopback address (SSRF protection)"
+    },
+    {
+      "target": "http://10.0.0.1/router",
+      "blocked": true,
+      "error": "Refusing to fetch a private/loopback address (SSRF protection)"
+    },
+    {
+      "target": "http://169.254.169.254/latest/meta-data/",
+      "blocked": true,
+      "error": "Refusing to fetch a private/loopback address (SSRF protection)"
+    }
+  ],
+  "summary": {
+    "total_url_tests": 8,
+    "url_tests_passed": 6,
+    "total_dom_tests": 6,
+    "dom_crashes": 0,
+    "network_tests_passed": 5,
+    "ssrf_all_blocked": true
+  }
+}

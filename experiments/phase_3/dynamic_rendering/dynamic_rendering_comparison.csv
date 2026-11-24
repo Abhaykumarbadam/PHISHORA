@@ -1,0 +1,5 @@
+fixture,ground_truth,detected_as_spa,passive_p_phish,passive_verdict,rendered_p_phish,rendered_verdict,adaptive_invoked_browser,adaptive_verdict,correct,passive_ms,adaptive_ms
+spa_legitimate_dashboard.html,Legitimate,True,0.996,Phishing,0.706,Phishing,True,Phishing,False,55.0,886.8
+spa_legitimate_portal.html,Legitimate,True,0.785,Phishing,0.018,Safe,True,Safe,True,2.1,867.5
+static_legitimate_library.html,Legitimate,False,0.635,Phishing,0.635,Phishing,False,Phishing,False,3.1,0.0
+static_phishing_login.html,Phishing,False,1.000,Phishing,1.000,Phishing,False,Phishing,True,2.0,0.0

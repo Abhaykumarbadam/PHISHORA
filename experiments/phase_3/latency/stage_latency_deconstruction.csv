@@ -1,0 +1,11 @@
+Component,mean_ms,std_ms,p50_ms,p95_ms,p99_ms
+stage1_url_extraction,1.5561,1.7753,0.8069,3.0078,3.9172
+stage1_url_inference,1.0302,1.7578,0.9127,1.179,1.8559
+stage1_url_shap_explain,15.38,2.3718,14.7993,18.1188,26.8102
+stage2_dom_extraction,1.4604,0.2721,1.4843,1.8988,2.1165
+stage2_page_inference_logreg,0.0527,0.0186,0.0493,0.0741,0.1146
+stage2_page_inference_xgb,0.9028,0.2767,0.8587,1.1642,1.4901
+stage2_page_explain_logreg,0.0479,0.0141,0.0447,0.0697,0.1028
+stage2_page_explain_xgb,3.8754,0.8117,3.6859,4.8063,7.1058
+hybrid_risk_fusion,1.3119,0.2589,1.2416,1.7819,1.9824
+dynamic_browser_render,844.0492,40.2083,827.7427,914.1723,948.3801

@@ -1,0 +1,6 @@
+profile,tau,alpha,page_model,n_samples,escalation_count,escalation_rate_pct,network_savings_pct,early_gating_misses,stage2_misses,final_false_negatives,false_positives,true_positives,true_negatives,accuracy,precision,recall,f1,roc_auc,pr_auc,fpr,fnr,brier_score,ece
+Profile 1 (High-Security Baseline),0.03,0.4,logreg,23676,23478,99.16,0.84,8,69,77,41,10123,13435,0.995,0.996,0.9925,0.9942,0.9989,0.9992,0.003,0.0075,0.0191,0.0808
+Profile 2 (Balanced Default),0.05,0.4,logreg,23676,23102,97.58,2.42,26,69,95,41,10105,13435,0.9943,0.996,0.9907,0.9933,0.9975,0.9983,0.003,0.0093,0.0197,0.0802
+Profile 3 (High-Throughput Proxy),0.15,0.4,logreg,23676,12790,54.02,45.98,1293,52,1345,19,8855,13457,0.9424,0.9979,0.8681,0.9285,0.9507,0.9588,0.0014,0.1319,0.0578,0.0421
+Profile 4 (Advanced High-Precision),0.03,0.4,xgb,23676,23478,99.16,0.84,8,49,57,17,10143,13459,0.9969,0.9983,0.9944,0.9964,0.999,0.9993,0.0013,0.0056,0.0181,0.0805
+Profile 5 (Advanced Balanced),0.05,0.4,xgb,23676,23102,97.58,2.42,26,49,75,17,10125,13459,0.9961,0.9983,0.9926,0.9955,0.9976,0.9984,0.0013,0.0074,0.0187,0.0798

@@ -1,0 +1,9 @@
+{
+  "dataset": "external_phishdb.csv.gz",
+  "sample_size": 10000,
+  "target_label": "phishing (1)",
+  "model_name": "Phase 2 Improved XGBoost",
+  "external_recall": 0.9125,
+  "correctly_flagged": 9125,
+  "missed": 875
+}

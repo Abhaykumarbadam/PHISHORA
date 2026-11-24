@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enterprise Cloud Analytics Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Vue.js unrendered mount point -->
+  </div>
+  <script>
+    document.getElementById("app").innerHTML = `
+      <div class="sidebar">
+        <img src="/logo.svg" alt="Analytics Logo">
+        <a href="/metrics">Metrics Overview</a>
+        <a href="/clusters">Cluster Health</a>
+        <a href="/alerts">Active Alerts</a>
+        <a href="/settings">Account Settings</a>
+        <a href="/docs">API Documentation</a>
+      </div>
+      <div class="content">
+        <h2>Cluster Telemetry</h2>
+        <p>All nodes healthy. 4.2M events processed per second across 12 availability zones.</p>
+        <img src="/charts/cpu_util.png" alt="CPU utilization chart">
+        <img src="/charts/network_io.png" alt="Network throughput chart">
+      </div>
+      <div class="footer">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <span>Copyright 2026 Enterprise Cloud Inc.</span>
+      </div>
+    `;
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "dataset_name": "external_phishdb_reconstructed.csv.gz",
+  "description": "2026 PhishingDatabase active links snapshot (pure out-of-distribution positive holdout)",
+  "sample_size": 10000,
+  "class_composition": "100% Phishing (Positive-Only Sensitivity Benchmark)",
+  "domain_overlap": 0,
+  "url_overlap": 0,
+  "historical_shipped_model": {
+    "mean": 0.8861038088798523,
+    "std": 0.2189442217350006,
+    "median": 0.9900947213172913,
+    "q25": 0.9122492074966431,
+    "q75": 0.9987813234329224,
+    "recall_at_05": 0.9132,
+    "recall_at_tau03": 0.9996,
+    "recall_at_tau05": 0.9986,
+    "correctly_flagged_at_05": 9132,
+    "missed_at_05": 868
+  },
+  "candidate_2b_model": {
+    "mean": 0.8884185552597046,
+    "std": 0.218685582280159,
+    "median": 0.9888139963150024,
+    "q25": 0.9162359237670898,
+    "q75": 0.998570442199707,
+    "recall_at_05": 0.9125,
+    "recall_at_tau03": 0.9993,
+    "recall_at_tau05": 0.999,
+    "correctly_flagged_at_05": 9125,
+    "missed_at_05": 875
+  },
+  "methodological_note": "Because this external holdout contains exclusively malicious phishing URLs, metrics requiring negative samples (Precision, False Positive Rate, Specificity, ROC-AUC, and PR-AUC) cannot be computed without fabricating artificial negative data. The evaluation is therefore strictly and honestly reported as a True Positive Rate (Sensitivity / Recall) benchmark under temporal and registrar distribution shift."
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "source_name": "PhiUSIIL-2024",
+    "filename": "PhiUSIIL_Phishing_URL_Dataset.csv",
+    "format": "CSV (with header: FILENAME,URL,54 features)",
+    "size_bytes": 56618549,
+    "sha256": "8e7e0331987e0f4dee0ca29df3b04e1913c19f2d60802c9a929c3e02aed2ff9a",
+    "total_lines": 235796,
+    "header_lines": 1,
+    "empty_lines": 0,
+    "malformed_lines": 0,
+    "total_data_records": 235795,
+    "label_distribution": {
+      "0": 134850,
+      "1": 100945
+    },
+    "exact_string_duplicates": 425,
+    "canonicalization_failures": 4,
+    "registered_domain_failures": 0,
+    "unique_canonical_urls": 234684,
+    "canonical_duplicates": 1107,
+    "unique_registered_domains": 197300,
+    "records_in_final_corpus_benign": 134849,
+    "records_in_final_corpus_phishing": 99834
+  },
+  {
+    "source_name": "PhishTank-2020",
+    "filename": "PhishTank_online_valid.csv",
+    "format": "CSV (with header: phish_id,url,...)",
+    "size_bytes": 3230869,
+    "sha256": "6a9cb453f9ff880c1e070ec0cbed68ca34541641de74c491100e7df830214fc9",
+    "total_lines": 14859,
+    "header_lines": 1,
+    "empty_lines": 0,
+    "malformed_lines": 0,
+    "total_data_records": 14858,
+    "label_distribution": {
+      "0": 0,
+      "1": 14858
+    },
+    "exact_string_duplicates": 3,
+    "canonicalization_failures": 0,
+    "registered_domain_failures": 0,
+    "unique_canonical_urls": 14730,
+    "canonical_duplicates": 128,
+    "unique_registered_domains": 6338,
+    "records_in_final_corpus": 14676
+  },
+  {
+    "source_name": "ISCX-URL-2016",
+    "filename": "ISCX_URL2016_benign.csv",
+    "format": "CSV (single column, no header)",
+    "size_bytes": 4139474,
+    "sha256": "07cd35b469ad2c1cbe8c4a56c59e76560b6253978e8e625e90286ff0f6bc18b2",
+    "total_lines": 35378,
+    "header_lines": 0,
+    "empty_lines": 0,
+    "malformed_lines": 0,
+    "total_data_records": 35378,
+    "label_distribution": {
+      "0": 35378,
+      "1": 0
+    },
+    "exact_string_duplicates": 0,
+    "canonicalization_failures": 0,
+    "registered_domain_failures": 0,
+    "unique_canonical_urls": 35378,
+    "canonical_duplicates": 0,
+    "unique_registered_domains": 307,
+    "records_in_final_corpus": 35378
+  },
+  {
+    "source_name": "CuratedLinks-2026",
+    "filename": "CuratedLinks_benign.txt",
+    "format": "Tab-separated (url, repo), no header",
+    "size_bytes": 3830866,
+    "sha256": "b02cade6137795026207b5ee5404cc1e46f99a985072c68921e5993edd506ae2",
+    "total_lines": 48485,
+    "header_lines": 0,
+    "empty_lines": 0,
+    "malformed_lines": 0,
+    "total_data_records": 48485,
+    "label_distribution": {
+      "0": 48485,
+      "1": 0
+    },
+    "exact_string_duplicates": 1538,
+    "canonicalization_failures": 3,
+    "registered_domain_failures": 0,
+    "unique_canonical_urls": 46075,
+    "canonical_duplicates": 2407,
+    "unique_registered_domains": 11656,
+    "distinct_valid_records_before_cap": 46944,
+    "records_after_30_per_domain_cap": 21617,
+    "records_in_final_corpus": 20790
+  },
+  {
+    "source_name": "PhishingDatabase-2026 (External Holdout)",
+    "filename": "PhishingDatabase_active_links.txt",
+    "format": "Plain text (one URL per line, '#' comments)",
+    "size_bytes": 4428872,
+    "sha256": "19d67cf60f53fa07906dd7c193bd8b1da970cec104631f5e1e91503340ca5367",
+    "total_lines": 59223,
+    "header_lines": 0,
+    "comment_lines": 0,
+    "empty_lines": 0,
+    "malformed_lines": 0,
+    "total_data_records": 59223,
+    "label_distribution": {
+      "0": 0,
+      "1": 59223
+    },
+    "exact_string_duplicates": 0,
+    "canonicalization_failures": 0,
+    "registered_domain_failures": 0,
+    "unique_canonical_urls": 59220,
+    "canonical_duplicates": 3,
+    "unique_registered_domains": 29792,
+    "records_sampled_for_holdout": 10000
+  }
+]

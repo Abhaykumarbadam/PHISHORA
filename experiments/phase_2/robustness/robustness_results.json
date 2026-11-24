@@ -1,0 +1,83 @@
+{
+  "url_perturbations": [
+    {
+      "perturbation": "Uppercase Scheme and Host",
+      "n_samples": 2000,
+      "label_invariance_pct": 100.0,
+      "mean_probability_shift": 0.0,
+      "max_probability_shift": 0.0
+    },
+    {
+      "perturbation": "Trailing Slash Variation",
+      "n_samples": 2000,
+      "label_invariance_pct": 98.3,
+      "mean_probability_shift": 0.012926392257213593,
+      "max_probability_shift": 0.5927437543869019
+    },
+    {
+      "perturbation": "Benign Query Addition",
+      "n_samples": 2000,
+      "label_invariance_pct": 90.55,
+      "mean_probability_shift": 0.12238791584968567,
+      "max_probability_shift": 0.7833367586135864
+    },
+    {
+      "perturbation": "URL Path Percent Encoding",
+      "n_samples": 2000,
+      "label_invariance_pct": 100.0,
+      "mean_probability_shift": 0.0005905430880375206,
+      "max_probability_shift": 0.4028490483760834
+    }
+  ],
+  "external_generalization": {
+    "dataset": "external_phishdb.csv.gz",
+    "sample_size": 10000,
+    "target_label": "phishing (1)",
+    "model_name": "Phase 2 Improved XGBoost",
+    "external_recall": 0.9125,
+    "correctly_flagged": 9125,
+    "missed": 875
+  },
+  "synthetic_lab_fixtures": [
+    {
+      "file": "brand_login.html",
+      "is_phishing_fixture": true,
+      "has_password": 1,
+      "has_forms": 1,
+      "num_iframes": 0,
+      "num_images": 0,
+      "num_links": 2,
+      "size_bytes": 818
+    },
+    {
+      "file": "clean_url_bad_page.html",
+      "is_phishing_fixture": false,
+      "has_password": 1,
+      "has_forms": 1,
+      "num_iframes": 1,
+      "num_images": 0,
+      "num_links": 1,
+      "size_bytes": 833
+    },
+    {
+      "file": "library.html",
+      "is_phishing_fixture": false,
+      "has_password": 0,
+      "has_forms": 1,
+      "num_iframes": 0,
+      "num_images": 3,
+      "num_links": 17,
+      "size_bytes": 2097
+    },
+    {
+      "file": "obfuscated.html",
+      "is_phishing_fixture": false,
+      "has_password": 0,
+      "has_forms": 1,
+      "num_iframes": 0,
+      "num_images": 0,
+      "num_links": 0,
+      "size_bytes": 664
+    }
+  ]
+}

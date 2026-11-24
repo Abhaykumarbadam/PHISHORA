@@ -1,0 +1,6 @@
+source_name,filename,format,size_bytes,sha256,total_lines,total_data_records,label_0_benign,label_1_phishing,exact_duplicates,canonicalization_failures,unique_canonical_urls,unique_registered_domains
+PhiUSIIL-2024,PhiUSIIL_Phishing_URL_Dataset.csv,"CSV (with header: FILENAME,URL,54 features)",56618549,8e7e0331987e0f4dee0ca29df3b04e1913c19f2d60802c9a929c3e02aed2ff9a,235796,235795,134850,100945,425,4,234684,197300
+PhishTank-2020,PhishTank_online_valid.csv,"CSV (with header: phish_id,url,...)",3230869,6a9cb453f9ff880c1e070ec0cbed68ca34541641de74c491100e7df830214fc9,14859,14858,0,14858,3,0,14730,6338
+ISCX-URL-2016,ISCX_URL2016_benign.csv,"CSV (single column, no header)",4139474,07cd35b469ad2c1cbe8c4a56c59e76560b6253978e8e625e90286ff0f6bc18b2,35378,35378,35378,0,0,0,35378,307
+CuratedLinks-2026,CuratedLinks_benign.txt,"Tab-separated (url, repo), no header",3830866,b02cade6137795026207b5ee5404cc1e46f99a985072c68921e5993edd506ae2,48485,48485,48485,0,1538,3,46075,11656
+PhishingDatabase-2026 (External Holdout),PhishingDatabase_active_links.txt,"Plain text (one URL per line, '#' comments)",4428872,19d67cf60f53fa07906dd7c193bd8b1da970cec104631f5e1e91503340ca5367,59223,59223,0,59223,0,0,59220,29792

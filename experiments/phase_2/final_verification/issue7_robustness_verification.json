@@ -1,0 +1,50 @@
+[
+  {
+    "perturbation": "Uppercase Scheme and Host",
+    "description": "Normalizes scheme/host to uppercase; RFC 3986 specifies scheme and host are case-insensitive.",
+    "sample_size": 2000,
+    "semantic_equivalence_preserved": true,
+    "predictions_unchanged": 2000,
+    "predictions_changed": 0,
+    "label_invariance_pct": 100.0,
+    "mean_probability_shift": 0.0,
+    "p95_probability_shift": 0.0,
+    "max_probability_shift": 0.0
+  },
+  {
+    "perturbation": "URL Path Percent Encoding",
+    "description": "Standard percent-encoding of path characters (e.g. spaces, symbols) into %xx escape codes.",
+    "sample_size": 2000,
+    "semantic_equivalence_preserved": true,
+    "predictions_unchanged": 2000,
+    "predictions_changed": 0,
+    "label_invariance_pct": 100.0,
+    "mean_probability_shift": 0.0005905430880375206,
+    "p95_probability_shift": 0.0,
+    "max_probability_shift": 0.4028490483760834
+  },
+  {
+    "perturbation": "Trailing Slash Variation",
+    "description": "Appends trailing slash if absent, removes if present; in practice many HTTP servers handle equivalently.",
+    "sample_size": 2000,
+    "semantic_equivalence_preserved": true,
+    "predictions_unchanged": 1966,
+    "predictions_changed": 34,
+    "label_invariance_pct": 98.3,
+    "mean_probability_shift": 0.012926392257213593,
+    "p95_probability_shift": 0.07799333333969116,
+    "max_probability_shift": 0.5927437543869019
+  },
+  {
+    "perturbation": "Benign Query Addition",
+    "description": "Appends tracking parameters (?utm_source=...); modifies URL query structure and length features.",
+    "sample_size": 2000,
+    "semantic_equivalence_preserved": false,
+    "predictions_unchanged": 1811,
+    "predictions_changed": 189,
+    "label_invariance_pct": 90.55,
+    "mean_probability_shift": 0.12238791584968567,
+    "p95_probability_shift": 0.43092262744903564,
+    "max_probability_shift": 0.7833367586135864
+  }
+]

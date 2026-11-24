@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme University Student Portal</title>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="Acme University official student services portal.">
+</head>
+<body>
+  <noscript>You need to enable JavaScript to run this application.</noscript>
+  <div id="root"></div>
+  <script>
+    // Simulated dynamic client-side mount
+    const root = document.getElementById("root");
+    root.innerHTML = `
+      <header>
+        <img src="/assets/acme_crest.png" alt="Acme University">
+        <nav>
+          <a href="/admissions">Admissions</a>
+          <a href="/courses">Course Catalog</a>
+          <a href="/library">Library</a>
+          <a href="/research">Research</a>
+        </nav>
+      </header>
+      <main>
+        <h1>Welcome to Acme Student Services</h1>
+        <p>Access your university library resources, student portal, and departmental contacts.</p>
+        <img src="/assets/campus_quad.jpg" alt="Campus Quad">
+        <img src="/assets/library_hall.jpg" alt="Library Hall">
+        <div class="quick-links">
+          <a href="https://facebook.com/acmeuniv">Facebook</a>
+          <a href="https://twitter.com/acmeuniv">Twitter</a>
+          <a href="https://linkedin.com/school/acmeuniv">LinkedIn</a>
+        </div>
+      </main>
+      <footer>
+        <p>Copyright 2026 Acme University. All rights reserved.</p>
+      </footer>
+    `;
+  </script>
+</body>
+</html>

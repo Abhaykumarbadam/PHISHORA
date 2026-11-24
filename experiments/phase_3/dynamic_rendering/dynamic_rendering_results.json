@@ -1,0 +1,150 @@
+[
+  {
+    "fixture": "spa_legitimate_dashboard.html",
+    "is_phishing_ground_truth": false,
+    "needs_browser_render": true,
+    "detection_reason": "empty_spa_container_#app",
+    "passive": {
+      "elapsed_ms": 55.01430000003893,
+      "num_images": 0,
+      "num_self_refs": 0,
+      "num_external_refs": 0,
+      "has_copyright": 1,
+      "p_phish_logreg": 0.9955348007629453,
+      "p_phish_xgb": 0.9990642666816711,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing"
+    },
+    "rendered": {
+      "elapsed_ms": 968.1034999994154,
+      "num_images": 3,
+      "num_self_refs": 7,
+      "num_external_refs": 0,
+      "has_copyright": 1,
+      "p_phish_logreg": 0.7061567160994007,
+      "p_phish_xgb": 0.24604855477809906,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Safe"
+    },
+    "adaptive_fallback": {
+      "browser_invoked": true,
+      "elapsed_ms": 886.7649000021629,
+      "p_phish_logreg": 0.7061567160994007,
+      "p_phish_xgb": 0.24604855477809906,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Safe",
+      "correct_classification": false
+    }
+  },
+  {
+    "fixture": "spa_legitimate_portal.html",
+    "is_phishing_ground_truth": false,
+    "needs_browser_render": true,
+    "detection_reason": "noscript_js_warning",
+    "passive": {
+      "elapsed_ms": 2.133699999831151,
+      "num_images": 0,
+      "num_self_refs": 0,
+      "num_external_refs": 0,
+      "has_copyright": 1,
+      "p_phish_logreg": 0.7854471517955973,
+      "p_phish_xgb": 0.9430964589118958,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing"
+    },
+    "rendered": {
+      "elapsed_ms": 871.4398000010988,
+      "num_images": 3,
+      "num_self_refs": 4,
+      "num_external_refs": 3,
+      "has_copyright": 1,
+      "p_phish_logreg": 0.018204438216607867,
+      "p_phish_xgb": 0.0031959873158484697,
+      "verdict_logreg": "Safe",
+      "verdict_xgb": "Safe"
+    },
+    "adaptive_fallback": {
+      "browser_invoked": true,
+      "elapsed_ms": 867.502399996738,
+      "p_phish_logreg": 0.018204438216607867,
+      "p_phish_xgb": 0.0031959873158484697,
+      "verdict_logreg": "Safe",
+      "verdict_xgb": "Safe",
+      "correct_classification": true
+    }
+  },
+  {
+    "fixture": "static_legitimate_library.html",
+    "is_phishing_ground_truth": false,
+    "needs_browser_render": false,
+    "detection_reason": "complete_or_static",
+    "passive": {
+      "elapsed_ms": 3.093200000876095,
+      "num_images": 2,
+      "num_self_refs": 4,
+      "num_external_refs": 0,
+      "has_copyright": 1,
+      "p_phish_logreg": 0.6353713761629893,
+      "p_phish_xgb": 0.600738525390625,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing"
+    },
+    "rendered": {
+      "elapsed_ms": 854.6494000001985,
+      "num_images": 2,
+      "num_self_refs": 4,
+      "num_external_refs": 0,
+      "has_copyright": 1,
+      "p_phish_logreg": 0.6353713761629893,
+      "p_phish_xgb": 0.600738525390625,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing"
+    },
+    "adaptive_fallback": {
+      "browser_invoked": false,
+      "elapsed_ms": 0.00039999940781854093,
+      "p_phish_logreg": 0.6353713761629893,
+      "p_phish_xgb": 0.600738525390625,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing",
+      "correct_classification": false
+    }
+  },
+  {
+    "fixture": "static_phishing_login.html",
+    "is_phishing_ground_truth": true,
+    "needs_browser_render": false,
+    "detection_reason": "complete_or_static",
+    "passive": {
+      "elapsed_ms": 2.028700000664685,
+      "num_images": 0,
+      "num_self_refs": 0,
+      "num_external_refs": 0,
+      "has_copyright": 0,
+      "p_phish_logreg": 0.999959276022213,
+      "p_phish_xgb": 0.9999990463256836,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing"
+    },
+    "rendered": {
+      "elapsed_ms": 948.349700000108,
+      "num_images": 0,
+      "num_self_refs": 0,
+      "num_external_refs": 0,
+      "has_copyright": 0,
+      "p_phish_logreg": 0.999959276022213,
+      "p_phish_xgb": 0.9999990463256836,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing"
+    },
+    "adaptive_fallback": {
+      "browser_invoked": false,
+      "elapsed_ms": 0.0005999972927384079,
+      "p_phish_logreg": 0.999959276022213,
+      "p_phish_xgb": 0.9999990463256836,
+      "verdict_logreg": "Phishing",
+      "verdict_xgb": "Phishing",
+      "correct_classification": true
+    }
+  }
+]

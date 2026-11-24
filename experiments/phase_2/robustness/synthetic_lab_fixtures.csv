@@ -1,0 +1,5 @@
+file,is_phishing_fixture,has_password,has_forms,num_iframes,num_images,num_links,size_bytes
+brand_login.html,True,1,1,0,0,2,818
+clean_url_bad_page.html,False,1,1,1,0,1,833
+library.html,False,0,1,0,3,17,2097
+obfuscated.html,False,0,1,0,0,0,664

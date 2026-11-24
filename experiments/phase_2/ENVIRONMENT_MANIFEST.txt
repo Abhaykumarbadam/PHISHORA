@@ -1,0 +1,23 @@
+PHISHORA AI — PHASE 2 ENVIRONMENT MANIFEST
+==================================================
+Timestamp: 2026-11-17 23:08:00
+OS: Windows 10 (10.0.26300)
+Platform Machine: AMD64
+Python Version: 3.10.11
+Python Executable: C:\Users\sriab\AppData\Local\Programs\Python\Python310\python.exe
+Git Branch: phase-2-model-improvement
+Starting Commit: 0ac4f326fb17daf84e669976eea505b9efa8870d
+
+Installed Core Package Versions:
+--------------------------------------------------
+numpy               : 2.2.6
+scikit-learn        : 1.6.1
+joblib              : 1.5.0
+xgboost             : 3.1.1
+flask               : 3.1.2
+requests            : 2.32.5
+beautifulsoup4      : 4.13.4
+lxml                : 6.0.0
+pandas              : 2.2.3
+matplotlib          : 3.10.3
+pytest              : 8.4.2

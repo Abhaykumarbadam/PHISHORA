@@ -1,0 +1,107 @@
+{
+  "execution_date": "2026-11-17 22:35:58",
+  "elapsed_seconds": 181.69,
+  "reproducibility": {
+    "urls_csv_gz_identical": false,
+    "phiusiil_pages_csv_gz_identical": false,
+    "external_phishdb_csv_gz_identical": false
+  },
+  "log_events": [
+    {
+      "timestamp": "2026-11-17 22:32:57",
+      "message": "Starting Phase 1 Dataset Reconstruction..."
+    },
+    {
+      "timestamp": "2026-11-17 22:32:57",
+      "message": "Loading PhiUSIIL raw dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:32:58",
+      "message": "Loading PhishTank raw dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:32:58",
+      "message": "Loading ISCX-URL-2016 raw dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:32:59",
+      "message": "Loading CuratedLinks raw dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:33:01",
+      "message": "Combined raw records ingested: 307,648"
+    },
+    {
+      "timestamp": "2026-11-17 22:33:01",
+      "message": "Parsing and canonicalizing URLs..."
+    },
+    {
+      "timestamp": "2026-11-17 22:33:12",
+      "message": "Invalid URLs excluded: 4; valid records remaining: 307,644"
+    },
+    {
+      "timestamp": "2026-11-17 22:33:12",
+      "message": "Checking for conflicting labels on canonical URLs..."
+    },
+    {
+      "timestamp": "2026-11-17 22:33:13",
+      "message": "Conflicting label records excluded: 2; records remaining: 307,642"
+    },
+    {
+      "timestamp": "2026-11-17 22:33:13",
+      "message": "Deduplicating canonical URLs..."
+    },
+    {
+      "timestamp": "2026-11-17 22:33:13",
+      "message": "Duplicates excluded: 2,115; final de-duplicated records: 305,527"
+    },
+    {
+      "timestamp": "2026-11-17 22:33:13",
+      "message": "Applying domain-disjoint stratified splitting (70 train / 10 val / 20 test)..."
+    },
+    {
+      "timestamp": "2026-11-17 22:35:32",
+      "message": "Saved reconstructed URLs to C:\\Users\\sriab\\OneDrive\\Desktop\\Projects\\PHISHORA\\experiments\\phase_1_dataset_audit\\reconstructed\\urls_reconstructed.csv.gz"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:32",
+      "message": "Reconstructing Stage-2 page evidence dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:35:53",
+      "message": "Saved reconstructed page dataset to C:\\Users\\sriab\\OneDrive\\Desktop\\Projects\\PHISHORA\\experiments\\phase_1_dataset_audit\\reconstructed\\phiusiil_pages_reconstructed.csv.gz"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:53",
+      "message": "Reconstructing external holdout dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:35:56",
+      "message": "Saved reconstructed external holdout to C:\\Users\\sriab\\OneDrive\\Desktop\\Projects\\PHISHORA\\experiments\\phase_1_dataset_audit\\reconstructed\\external_phishdb_reconstructed.csv.gz"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:56",
+      "message": "Saved 2,121 excluded records to C:\\Users\\sriab\\OneDrive\\Desktop\\Projects\\PHISHORA\\experiments\\phase_1_dataset_audit\\reconstructed\\excluded_records.csv.gz"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:57",
+      "message": "Saved summary to C:\\Users\\sriab\\OneDrive\\Desktop\\Projects\\PHISHORA\\experiments\\phase_1_dataset_audit\\reconstructed\\dataset_summary_reconstructed.json"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:57",
+      "message": "Comparing reconstructed dataset with original processed dataset..."
+    },
+    {
+      "timestamp": "2026-11-17 22:35:58",
+      "message": "Exact row-for-row match for urls.csv.gz: False"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:58",
+      "message": "Exact row-for-row match for phiusiil_pages.csv.gz: False"
+    },
+    {
+      "timestamp": "2026-11-17 22:35:58",
+      "message": "Exact row-for-row match for external_phishdb.csv.gz: False"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "splits_summary": {
+    "train": {
+      "records": 213869,
+      "unique_domains": 149758,
+      "unique_urls": 213869
+    },
+    "val": {
+      "records": 30552,
+      "unique_domains": 21396,
+      "unique_urls": 30552
+    },
+    "test": {
+      "records": 61106,
+      "unique_domains": 42775,
+      "unique_urls": 61106
+    },
+    "external_holdout": {
+      "records": 10000,
+      "unique_domains": 9342,
+      "unique_urls": 10000
+    }
+  },
+  "domain_leakage": {
+    "train_val_overlap_count": 0,
+    "train_test_overlap_count": 0,
+    "val_test_overlap_count": 0,
+    "main_corpus_external_holdout_overlap_count": 0,
+    "train_external_overlap_count": 0,
+    "val_external_overlap_count": 0,
+    "test_external_overlap_count": 0,
+    "train_val_overlap_domains": [],
+    "train_test_overlap_domains": [],
+    "val_test_overlap_domains": [],
+    "external_overlap_domains": []
+  },
+  "url_leakage": {
+    "train_val_url_overlap": 0,
+    "train_test_url_overlap": 0,
+    "val_test_url_overlap": 0,
+    "main_external_url_overlap": 0
+  },
+  "page_dataset_audit": {
+    "total_page_records": 234683,
+    "page_train_records": 163959,
+    "page_val_records": 23676,
+    "page_test_records": 47048,
+    "page_train_val_url_overlap": 0,
+    "page_train_test_url_overlap": 0,
+    "page_val_test_url_overlap": 0,
+    "split_mismatches_vs_urls_dataset": 0
+  }
+}

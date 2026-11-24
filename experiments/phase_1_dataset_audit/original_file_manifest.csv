@@ -1,0 +1,32 @@
+filepath,size_bytes,mtime,sha256
+3 Dataset\raw\CuratedLinks_benign.txt,3830866,2026-10-29 18:44:08,b02cade6137795026207b5ee5404cc1e46f99a985072c68921e5993edd506ae2
+3 Dataset\raw\ISCX_URL2016_benign.csv,4139474,2026-10-29 18:44:08,07cd35b469ad2c1cbe8c4a56c59e76560b6253978e8e625e90286ff0f6bc18b2
+3 Dataset\raw\PhishingDatabase_active_links.txt,4428872,2026-10-29 18:44:08,19d67cf60f53fa07906dd7c193bd8b1da970cec104631f5e1e91503340ca5367
+3 Dataset\raw\PhishTank_online_valid.csv,3230869,2026-10-29 18:44:08,6a9cb453f9ff880c1e070ec0cbed68ca34541641de74c491100e7df830214fc9
+3 Dataset\raw\PhiUSIIL_Phishing_URL_Dataset.csv,56618549,2026-10-29 18:44:08,8e7e0331987e0f4dee0ca29df3b04e1913c19f2d60802c9a929c3e02aed2ff9a
+3 Dataset\processed\urls.csv.gz,6674443,2026-10-29 18:44:08,a236c752e01f0e5b9a7edfc6145ffd9d996b5276ffdcc19aafb05dcda4f88c93
+3 Dataset\processed\phiusiil_pages.csv.gz,6922602,2026-10-29 18:44:08,995fee38129d5818378b00b5a871b56fd6bc1ca46e4885e0ac320c6feedfa232
+3 Dataset\processed\external_phishdb.csv.gz,262694,2026-10-29 18:44:08,3d4b04801cabfeff9b2196c21f591a3144027668a6bfdf150de30988926427e9
+3 Dataset\processed\data_summary.json,2067,2026-10-29 18:44:08,610f7344ce98f094db0fc8ddb6778b099140cb856813d635323c1023d14cb5d8
+2 Source Code\phishora_ai\data\processed\urls.csv.gz,6674443,2026-10-29 18:44:12,a236c752e01f0e5b9a7edfc6145ffd9d996b5276ffdcc19aafb05dcda4f88c93
+2 Source Code\phishora_ai\data\processed\phiusiil_pages.csv.gz,6922602,2026-10-29 18:44:12,995fee38129d5818378b00b5a871b56fd6bc1ca46e4885e0ac320c6feedfa232
+2 Source Code\phishora_ai\data\processed\external_phishdb.csv.gz,262694,2026-10-29 18:44:12,3d4b04801cabfeff9b2196c21f591a3144027668a6bfdf150de30988926427e9
+2 Source Code\phishora_ai\data\processed\data_summary.json,2067,2026-10-29 18:44:12,610f7344ce98f094db0fc8ddb6778b099140cb856813d635323c1023d14cb5d8
+2 Source Code\phishora_ai\models\url_model.json,1560058,2026-10-29 18:44:12,a79ebae09d30185616fbfbdf3e4df606e93f942589651c05fc2ae7670b0a9f3f
+2 Source Code\phishora_ai\models\url_model_meta.json,883,2026-10-29 18:44:12,023ec5eb5e76e970eda243fc688b14c459ba9bdbebccf455585f4f5da0f28c91
+2 Source Code\phishora_ai\models\url_model.joblib,364691,2026-10-29 18:44:12,c31bc40afe7bce4226994df3a9b096200e083fc92273705b30fdb3f2aefae109
+2 Source Code\phishora_ai\models\url_model_full.joblib,370264,2026-10-29 18:44:12,4609544cce2cf681dac261c2381a93903bb212f31343a21733ee15b143c84ed6
+2 Source Code\phishora_ai\models\page_model.json,2314,2026-10-29 18:44:12,c7fef95e70f8c448410481472fa255c327be686684d5d0948e0dce1236425ab6
+2 Source Code\phishora_ai\models\page_model.joblib,2048,2026-10-29 18:44:12,b9980beddabec26f434ee4b475855d0f1c69e0f5171a5d2f13475a892c818850
+2 Source Code\phishora_ai\models\page_model_27feat.json,2489,2026-10-29 18:44:12,6c7d1194a0200b1b7524b48bc8ae2d11aa01377049bad1a2add90049d1558b44
+2 Source Code\phishora_ai\models\risk_config.json,55,2026-10-29 18:44:12,4c13a0195ce1471947f8341f7c6494f610242a1e33ae3f466d16ed26a4da9850
+2 Source Code\phishora_ai\models\risk_config_27feat.json,56,2026-10-29 18:44:12,bdfb644b08f3c9057784529baf643eaebd6a6d327ffdeadbc2d1050bc7092d63
+4 Trained Models and Results\models\url_model.json,1560058,2026-10-29 18:44:08,a79ebae09d30185616fbfbdf3e4df606e93f942589651c05fc2ae7670b0a9f3f
+4 Trained Models and Results\models\url_model_meta.json,883,2026-10-29 18:44:08,023ec5eb5e76e970eda243fc688b14c459ba9bdbebccf455585f4f5da0f28c91
+4 Trained Models and Results\models\url_model.joblib,364691,2026-10-29 18:44:08,c31bc40afe7bce4226994df3a9b096200e083fc92273705b30fdb3f2aefae109
+4 Trained Models and Results\models\url_model_full.joblib,370264,2026-10-29 18:44:08,4609544cce2cf681dac261c2381a93903bb212f31343a21733ee15b143c84ed6
+4 Trained Models and Results\models\page_model.json,2314,2026-10-29 18:44:08,c7fef95e70f8c448410481472fa255c327be686684d5d0948e0dce1236425ab6
+4 Trained Models and Results\models\page_model.joblib,2048,2026-10-29 18:44:08,b9980beddabec26f434ee4b475855d0f1c69e0f5171a5d2f13475a892c818850
+4 Trained Models and Results\models\page_model_27feat.json,2489,2026-10-29 18:44:08,6c7d1194a0200b1b7524b48bc8ae2d11aa01377049bad1a2add90049d1558b44
+4 Trained Models and Results\models\risk_config.json,55,2026-10-29 18:44:08,4c13a0195ce1471947f8341f7c6494f610242a1e33ae3f466d16ed26a4da9850
+4 Trained Models and Results\models\risk_config_27feat.json,56,2026-10-29 18:44:08,bdfb644b08f3c9057784529baf643eaebd6a6d327ffdeadbc2d1050bc7092d63

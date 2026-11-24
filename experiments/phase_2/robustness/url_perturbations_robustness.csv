@@ -1,0 +1,5 @@
+perturbation,n_samples,label_invariance_pct,mean_probability_shift,max_probability_shift
+Uppercase Scheme and Host,2000,100.0,0.0,0.0
+Trailing Slash Variation,2000,98.3,0.012926392257213593,0.5927437543869019
+Benign Query Addition,2000,90.55,0.12238791584968567,0.7833367586135864
+URL Path Percent Encoding,2000,100.0,0.0005905430880375206,0.4028490483760834

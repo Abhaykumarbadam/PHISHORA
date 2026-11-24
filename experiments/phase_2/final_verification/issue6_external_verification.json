@@ -1,0 +1,13 @@
+{
+  "dataset": "external_phishdb.csv.gz",
+  "total_records": 10000,
+  "phishing_count": 10000,
+  "legitimate_count": 0,
+  "unique_urls": 10000,
+  "unique_domains": 9342,
+  "url_overlap_with_main_corpus": 0,
+  "domain_overlap_with_main_corpus": 0,
+  "correctly_flagged_tp": 9125,
+  "missed_fn": 875,
+  "external_recall": 0.9125
+}
