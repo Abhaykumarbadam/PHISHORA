@@ -1,0 +1,61 @@
+{
+  "n_primary_pages": 28,
+  "passive_ms": {
+    "mean": 23.74,
+    "median_p50": 20.43,
+    "p95": 53.94,
+    "max": 78.3
+  },
+  "proto_b1_ms": {
+    "mean": 1243.73,
+    "median_p50": 1183.74,
+    "p95": 1735.41,
+    "max": 2220.34
+  },
+  "b2_unhardened_cold_ms": {
+    "mean": 888.15,
+    "median_p50": 872.81,
+    "p95": 971.62,
+    "max": 1231.75
+  },
+  "hardened_cold_total_ms": {
+    "mean": 2305.45,
+    "median_p50": 2291.66,
+    "p95": 2792.57,
+    "max": 3096.45
+  },
+  "hardened_cold_startup_ms": {
+    "mean": 163.37,
+    "median_p50": 148.68,
+    "p95": 283.86,
+    "max": 322.34
+  },
+  "hardened_cold_nav_render_ms": {
+    "mean": 881.6,
+    "median_p50": 854.61,
+    "p95": 1140.82,
+    "max": 1185.93
+  },
+  "hardened_warm_total_ms": {
+    "mean": 700.75,
+    "median_p50": 678.27,
+    "p95": 816.59,
+    "max": 880.4
+  },
+  "hardened_cold_rss_mb": {
+    "mean": 119.46,
+    "median_p50": 123.47,
+    "p95": 128.11,
+    "max": 209.61
+  },
+  "hardened_cold_cpu_s": {
+    "mean": 0.61,
+    "median_p50": 0.61,
+    "p95": 0.76,
+    "max": 0.83
+  },
+  "primary_timeout_rate": 0.0,
+  "primary_crash_rate": 0.0,
+  "total_orphans_all_32": 0,
+  "all_profiles_cleaned_32": true
+}

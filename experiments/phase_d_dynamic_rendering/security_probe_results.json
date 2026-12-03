@@ -1,0 +1,115 @@
+{
+  "prototype_ssrf_and_schemes": {
+    "subresource_img_ssrf": {
+      "canary_requests_received": 0,
+      "paths_hit": [],
+      "upgrade_headers": [],
+      "elapsed_ms": 948.3,
+      "returned_internal_body": false
+    },
+    "fetch_api_ssrf": {
+      "canary_requests_received": 0,
+      "paths_hit": [],
+      "upgrade_headers": [],
+      "elapsed_ms": 919.3,
+      "returned_internal_body": false
+    },
+    "js_redirect_ssrf": {
+      "canary_requests_received": 2,
+      "paths_hit": [
+        "/canary-js-redir",
+        "/favicon.ico"
+      ],
+      "upgrade_headers": [],
+      "elapsed_ms": 1037.6,
+      "returned_internal_body": true
+    },
+    "meta_refresh_ssrf": {
+      "canary_requests_received": 2,
+      "paths_hit": [
+        "/canary-meta-redir",
+        "/favicon.ico"
+      ],
+      "upgrade_headers": [],
+      "elapsed_ms": 904.7,
+      "returned_internal_body": true
+    },
+    "websocket_ssrf": {
+      "canary_requests_received": 0,
+      "paths_hit": [],
+      "upgrade_headers": [],
+      "elapsed_ms": 896.0,
+      "returned_internal_body": false
+    },
+    "passive_safe_fetch_loopback": {
+      "fetched": false,
+      "error": "Refusing to fetch a private/loopback address (SSRF protection)",
+      "canary_requests_received": 0
+    },
+    "direct_chrome_file_uri": {
+      "leaked_local_file": true,
+      "returncode": 0
+    },
+    "data_uri_iframe_file_scheme": {
+      "leaked_in_parent_dom": false
+    },
+    "passive_safe_fetch_file_uri": {
+      "fetched": false,
+      "error": "Unsupported scheme 'file': only http and https are analysed"
+    }
+  },
+  "prototype_cli_and_process": {
+    "large_html_bytes": 35159,
+    "large_html_hydrated": false,
+    "large_html_silent_fallback": true,
+    "large_html_ms": 4.1,
+    "infinite_loop_timeout_s": 1.5,
+    "hung_past_5s_on_orphan_pipes": true,
+    "surviving_headless_chrome_orphans": 2,
+    "orphan_samples": [
+      {
+        "pid": 5620,
+        "cmd": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer --noerrdialogs --user-data-dir=C:\\Users\\Madhu\\AppD"
+      },
+      {
+        "pid": 14984,
+        "cmd": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=crashpad-handler --user-data-dir=C:\\Users\\Madhu\\AppData\\Loc"
+      }
+    ]
+  },
+  "hardened_sandboxed_playwright_guard": {
+    "subresource_img_ssrf": {
+      "canary_requests_received": 0,
+      "blocked_by_guard": [
+        "non_public:127.0.0.1:/canary-img"
+      ],
+      "returned_internal_body": false
+    },
+    "fetch_api_ssrf": {
+      "canary_requests_received": 0,
+      "blocked_by_guard": [
+        "non_public:127.0.0.1:/canary-fetch"
+      ],
+      "returned_internal_body": false
+    },
+    "js_redirect_ssrf": {
+      "canary_requests_received": 0,
+      "blocked_by_guard": [
+        "non_public:127.0.0.1:/canary-js-redir"
+      ],
+      "returned_internal_body": false
+    },
+    "meta_refresh_ssrf": {
+      "canary_requests_received": 0,
+      "blocked_by_guard": [
+        "non_public:127.0.0.1:/canary-meta-redir"
+      ],
+      "returned_internal_body": false
+    },
+    "websocket_ssrf": {
+      "canary_requests_received": 1,
+      "blocked_by_guard": [],
+      "returned_internal_body": false
+    }
+  }
+}

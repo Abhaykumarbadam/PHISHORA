@@ -1,0 +1,18 @@
+# Phase D3 Experimental Infrastructure Image (Egress Proxy, NetNS Firewall Anchor, Controlled Lab/Canary)
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    iptables \
+    iproute2 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY egress_guard_proxy.py /app/egress_guard_proxy.py
+COPY firewall_init.sh /app/firewall_init.sh
+COPY proxy_entrypoint.py /app/proxy_entrypoint.py
+COPY lab_canary_entrypoint.py /app/lab_canary_entrypoint.py
+RUN sed -i 's/\r$//' /app/firewall_init.sh && chmod +x /app/firewall_init.sh

@@ -1,0 +1,28 @@
+# Phase D3 Experimental Isolated Browser Container (Research-Only)
+# Non-root, no --no-sandbox, designed to run with:
+#   --cap-drop=ALL --security-opt=no-new-privileges:true --read-only
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/home/browser \
+    CHROMIUM_BIN=/usr/bin/chromium
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    chromium \
+    ca-certificates \
+    fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir playwright psutil
+
+RUN groupadd -g 10001 browser \
+    && useradd -u 10001 -g 10001 -m -d /home/browser -s /usr/sbin/nologin browser \
+    && mkdir -p /app /home/browser/.cache \
+    && chown -R 10001:10001 /home/browser
+
+WORKDIR /app
+COPY --chown=10001:10001 container_browser_runner.py /app/container_browser_runner.py
+
+USER 10001:10001
+ENTRYPOINT ["python", "/app/container_browser_runner.py"]

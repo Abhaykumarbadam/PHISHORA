@@ -1,0 +1,8 @@
+{
+  "total_security_tests": 21,
+  "passed": 21,
+  "failed": 0,
+  "total_canary_hits": 0,
+  "total_orphan_processes": 0,
+  "all_temp_cleaned": true
+}

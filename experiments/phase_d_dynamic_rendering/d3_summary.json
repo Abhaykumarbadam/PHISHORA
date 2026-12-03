@@ -1,0 +1,23 @@
+{
+  "docker_info": "29.9.3|2|linux",
+  "chromium_version": "Chromium 156.0.8078.114 built on Debian GNU/Linux 13 (trixie)",
+  "iptables_rules": "=== IPv4 iptables rules ===\n-P INPUT DROP\n-P FORWARD DROP\n-P OUTPUT DROP\n-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A OUTPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A OUTPUT -d 172.30.10.10/32 -p tcp -m tcp --dport 3128 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT\n=== IPv6 ip6tables rules ===\n-P INPUT DROP\n-P FORWARD DROP\n-P OUTPUT DROP\n",
+  "security_tests_total": 29,
+  "security_tests_passed": 29,
+  "security_tests_failed": 0,
+  "resource_tests_total": 7,
+  "resource_tests_passed": 7,
+  "container_in_proc_cold_median_ms": 2052.22,
+  "container_in_proc_cold_p95_ms": 2145.67,
+  "container_cold_startup_median_ms": 234.51,
+  "container_cold_nav_median_ms": 751.17,
+  "container_warm_median_ms": 1073.44,
+  "container_warm_p95_ms": 1253.63,
+  "container_docker_run_wall_median_ms": 3127.87,
+  "container_docker_run_wall_p95_ms": 3780.42,
+  "container_peak_rss_median_mb": 919.21,
+  "container_cgroup_cold_peak_median_mb": 286.04,
+  "container_cgroup_memory_peak": "299929600",
+  "container_cgroup_cpu_stat": "usage_usec 29603808\nuser_usec 21097902\nsystem_usec 8505905\nnice_usec 0\nnr_periods 173\nnr_throttled 117\nthrottled_usec 19308946\nnr_bursts 0\nburst_usec 0",
+  "warm_orphans": 0
+}

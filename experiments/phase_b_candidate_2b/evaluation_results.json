@@ -1,0 +1,592 @@
+{
+  "datasets": {
+    "main_total": 305527,
+    "main_unique_urls": 305527,
+    "main_duplicate_urls": 0,
+    "main_unique_domains": 213929,
+    "splits": {
+      "train": {
+        "total": 213869,
+        "benign": 133712,
+        "phishing": 80157,
+        "phishing_pct": 37.48,
+        "unique_urls": 213869,
+        "unique_domains": 149758
+      },
+      "val": {
+        "total": 30552,
+        "benign": 19101,
+        "phishing": 11451,
+        "phishing_pct": 37.48,
+        "unique_urls": 30552,
+        "unique_domains": 21396
+      },
+      "test": {
+        "total": 61106,
+        "benign": 38204,
+        "phishing": 22902,
+        "phishing_pct": 37.48,
+        "unique_urls": 61106,
+        "unique_domains": 42775
+      }
+    },
+    "by_source": [
+      {
+        "source": "CuratedLinks-2026",
+        "label": 0,
+        "count": 20790
+      },
+      {
+        "source": "ISCX-URL-2016",
+        "label": 0,
+        "count": 35378
+      },
+      {
+        "source": "PhiUSIIL-2024",
+        "label": 0,
+        "count": 134849
+      },
+      {
+        "source": "PhiUSIIL-2024",
+        "label": 1,
+        "count": 99834
+      },
+      {
+        "source": "PhishTank-2020",
+        "label": 1,
+        "count": 14676
+      }
+    ],
+    "external_total": 10000,
+    "external_unique_domains": 9342,
+    "page_total": 234683,
+    "domain_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0,
+      "main_external": 0
+    },
+    "url_overlaps": {
+      "train_test": 0,
+      "main_external": 0
+    }
+  },
+  "features": {
+    "deploy_feature_count": 40,
+    "prod_meta_matches_exact_order": true,
+    "cand_meta_matches_exact_order": true,
+    "prod_num_feature_booster": 40,
+    "cand_num_feature_booster": 40,
+    "prod_base_score_raw": "3.7734786E-1",
+    "cand_base_score_raw": "[3.7479484E-1]",
+    "cache_vs_live_max_abs_diff_200_urls": 0.0,
+    "excluded_shortcut_features": [
+      "is_https",
+      "has_www"
+    ]
+  },
+  "validation": {
+    "production": {
+      "accuracy": 0.8758837391987431,
+      "precision": 0.8859993952222558,
+      "recall": 0.7676185485983756,
+      "f1": 0.8225715889949466,
+      "roc_auc": 0.9144086440088565,
+      "pr_auc": 0.9018525212670595,
+      "fpr": 0.0592115596042092,
+      "fnr": 0.2323814514016243,
+      "tn": 17970,
+      "fp": 1131,
+      "fn": 2661,
+      "tp": 8790
+    },
+    "candidate_2b": {
+      "accuracy": 0.8731997905210788,
+      "precision": 0.8596108210726151,
+      "recall": 0.7908479608767793,
+      "f1": 0.8237969617029018,
+      "roc_auc": 0.9161848585307714,
+      "pr_auc": 0.9028859494871064,
+      "fpr": 0.07743050102088896,
+      "fnr": 0.20915203912322067,
+      "tn": 17622,
+      "fp": 1479,
+      "fn": 2395,
+      "tp": 9056
+    }
+  },
+  "test": {
+    "production": {
+      "accuracy": 0.8631558275783066,
+      "precision": 0.845532319391635,
+      "recall": 0.7767880534451139,
+      "f1": 0.8097037003322561,
+      "roc_auc": 0.9092429958421027,
+      "pr_auc": 0.8970992170969486,
+      "fpr": 0.08506962621715004,
+      "fnr": 0.22321194655488605,
+      "tn": 34954,
+      "fp": 3250,
+      "fn": 5112,
+      "tp": 17790,
+      "brier": 0.10626330351483958,
+      "ece": 0.028004133528953735,
+      "batch_ms_per_url": 0.00268
+    },
+    "candidate_2b": {
+      "accuracy": 0.8572971557621183,
+      "precision": 0.8157730673316709,
+      "recall": 0.7998864727971357,
+      "f1": 0.8077516645354733,
+      "roc_auc": 0.9101919928023885,
+      "pr_auc": 0.8995567894174044,
+      "fpr": 0.10828709035703067,
+      "fnr": 0.20011352720286438,
+      "tn": 34067,
+      "fp": 4137,
+      "fn": 4583,
+      "tp": 18319,
+      "brier": 0.11420755635924229,
+      "ece": 0.0807220409107148,
+      "batch_ms_per_url": 0.00426
+    }
+  },
+  "classification_reports": {
+    "production": "              precision    recall  f1-score   support\n\n      Benign     0.8724    0.9149    0.8932     38204\n    Phishing     0.8455    0.7768    0.8097     22902\n\n    accuracy                         0.8632     61106\n   macro avg     0.8590    0.8459    0.8514     61106\nweighted avg     0.8623    0.8632    0.8619     61106\n",
+    "candidate_2b": "              precision    recall  f1-score   support\n\n      Benign     0.8814    0.8917    0.8865     38204\n    Phishing     0.8158    0.7999    0.8078     22902\n\n    accuracy                         0.8573     61106\n   macro avg     0.8486    0.8458    0.8471     61106\nweighted avg     0.8568    0.8573    0.8570     61106\n"
+  },
+  "external_2026": {
+    "n": 10000,
+    "prod_recall_05": 0.9132,
+    "cand_recall_05": 0.9341,
+    "prod_gate_003": 0.9996,
+    "cand_gate_003": 1.0,
+    "prod_gate_005": 0.9986,
+    "cand_gate_005": 0.9993
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.03,
+      "prod_f1": 0.5825,
+      "cand_f1": 0.5791,
+      "prod_recall": 0.9997,
+      "cand_recall": 0.9999,
+      "prod_fpr": 0.8589,
+      "cand_fpr": 0.8711,
+      "prod_fp": 32813,
+      "cand_fp": 33281,
+      "prod_ext_recall": 0.9996,
+      "cand_ext_recall": 1.0
+    },
+    {
+      "threshold": 0.05,
+      "prod_f1": 0.5884,
+      "cand_f1": 0.5834,
+      "prod_recall": 0.9987,
+      "cand_recall": 0.9996,
+      "prod_fpr": 0.837,
+      "cand_fpr": 0.8554,
+      "prod_fp": 31975,
+      "cand_fp": 32680,
+      "prod_ext_recall": 0.9986,
+      "cand_ext_recall": 0.9993
+    },
+    {
+      "threshold": 0.15,
+      "prod_f1": 0.7311,
+      "cand_f1": 0.6146,
+      "prod_recall": 0.8867,
+      "cand_recall": 0.9868,
+      "prod_fpr": 0.323,
+      "cand_fpr": 0.7341,
+      "prod_fp": 12340,
+      "cand_fp": 28047,
+      "prod_ext_recall": 0.9754,
+      "cand_ext_recall": 0.997
+    },
+    {
+      "threshold": 0.35,
+      "prod_f1": 0.8072,
+      "cand_f1": 0.7955,
+      "prod_recall": 0.8074,
+      "cand_recall": 0.832,
+      "prod_fpr": 0.1158,
+      "cand_fpr": 0.1557,
+      "prod_fp": 4423,
+      "cand_fp": 5950,
+      "prod_ext_recall": 0.9395,
+      "cand_ext_recall": 0.9565
+    },
+    {
+      "threshold": 0.5,
+      "prod_f1": 0.8097,
+      "cand_f1": 0.8078,
+      "prod_recall": 0.7768,
+      "cand_recall": 0.7999,
+      "prod_fpr": 0.0851,
+      "cand_fpr": 0.1083,
+      "prod_fp": 3250,
+      "cand_fp": 4137,
+      "prod_ext_recall": 0.9132,
+      "cand_ext_recall": 0.9341
+    },
+    {
+      "threshold": 0.65,
+      "prod_f1": 0.8009,
+      "cand_f1": 0.8055,
+      "prod_recall": 0.7346,
+      "cand_recall": 0.7708,
+      "prod_fpr": 0.0599,
+      "cand_fpr": 0.0857,
+      "prod_fp": 2287,
+      "cand_fp": 3274,
+      "prod_ext_recall": 0.8739,
+      "cand_ext_recall": 0.9057
+    }
+  ],
+  "per_source_test": [
+    {
+      "source": "CuratedLinks-2026",
+      "n": 4170,
+      "phish_count": 0,
+      "prod_acc": 0.7964,
+      "cand_acc": 0.736,
+      "prod_fp": 849,
+      "cand_fp": 1101,
+      "prod_fn": 0,
+      "cand_fn": 0
+    },
+    {
+      "source": "ISCX-URL-2016",
+      "n": 7171,
+      "phish_count": 0,
+      "prod_acc": 0.7668,
+      "cand_acc": 0.7288,
+      "prod_fp": 1672,
+      "cand_fp": 1945,
+      "prod_fn": 0,
+      "cand_fn": 0
+    },
+    {
+      "source": "PhiUSIIL-2024",
+      "n": 47048,
+      "phish_count": 20185,
+      "prod_acc": 0.8829,
+      "cand_acc": 0.8843,
+      "prod_fp": 729,
+      "cand_fp": 1091,
+      "prod_fn": 4782,
+      "cand_fn": 4354
+    },
+    {
+      "source": "PhishTank-2020",
+      "n": 2717,
+      "phish_count": 2717,
+      "prod_acc": 0.8785,
+      "cand_acc": 0.9157,
+      "prod_fp": 0,
+      "cand_fp": 0,
+      "prod_fn": 330,
+      "cand_fn": 229
+    }
+  ],
+  "disagreements": {
+    "fp_cand_only": 902,
+    "fp_prod_only": 15,
+    "fn_cand_only": 7,
+    "fn_prod_only": 536
+  },
+  "hybrid_impact": {
+    "production_tau_0.03": {
+      "escalation_rate": 0.9956,
+      "early_gating_misses": 4,
+      "f1": 0.9939,
+      "precision": 0.9956,
+      "recall": 0.9922,
+      "fpr": 0.0033,
+      "fp": 88,
+      "fn": 157
+    },
+    "production_tau_0.05": {
+      "escalation_rate": 0.984,
+      "early_gating_misses": 23,
+      "f1": 0.9935,
+      "precision": 0.9958,
+      "recall": 0.9913,
+      "fpr": 0.0032,
+      "fp": 85,
+      "fn": 175
+    },
+    "candidate_2b_tau_0.03": {
+      "escalation_rate": 0.9979,
+      "early_gating_misses": 1,
+      "f1": 0.9942,
+      "precision": 0.9953,
+      "recall": 0.9931,
+      "fpr": 0.0035,
+      "fp": 95,
+      "fn": 140
+    },
+    "candidate_2b_tau_0.05": {
+      "escalation_rate": 0.9923,
+      "early_gating_misses": 9,
+      "f1": 0.994,
+      "precision": 0.9953,
+      "recall": 0.9927,
+      "fpr": 0.0035,
+      "fp": 94,
+      "fn": 147
+    }
+  },
+  "evasion_5000": [
+    {
+      "mode": "original",
+      "prod_recall_05": 0.7762,
+      "cand_recall_05": 0.7996,
+      "prod_gate_003": 1.0,
+      "cand_gate_003": 1.0
+    },
+    {
+      "mode": "https_www",
+      "prod_recall_05": 0.7762,
+      "cand_recall_05": 0.7996,
+      "prod_gate_003": 1.0,
+      "cand_gate_003": 1.0
+    },
+    {
+      "mode": "root_only",
+      "prod_recall_05": 0.6462,
+      "cand_recall_05": 0.6704,
+      "prod_gate_003": 0.9994,
+      "cand_gate_003": 0.9994
+    },
+    {
+      "mode": "keyword_strip",
+      "prod_recall_05": 0.768,
+      "cand_recall_05": 0.794,
+      "prod_gate_003": 0.9994,
+      "cand_gate_003": 0.9996
+    }
+  ],
+  "explainability": {
+    "n_samples_verified": 1000,
+    "cand_treeshap_max_prob_additivity_error": 6.733799962077569e-07,
+    "mean_spearman_abs_shap_vs_prod": 0.9489,
+    "top1_feature_agreement_pct": 83.8,
+    "mean_top3_feature_overlap_out_of_3": 2.46,
+    "sample_explanations": [
+      {
+        "case": "legitimate",
+        "url": "https://www.wikipedia.org/wiki/Phishing",
+        "prod_p_url": 0.1567,
+        "cand_p_url": 0.2531,
+        "prod_top_reasons": [
+          {
+            "feature": "path_depth",
+            "contrib": 0.603,
+            "text": "The URL path depth is atypical"
+          },
+          {
+            "feature": "letter_ratio",
+            "contrib": -0.343,
+            "text": "Letters / length of URL core = 0.889"
+          },
+          {
+            "feature": "host_length",
+            "contrib": -0.306,
+            "text": "Characters in the host name (without www.) = 13"
+          },
+          {
+            "feature": "longest_token",
+            "contrib": -0.291,
+            "text": "Length of the longest token = 9"
+          },
+          {
+            "feature": "url_length",
+            "contrib": 0.236,
+            "text": "The URL is unusually long"
+          }
+        ],
+        "cand_top_reasons": [
+          {
+            "feature": "path_depth",
+            "contrib": 0.548,
+            "text": "The URL path depth is atypical"
+          },
+          {
+            "feature": "letter_ratio",
+            "contrib": -0.404,
+            "text": "Letters / length of URL core = 0.889"
+          },
+          {
+            "feature": "longest_token",
+            "contrib": -0.364,
+            "text": "Length of the longest token = 9"
+          },
+          {
+            "feature": "host_length",
+            "contrib": -0.305,
+            "text": "Characters in the host name (without www.) = 13"
+          },
+          {
+            "feature": "url_length",
+            "contrib": 0.226,
+            "text": "The URL is unusually long"
+          }
+        ]
+      },
+      {
+        "case": "suspicious_shortener",
+        "url": "https://bit.ly/3xYzAbc",
+        "prod_p_url": 0.9992,
+        "cand_p_url": 0.9996,
+        "prod_top_reasons": [
+          {
+            "feature": "is_shortener",
+            "contrib": 4.131,
+            "text": "A URL-shortening service hides the real destination"
+          },
+          {
+            "feature": "num_digits_path",
+            "contrib": 0.849,
+            "text": "Digits in path + query = 1"
+          },
+          {
+            "feature": "path_depth",
+            "contrib": 0.8,
+            "text": "The URL path depth is atypical"
+          },
+          {
+            "feature": "host_length",
+            "contrib": 0.409,
+            "text": "Characters in the host name (without www.) = 6"
+          },
+          {
+            "feature": "digit_ratio",
+            "contrib": 0.344,
+            "text": "Digits / length of URL core = 0.0714"
+          }
+        ],
+        "cand_top_reasons": [
+          {
+            "feature": "is_shortener",
+            "contrib": 3.472,
+            "text": "A URL-shortening service hides the real destination"
+          },
+          {
+            "feature": "path_depth",
+            "contrib": 0.869,
+            "text": "The URL path depth is atypical"
+          },
+          {
+            "feature": "num_digits_path",
+            "contrib": 0.767,
+            "text": "Digits in path + query = 1"
+          },
+          {
+            "feature": "digit_ratio",
+            "contrib": 0.569,
+            "text": "Digits / length of URL core = 0.0714"
+          },
+          {
+            "feature": "host_length",
+            "contrib": 0.428,
+            "text": "Characters in the host name (without www.) = 6"
+          }
+        ]
+      },
+      {
+        "case": "phishing_brand",
+        "url": "http://paypal.com.account-verify.secure-login.tk/webscr/login.php?cmd=_login",
+        "prod_p_url": 1.0,
+        "cand_p_url": 0.9998,
+        "prod_top_reasons": [
+          {
+            "feature": "suspicious_keywords",
+            "contrib": 2.95,
+            "text": "The URL contains phishing-style words (login, verify, secure, ...)"
+          },
+          {
+            "feature": "host_length",
+            "contrib": 1.745,
+            "text": "Characters in the host name (without www.) = 41"
+          },
+          {
+            "feature": "brand_impersonation",
+            "contrib": 1.51,
+            "text": "A well-known brand name appears in a URL that the brand does not own"
+          },
+          {
+            "feature": "suspicious_tld",
+            "contrib": 1.356,
+            "text": "The domain ending (TLD) is frequently abused by phishers"
+          },
+          {
+            "feature": "num_subdomains",
+            "contrib": 1.013,
+            "text": "The host has an unusual number of sub-domains"
+          }
+        ],
+        "cand_top_reasons": [
+          {
+            "feature": "suspicious_keywords",
+            "contrib": 2.372,
+            "text": "The URL contains phishing-style words (login, verify, secure, ...)"
+          },
+          {
+            "feature": "host_length",
+            "contrib": 1.631,
+            "text": "Characters in the host name (without www.) = 41"
+          },
+          {
+            "feature": "brand_impersonation",
+            "contrib": 1.343,
+            "text": "A well-known brand name appears in a URL that the brand does not own"
+          },
+          {
+            "feature": "suspicious_tld",
+            "contrib": 1.068,
+            "text": "The domain ending (TLD) is frequently abused by phishers"
+          },
+          {
+            "feature": "num_subdomains",
+            "contrib": 0.927,
+            "text": "The host has an unusual number of sub-domains"
+          }
+        ]
+      }
+    ]
+  },
+  "performance": {
+    "production": {
+      "file_size_bytes": 1560058,
+      "file_size_mb": 1.488,
+      "num_trees": 300,
+      "total_nodes": 25206,
+      "load_ms_median": 131.53,
+      "warmup_ms": 1.486,
+      "rss_delta_mb_approx": 4.22,
+      "single_inf_mean_ms": 0.5,
+      "single_inf_median_ms": 0.4433,
+      "single_inf_p95_ms": 0.8015,
+      "single_inf_plus_shap_mean_ms": 9.2303,
+      "single_inf_plus_shap_median_ms": 7.1892,
+      "single_inf_plus_shap_p95_ms": 15.7656
+    },
+    "candidate_2b": {
+      "file_size_bytes": 4430142,
+      "file_size_mb": 4.225,
+      "num_trees": 450,
+      "total_nodes": 73832,
+      "load_ms_median": 308.04,
+      "warmup_ms": 1.846,
+      "rss_delta_mb_approx": 12.56,
+      "single_inf_mean_ms": 0.8086,
+      "single_inf_median_ms": 0.7189,
+      "single_inf_p95_ms": 1.3709,
+      "single_inf_plus_shap_mean_ms": 23.1676,
+      "single_inf_plus_shap_median_ms": 22.9103,
+      "single_inf_plus_shap_p95_ms": 25.85
+    }
+  }
+}

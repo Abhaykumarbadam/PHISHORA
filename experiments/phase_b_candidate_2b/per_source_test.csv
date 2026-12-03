@@ -1,0 +1,5 @@
+source,n,phish_count,prod_acc,cand_acc,prod_fp,cand_fp,prod_fn,cand_fn
+CuratedLinks-2026,4170,0,0.7964,0.736,849,1101,0,0
+ISCX-URL-2016,7171,0,0.7668,0.7288,1672,1945,0,0
+PhiUSIIL-2024,47048,20185,0.8829,0.8843,729,1091,4782,4354
+PhishTank-2020,2717,2717,0.8785,0.9157,0,0,330,229

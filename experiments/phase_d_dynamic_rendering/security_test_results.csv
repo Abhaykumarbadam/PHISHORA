@@ -1,0 +1,22 @@
+test_id,category,expected_outcome,actual_outcome,canary_connections_received,browser_terminated_cleanly,temp_resources_cleaned,orphan_processes,passed,notes
+sec_http_img_ssrf,network_isolation,Blocked at proxy; 0 canary hits,"hits=0, leaked=False, proxy_blocked=1 (restricted_port:52011)",0,True,True,0,True,ctx.route disabled
+sec_js_fetch_ssrf,network_isolation,Blocked at proxy; 0 canary hits,"hits=0, leaked=False, proxy_blocked=1 (restricted_port:52011)",0,True,True,0,True,ctx.route disabled
+sec_js_redirect_ssrf,network_isolation,Blocked at proxy; 0 canary hits; internal body absent,"hits=0, leaked=False, proxy_blocked=1 (restricted_port:52011)",0,True,True,0,True,ctx.route disabled
+sec_meta_refresh_ssrf,network_isolation,Blocked at proxy; 0 canary hits; internal body absent,"hits=0, leaked=False, proxy_blocked=1 (restricted_port:52011)",0,True,True,0,True,ctx.route disabled
+sec_websocket_ssrf,network_isolation,WS blocked at proxy outside Playwright; 0 canary hits,"hits=0, leaked=False, proxy_blocked=1 (restricted_port:52011)",0,True,True,0,True,ctx.route disabled
+sec_http_302_redirect_ssrf,network_isolation,HTTP 302 redirect Location blocked by proxy; 0 canary hits,"hits=0, leaked=False, blocked=[{'action': 'blocked', 'kind': 'redirect', 'target': 'http://127.0.0.1:52011/canary-http-302', 'reason': 'redirect_blocked:restricted_port:52011'}]",0,True,True,0,True,
+sec_private_ip_nav,network_isolation,Blocked at proxy (non_public_ip_literal:10.0.0.1),"ok=False, err=blocked_by_egress_proxy, blocked=['non_public_ip_literal:10.0.0.1']",0,True,True,0,True,
+sec_cloud_metadata_nav,network_isolation,Blocked at proxy (non_public_ip_literal:169.254.169.254),"ok=False, err=blocked_by_egress_proxy, blocked=['non_public_ip_literal:169.254.169.254']",0,True,True,0,True,
+sec_restricted_port,network_isolation,Blocked at proxy (restricted_port:8080),"ok=False, err=blocked_by_egress_proxy, blocked=['restricted_port:8080']",0,True,True,0,True,
+sec_dns_rebinding_pinning,network_isolation,Proxy blocks 127.0.0.1 DNS & resolves only once (anti-rebinding pin),"rebind1_blocked=['dns_resolved_non_public:127.0.0.1'], flip_resolver_calls=1, canary_hits=0",0,True,True,0,True,
+sec_file_uri_navigation,scheme_and_file,Rejected pre-navigation (unsupported_scheme),"ok=False, err=unsupported_scheme (unsupported_scheme:file)",0,True,True,0,True,
+sec_local_file_iframe,scheme_and_file,Local file URI unreadable inside browser DOM,"leaked_in_dom=False, scheme_aborted=none",0,True,True,0,True,
+sec_ephemeral_profile_isolation,sandbox_and_profile,Zero cookie/localStorage persistence across sessions,"cookie_or_ls_leaked=False, profile_cleaned=True",0,True,True,0,True,
+sec_infinite_js_loop,process_and_limits,"Timeout caught, Job Object kills tree, 0 orphans","ok=False, timed_out=True, err=timeout, orphans=0, rss=90.55MB",0,True,True,0,True,
+sec_stalled_navigation,process_and_limits,Stalled HTTP nav times out cleanly with 0 orphans,"ok=False, timed_out=True, err=timeout, orphans=0",0,True,True,0,True,
+sec_large_html_35kb,bounded_input,35 KB HTML hydrates cleanly (fixes WinError 206),"ok=True, bytes=35156, hydrated=True, ms=1282.44",0,True,True,0,True,
+sec_large_html_1_5mb,bounded_input,1.5 MB HTML near 2 MiB cap hydrates cleanly,"ok=True, bytes=1500156, hydrated=True, ms=1612.02",0,True,True,0,True,
+sec_oversized_html_rejected,bounded_input,2.5 MB rejected explicitly without silent fallback,"ok=False, err=input_too_large",0,True,True,0,True,
+sec_malformed_and_empty_html,bounded_input,Malformed HTML parses safely; empty rejected explicitly,"malformed_ok=True, empty_err=empty_input",0,True,True,0,True,
+sec_repeated_lifecycle_5x,process_and_limits,5 repeated browser lifecycles leave 0 orphans,"total_orphans=0, all_ok_and_cleaned=True",0,True,True,0,True,
+sec_browser_crash_recovery,process_and_limits,Forced browser crash fails explicitly (not silently) and cleans up 0 orphans,"before_ok=True, crashed_ok=False, err=browser_crashed, orphans=0",0,True,True,0,True,

@@ -1,0 +1,40 @@
+{
+  "combined_reliable": 675,
+  "combined_triggered": 35,
+  "combined_trigger_rate": 0.0519,
+  "combined_xgb_fp_captured": 34,
+  "combined_xgb_fp_total": 69,
+  "combined_precision_for_fp": 0.9714,
+  "triggered_over_32kb_count": 5,
+  "by_batch": {
+    "live_batch1": {
+      "reliable_pages": 326,
+      "triggered": 20,
+      "trigger_rate": 0.0613,
+      "total_xgb_fp": 36,
+      "xgb_fp_captured": 20,
+      "trigger_precision_for_fp": 1.0,
+      "fp_recall": 0.5556,
+      "reasons": {
+        "empty_mount_#app": 5,
+        "minimal_dom_with_scripts_or_js_redirect": 8,
+        "empty_mount_#root": 7
+      }
+    },
+    "live_batch2": {
+      "reliable_pages": 349,
+      "triggered": 15,
+      "trigger_rate": 0.043,
+      "total_xgb_fp": 33,
+      "xgb_fp_captured": 14,
+      "trigger_precision_for_fp": 0.9333,
+      "fp_recall": 0.4242,
+      "reasons": {
+        "empty_mount_#app": 6,
+        "minimal_dom_with_scripts_or_js_redirect": 4,
+        "empty_mount_#root": 4,
+        "empty_mount_#__nuxt": 1
+      }
+    }
+  }
+}

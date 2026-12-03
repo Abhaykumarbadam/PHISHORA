@@ -1,0 +1,12 @@
+test_id,total_ms,peak_rss_mb,orphans,profile_cleaned,cgroup_enforcement,status
+res_cgroup_pids_limit,0.0,0.0,0,True,"pids.max=256, blocked_at=254",PASSED
+res_infinite_js_timeout,2659.38,921.76,0,True,"timed_out=True, ok=False",PASSED
+res_stalled_nav_timeout,2926.14,909.24,0,True,"timed_out=True, ok=False",PASSED
+res_cpu_heavy_js_throttled,4873.58,926.84,0,True,"ok=True, computed=True",PASSED
+res_memory_pressure_768m_cap,4104.38,768.0,0,True,"rc=0, ok=False, err=Page.goto: Page crashed
+Call log:
+  - navigating to ""http://lab.phishora.test/me, cgroup_peak=768.0MB, sum_rss=1410.46MB",PASSED
+res_browser_crash_recovery,0.0,0.0,0,True,"crashed_explicit=True, err=Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigat",PASSED
+res_repeated_5x_teardown,2187.07,0.0,0,True,"times=[2366.95, 2180.28, 2208.25, 2096.47, 2083.41]",PASSED

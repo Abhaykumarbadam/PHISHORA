@@ -1,0 +1,92 @@
+{
+  "n_primary_pages": 28,
+  "passive_ms": {
+    "mean": 23.74,
+    "median_p50": 20.43,
+    "p95": 53.94,
+    "min": 5.55,
+    "max": 78.3
+  },
+  "proto_b1_ms": {
+    "mean": 1243.73,
+    "median_p50": 1183.74,
+    "p95": 1735.41,
+    "min": 1048.36,
+    "max": 2220.34
+  },
+  "b2_cold_startup_ms": {
+    "mean": 105.56,
+    "median_p50": 104.86,
+    "p95": 138.12,
+    "min": 81.48,
+    "max": 150.58
+  },
+  "b2_cold_nav_render_ms": {
+    "mean": 583.09,
+    "median_p50": 570.64,
+    "p95": 633.72,
+    "min": 545.53,
+    "max": 733.86
+  },
+  "b2_cold_total_ms": {
+    "mean": 888.15,
+    "median_p50": 872.81,
+    "p95": 971.62,
+    "min": 813.36,
+    "max": 1231.75
+  },
+  "b2_warm_total_ms": {
+    "mean": 638.49,
+    "median_p50": 638.42,
+    "p95": 676.26,
+    "min": 585.82,
+    "max": 745.53
+  },
+  "proto_b1_rss_mb": {
+    "mean": 616.57,
+    "median_p50": 613.46,
+    "p95": 654.19,
+    "min": 567.41,
+    "max": 723.3
+  },
+  "b2_cold_rss_mb": {
+    "mean": 184.85,
+    "median_p50": 182.01,
+    "p95": 188.61,
+    "min": 178.15,
+    "max": 250.37
+  },
+  "b2_cold_cpu_s": {
+    "mean": 0.61,
+    "median_p50": 0.6,
+    "p95": 0.74,
+    "min": 0.44,
+    "max": 0.81
+  },
+  "primary_timeout_rate_b1": 0.0,
+  "primary_timeout_rate_b2": 0.0,
+  "primary_crash_rate_b2": 0.0,
+  "total_orphans_b1_all_samples": 2,
+  "total_orphans_b2_all_samples": 0,
+  "diagnostic_infinite_js_timeout": [
+    {
+      "sample_id": "diag_infinite_js_timeout",
+      "category": "diagnostic_unreliable",
+      "passive_ms": 22.95,
+      "proto_b1_ms": 2055.82,
+      "proto_b1_timed_out": true,
+      "proto_b1_rss_mb": 676.12,
+      "proto_b1_cpu_s": 4.6562,
+      "proto_b1_orphans": 2,
+      "b2_cold_startup_ms": 114.45,
+      "b2_cold_nav_render_ms": 1508.13,
+      "b2_cold_total_ms": 1832.77,
+      "b2_warm_total_ms": 1561.73,
+      "b2_cold_timed_out": true,
+      "b2_cold_crashed": false,
+      "b2_cold_rss_mb": 174.42,
+      "b2_cold_cpu_s": 2.0469,
+      "b2_cold_orphans": 0
+    }
+  ]
+}

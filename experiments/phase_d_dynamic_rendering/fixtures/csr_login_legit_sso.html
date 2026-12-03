@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Northbridge Workspace - Employee Sign In</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sign in to your Northbridge Workspace enterprise tenant.">
+<link rel="icon" href="/static/img1.svg"><link rel="stylesheet" href="/static/style.css">
+</head><body>
+<noscript>JavaScript is required for Single Sign-On authentication.</noscript>
+<div id="app"></div>
+<script>
+document.getElementById("app").innerHTML = `
+  <header><img src="/static/img1.svg" alt="Northbridge">
+    <nav><a href="/help">Help Center</a><a href="/status">System Status</a><a href="/security">Security Docs</a></nav>
+  </header>
+  <main>
+    <img src="/static/img2.svg" alt="Workspace">
+    <h1>Sign in to Northbridge Workspace</h1>
+    <form action="/sso/authenticate" method="POST">
+      <label>Work Email</label><input type="email" name="email">
+      <label>Password</label><input type="password" name="password">
+      <button type="submit">Continue with SSO</button>
+    </form>
+    <a href="/reset">Forgot password?</a><a href="/privacy">Privacy</a>
+    <a href="https://linkedin.com/company/northbridge">LinkedIn</a><a href="https://github.com/northbridge">GitHub</a>
+  </main>
+  <footer><p>Copyright 2026 Northbridge Cloud Systems.</p></footer>
+`;
+</script></body></html>

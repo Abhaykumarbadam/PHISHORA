@@ -29,14 +29,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT / "2 Source Code" / "phishora_ai"))
+sys.path.insert(0, str(ROOT / "experiments" / "phase_3" / "dynamic_rendering"))
 
 import numpy as np
 import pandas as pd
 
+from evaluate_dynamic_rendering import render_with_headless_chrome
 from phishora.explain import linear_shap, top_reasons, tree_shap_xgb
 from phishora.features import DEPLOY_FEATURE_NAMES, extract_features
-from phishora.investigator import (analyse_html, find_chrome, page_vector,
-                                  render_with_headless_chrome, PAGE_MODEL_FEATURES)
+from phishora.investigator import PAGE_MODEL_FEATURES, analyse_html, page_vector
 from phishora.portable import PortableLogReg, load_xgb
 from phishora.risk_engine import fuse
 
