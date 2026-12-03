@@ -63,8 +63,9 @@ class PortableLogReg:
 class PortableXGB:
     """Thin wrapper around an XGBoost Booster saved in XGBoost's JSON format."""
 
-    def __init__(self, booster):
+    def __init__(self, booster, features: list[str] | None = None):
         self.booster = booster
+        self.features = list(features) if features else []
 
     def get_booster(self):
         return self.booster
@@ -74,13 +75,22 @@ class PortableXGB:
         p = self.booster.predict(xgb.DMatrix(np.asarray(X, dtype=np.float32)))
         return np.column_stack([1 - p, p])
 
+    def contributions(self, X) -> np.ndarray:
+        """Exact TreeSHAP feature contributions (excluding trailing bias column)."""
+        import xgboost as xgb
+        dm = xgb.DMatrix(np.asarray(X, dtype=np.float32))
+        return self.booster.predict(dm, pred_contribs=True)[:, :-1]
+
 
 def save_xgb(model, path: Path) -> None:
     model.get_booster().save_model(str(path))
 
 
-def load_xgb(path: Path) -> PortableXGB:
+def load_xgb(path: Path, features: list[str] | None = None) -> PortableXGB:
     import xgboost as xgb
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"XGBoost model artifact not found: {p}")
     booster = xgb.Booster()
-    booster.load_model(str(path))
-    return PortableXGB(booster)
+    booster.load_model(str(p))
+    return PortableXGB(booster, features=features)

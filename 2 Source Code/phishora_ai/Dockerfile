@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements-deploy.txt
 # Only what the application needs at run time (no datasets, no experiment results)
 COPY phishora ./phishora
 COPY webapp ./webapp
-COPY models/url_model.json models/url_model_meta.json models/page_model.json models/risk_config.json ./models/
+COPY models/url_model.json models/url_model_meta.json models/page_model.json models/page_model_xgb.json models/risk_config.json ./models/
 
 # Run as an unprivileged user; the SQLite history lives in a writable folder
 RUN useradd --create-home phishora && mkdir -p /app/var && chown -R phishora /app/var

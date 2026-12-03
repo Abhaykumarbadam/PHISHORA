@@ -24,7 +24,7 @@ and the SQLite history is lost when the container is rebuilt.
 2. Name it (e.g. `phishora-ai`), choose **Docker** as the SDK and **Blank** template, visibility Public.
 3. Upload these files and folders from the project (drag-and-drop in the *Files* tab works):
    `Dockerfile`, `requirements.txt`, `requirements-deploy.txt`, `phishora/`, `webapp/`, and from
-   `models/` the four files `url_model.json`, `url_model_meta.json`, `page_model.json`, `risk_config.json`.
+   `models/` the five files `url_model.json`, `url_model_meta.json`, `page_model.json`, `page_model_xgb.json`, `risk_config.json`.
 4. Replace the Space's `README.md` with `deploy/huggingface/README.md` (its header tells Spaces to use port 7860).
 5. In **Settings > Variables and secrets** add a secret `PHISHORA_SECRET_KEY` with a long random value and a
    variable `PHISHORA_FRAME_ANCESTORS` = `https://huggingface.co` (Spaces shows the app inside a frame on huggingface.co).

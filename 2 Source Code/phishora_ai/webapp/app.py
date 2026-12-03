@@ -46,6 +46,7 @@ if PUBLIC:
 if PUBLIC and config.ALLOW_PRIVATE_HOSTS:
     raise RuntimeError("PHISHORA_ALLOW_PRIVATE must not be enabled on a public deployment")
 _analyzer: PhishoraAnalyzer | None = None
+_analyzer_lock = threading.Lock()
 _hits: dict[str, deque] = defaultdict(deque)
 _hits_lock = threading.Lock()
 
@@ -105,7 +106,9 @@ def security_headers(resp):
 def analyzer() -> PhishoraAnalyzer:
     global _analyzer
     if _analyzer is None:
-        _analyzer = PhishoraAnalyzer()
+        with _analyzer_lock:
+            if _analyzer is None:
+                _analyzer = PhishoraAnalyzer()
     return _analyzer
 
 
@@ -185,9 +188,22 @@ def about():
 def api_analyze():
     if rate_limited():
         return jsonify({"ok": False, "error": f"Rate limit exceeded ({RATE_LIMIT} per minute)"}), 429
-    payload = request.get_json(silent=True) or {}
-    raw = payload.get("url") or request.form.get("url", "")
-    deep = payload.get("deep", "auto")
+    if request.is_json:
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"ok": False, "error": "Request body must be a valid JSON object"}), 400
+        raw = payload.get("url")
+        if raw is None or not isinstance(raw, str):
+            return jsonify({"ok": False, "error": "Field 'url' is required and must be a string"}), 400
+        deep = payload.get("deep", "auto")
+        if deep is not None and not isinstance(deep, str):
+            return jsonify({"ok": False, "error": "Field 'deep' must be a string"}), 400
+    elif request.form:
+        raw = request.form.get("url", "")
+        deep = request.form.get("deep", "auto")
+    else:
+        return jsonify({"ok": False, "error": "Request body must be a valid JSON object"}), 400
+
     result = analyzer().analyze(raw, deep=deep if deep in ("auto", "always", "never") else "auto")
     if not result["ok"]:
         return jsonify(result), 400

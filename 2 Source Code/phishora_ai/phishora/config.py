@@ -37,6 +37,7 @@ SAFE_UPPER = 35.0                # score <  SAFE_UPPER            -> Safe
 PHISHING_LOWER = 65.0            # score >= PHISHING_LOWER        -> Phishing
 #                                  otherwise                      -> Suspicious
 URL_WEIGHT = 0.25                # alpha: weight of the URL model in the fusion (tuned)
+PAGE_MODEL_TYPE = "logreg"       # "xgb" | "logreg" (overridden by risk_config.json or PHISHORA_PAGE_MODEL)
 
 # --------------------------------------------------------------------------
 # Controlled investigation (Stage 2) safety limits
@@ -65,7 +66,9 @@ def load_tuned() -> dict:
 
 
 def get(name: str):
-    """Look up a configuration value, preferring the tuned override."""
+    """Look up a configuration value, preferring env override or tuned override."""
+    if name == "PAGE_MODEL_TYPE" and os.environ.get("PHISHORA_PAGE_MODEL"):
+        return os.environ["PHISHORA_PAGE_MODEL"].strip().lower()
     tuned = load_tuned()
     if name in tuned:
         return tuned[name]

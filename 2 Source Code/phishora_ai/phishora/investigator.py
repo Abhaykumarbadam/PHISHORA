@@ -20,6 +20,7 @@ import ipaddress
 import math
 import re
 import socket
+import threading
 import time
 from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlsplit
@@ -181,6 +182,40 @@ def _ip_is_public(ip) -> bool:
 
 
 _original_create_connection = _u3conn.create_connection
+_deadline_state = threading.local()
+
+
+def _remaining_timeout() -> float:
+    dl = getattr(_deadline_state, "deadline", None)
+    if dl is None:
+        return float(config.FETCH_TIMEOUT)
+    rem = dl - time.perf_counter()
+    if rem <= 0:
+        raise InvestigationError("Fetch deadline exceeded")
+    return rem
+
+
+def _resolve_addrinfo(host: str, port, socktype: int = 0, timeout: float | None = None):
+    if timeout is not None and timeout <= 0:
+        raise TimeoutError(f"DNS lookup timed out for {host}")
+    if timeout is None:
+        return socket.getaddrinfo(host, port, 0, socktype)
+    box: dict[str, object] = {}
+
+    def _lookup():
+        try:
+            box["res"] = socket.getaddrinfo(host, port, 0, socktype)
+        except BaseException as exc:  # noqa: BLE001
+            box["err"] = exc
+
+    t = threading.Thread(target=_lookup, daemon=True)
+    t.start()
+    t.join(timeout=timeout)
+    if t.is_alive():
+        raise TimeoutError(f"DNS lookup timed out for {host}")
+    if "err" in box:
+        raise box["err"]  # type: ignore[misc]
+    return box["res"]
 
 
 def _guarded_create_connection(address, *args, **kwargs):
@@ -194,13 +229,25 @@ def _guarded_create_connection(address, *args, **kwargs):
     host, port = address
     if config.ALLOW_PRIVATE_HOSTS:
         return _original_create_connection(address, *args, **kwargs)
+    kw_timeout = kwargs.get("timeout")
+    if isinstance(kw_timeout, tuple):
+        kw_timeout = kw_timeout[0]
+    dl = getattr(_deadline_state, "deadline", None)
+    dns_timeout = None if dl is None else max(0.0, dl - time.perf_counter())
+    if isinstance(kw_timeout, (int, float)) and kw_timeout > 0:
+        dns_timeout = kw_timeout if dns_timeout is None else min(float(kw_timeout), dns_timeout)
     try:
-        infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
-    except socket.gaierror as exc:
+        infos = _resolve_addrinfo(host, port, socket.SOCK_STREAM, timeout=dns_timeout)
+    except (socket.gaierror, TimeoutError) as exc:
         raise OSError(f"DNS lookup failed for {host}") from exc
     for info in infos:
         if not _ip_is_public(ipaddress.ip_address(info[4][0])):
             raise OSError("Refusing to connect to a private/loopback address (SSRF protection)")
+    if dl is not None:
+        rem = dl - time.perf_counter()
+        if rem <= 0:
+            raise TimeoutError("Fetch deadline exceeded")
+        kwargs["timeout"] = min(float(kw_timeout), rem) if isinstance(kw_timeout, (int, float)) and kw_timeout > 0 else rem
     return _original_create_connection((infos[0][4][0], port), *args, **kwargs)
 
 
@@ -216,8 +263,12 @@ def _html_charset(ctype: str, raw: bytes) -> str:
 
 
 def _host_is_public(host: str) -> bool:
+    dl = getattr(_deadline_state, "deadline", None)
+    dns_timeout = None if dl is None else max(0.0, dl - time.perf_counter())
     try:
-        infos = socket.getaddrinfo(host, None)
+        infos = _resolve_addrinfo(host, None, 0, timeout=dns_timeout)
+    except TimeoutError as exc:
+        raise InvestigationError("Fetch deadline exceeded") from exc
     except socket.gaierror as exc:
         raise InvestigationError(f"DNS lookup failed for {host}") from exc
     for info in infos:
@@ -254,17 +305,21 @@ def safe_fetch(url: str, session: requests.Session | None = None) -> tuple[str, 
     headers = {"User-Agent": config.USER_AGENT, "Accept": "text/html,application/xhtml+xml"}
     current = url
     t0 = time.perf_counter()
+    deadline = t0 + float(config.FETCH_TIMEOUT)
+    prev_deadline = getattr(_deadline_state, "deadline", None)
+    _deadline_state.deadline = deadline
     try:
         for _ in range(config.MAX_REDIRECTS + 1):
+            _remaining_timeout()
             _check_target(current)
             report.redirect_chain.append(current)
             target, hdrs = _lab_route(current, headers)
             try:
-                resp = sess.get(target, headers=hdrs, timeout=config.FETCH_TIMEOUT,
+                resp = sess.get(target, headers=hdrs, timeout=_remaining_timeout(),
                                 allow_redirects=False, stream=True)
             except requests.exceptions.SSLError:
                 report.tls_error = True
-                resp = sess.get(target, headers=hdrs, timeout=config.FETCH_TIMEOUT,
+                resp = sess.get(target, headers=hdrs, timeout=_remaining_timeout(),
                                 allow_redirects=False, stream=True, verify=False)
             if resp.is_redirect or resp.status_code in (301, 302, 303, 307, 308):
                 loc = resp.headers.get("Location", "")
@@ -280,6 +335,9 @@ def safe_fetch(url: str, session: requests.Session | None = None) -> tuple[str, 
                 raise InvestigationError(f"Content-Type '{ctype}' is not HTML")
             chunks, size = [], 0
             for chunk in resp.iter_content(chunk_size=65536):
+                if time.perf_counter() >= deadline:
+                    resp.close()
+                    raise InvestigationError("Fetch deadline exceeded")
                 chunks.append(chunk)
                 size += len(chunk)
                 if size >= config.MAX_CONTENT_BYTES:
@@ -300,6 +358,8 @@ def safe_fetch(url: str, session: requests.Session | None = None) -> tuple[str, 
         report.final_url = current
         report.elapsed_ms = (time.perf_counter() - t0) * 1000
         return "", report
+    finally:
+        _deadline_state.deadline = prev_deadline
 
 
 # ---------------------------------------------------------------------------

@@ -79,13 +79,20 @@ def linear_shap(pipeline, X: np.ndarray, background_mean: np.ndarray | None = No
 
 
 def contributions(model, model_name: str, x_row: np.ndarray) -> np.ndarray | None:
-    x = np.asarray(x_row, dtype=float).reshape(1, -1)
-    if hasattr(model, "contributions"):          # PortableLogReg
-        return model.contributions(x)[0]
-    if model_name == "xgb":
-        return tree_shap_xgb(model, x)[0, :-1]
-    if model_name in ("logreg", "page_lr"):
-        return linear_shap(model, x)[0]
+    if model is None:
+        return None
+    try:
+        x = np.asarray(x_row, dtype=float).reshape(1, -1)
+        if x.size == 0 or not np.all(np.isfinite(x)):
+            return None
+        if hasattr(model, "contributions"):          # PortableLogReg / PortableXGB
+            return np.asarray(model.contributions(x)[0], dtype=float)
+        if model_name in ("xgb", "page_xgb"):
+            return np.asarray(tree_shap_xgb(model, x)[0, :-1], dtype=float)
+        if model_name in ("logreg", "page_lr"):
+            return np.asarray(linear_shap(model, x)[0], dtype=float)
+    except (ValueError, TypeError, AttributeError):
+        return None
     return None
 
 
