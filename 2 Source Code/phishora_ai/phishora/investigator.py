@@ -218,7 +218,10 @@ def _resolve_addrinfo(host: str, port, socktype: int = 0, timeout: float | None 
     return box["res"]
 
 
-def _guarded_create_connection(address, *args, **kwargs):
+_TIMEOUT_UNSET = object()
+
+
+def _guarded_create_connection(address, timeout=_TIMEOUT_UNSET, *args, **kwargs):
     """Resolve once, refuse non-public addresses, then connect to the vetted IP.
 
     Checking a host name and letting the HTTP library resolve it again would leave a
@@ -228,14 +231,17 @@ def _guarded_create_connection(address, *args, **kwargs):
     """
     host, port = address
     if config.ALLOW_PRIVATE_HOSTS:
-        return _original_create_connection(address, *args, **kwargs)
-    kw_timeout = kwargs.get("timeout")
-    if isinstance(kw_timeout, tuple):
-        kw_timeout = kw_timeout[0]
+        if timeout is _TIMEOUT_UNSET:
+            return _original_create_connection(address, *args, **kwargs)
+        return _original_create_connection(address, timeout, *args, **kwargs)
+    raw_timeout = kwargs.pop("timeout", None) if timeout is _TIMEOUT_UNSET else timeout
+    num_timeout = raw_timeout[0] if isinstance(raw_timeout, tuple) else raw_timeout
+    if isinstance(num_timeout, bool) or not isinstance(num_timeout, (int, float)):
+        num_timeout = None
     dl = getattr(_deadline_state, "deadline", None)
     dns_timeout = None if dl is None else max(0.0, dl - time.perf_counter())
-    if isinstance(kw_timeout, (int, float)) and kw_timeout > 0:
-        dns_timeout = kw_timeout if dns_timeout is None else min(float(kw_timeout), dns_timeout)
+    if num_timeout is not None and num_timeout > 0:
+        dns_timeout = float(num_timeout) if dns_timeout is None else min(float(num_timeout), dns_timeout)
     try:
         infos = _resolve_addrinfo(host, port, socket.SOCK_STREAM, timeout=dns_timeout)
     except (socket.gaierror, TimeoutError) as exc:
@@ -247,8 +253,11 @@ def _guarded_create_connection(address, *args, **kwargs):
         rem = dl - time.perf_counter()
         if rem <= 0:
             raise TimeoutError("Fetch deadline exceeded")
-        kwargs["timeout"] = min(float(kw_timeout), rem) if isinstance(kw_timeout, (int, float)) and kw_timeout > 0 else rem
-    return _original_create_connection((infos[0][4][0], port), *args, **kwargs)
+        effective_timeout = min(float(num_timeout), rem) if (num_timeout is not None and num_timeout > 0) else rem
+        return _original_create_connection((infos[0][4][0], port), effective_timeout, *args, **kwargs)
+    if timeout is _TIMEOUT_UNSET:
+        return _original_create_connection((infos[0][4][0], port), *args, **kwargs)
+    return _original_create_connection((infos[0][4][0], port), timeout, *args, **kwargs)
 
 
 _u3conn.create_connection = _guarded_create_connection

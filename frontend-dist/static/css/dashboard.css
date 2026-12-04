@@ -1,0 +1,577 @@
+/* Phishora AI — Clean White & Purple Results Workspace, Progress & Explainability */
+.home-workspace {
+  width: 100%;
+  max-width: 960px;
+  margin-top: 18px;
+}
+
+.panel-home:not(.is-workspace-active) .home-workspace {
+  display: none;
+}
+
+.scan-progress-card,
+.state-alert-card,
+.dashboard-shell {
+  width: 100%;
+}
+
+/* Progress Card */
+.scan-progress-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.scan-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.scan-progress-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.scan-target-url {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--purple);
+  background: var(--purple-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 11px;
+  margin-bottom: 14px;
+  word-break: break-all;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--purple-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--purple);
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.progress-fill.is-indeterminate {
+  width: 38% !important;
+  animation: phishoraIndeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes phishoraIndeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.scan-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.scan-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.scan-step-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.scan-step.is-active {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.scan-step.is-active .scan-step-indicator {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+.scan-step.is-done {
+  color: var(--text-main);
+}
+
+.scan-step.is-done .scan-step-indicator {
+  border-color: var(--safe);
+  background: var(--safe);
+}
+
+.scan-step.is-skipped .scan-step-indicator {
+  border-color: var(--warn);
+}
+
+.scan-step-state {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.scan-progress-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Error / Timeout / Cancelled Card */
+.state-alert-card {
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.state-alert-card.is-timeout {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.state-alert-card h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 17px;
+  color: var(--text-main);
+}
+
+.state-alert-card p {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Results Toolbar & Verdict Card */
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: var(--purple-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.demo-toolbar-info {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.verdict-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--purple);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+
+.verdict-card.v-Safe {
+  border-top-color: var(--safe);
+}
+
+.verdict-card.v-Suspicious {
+  border-top-color: var(--warn);
+}
+
+.verdict-card.v-Phishing {
+  border-top-color: var(--bad);
+}
+
+.verdict-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.verdict-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.verdict-word {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.verdict-card.v-Safe .verdict-word {
+  color: var(--safe);
+}
+
+.verdict-card.v-Suspicious .verdict-word {
+  color: var(--warn);
+}
+
+.verdict-card.v-Phishing .verdict-word {
+  color: var(--bad);
+}
+
+.score-metric {
+  text-align: right;
+}
+
+.score-metric b {
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.score-metric span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.risk-scale-wrap {
+  margin: 10px 0 16px;
+}
+
+.risk-scale {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.risk-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.risk-bar i {
+  display: block;
+  height: 100%;
+}
+
+.risk-marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 16px;
+  background: var(--text-main);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: left 260ms ease;
+}
+
+.risk-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.recommendation-box {
+  background: var(--purple-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.recommendation-box strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-main);
+}
+
+.recommendation-box p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.recommendation-disclaimer {
+  margin-top: 4px !important;
+  font-size: 12.5px;
+}
+
+.dissect-box {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.dissect-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.url-dissect-line {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: #FAFAFC;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  word-break: break-all;
+}
+
+.seg-scheme { color: var(--text-secondary); }
+.seg-subdomain { color: var(--warn); }
+.seg-domain { color: var(--purple); font-weight: 700; }
+.seg-port { color: var(--bad); }
+.seg-path, .seg-query, .seg-other { color: var(--text-main); }
+
+.dissect-host-note {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.dissect-host-note code {
+  font-family: var(--mono);
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.url-meta-grid {
+  margin-top: 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.url-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.url-meta-label {
+  color: var(--text-secondary);
+  min-width: 130px;
+}
+
+.url-meta-value {
+  font-family: var(--mono);
+  color: var(--text-main);
+  word-break: break-all;
+}
+
+/* Stage Cards */
+.stages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.stage-card,
+.explain-card,
+.surface-card,
+.tech-details {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.explain-card,
+.surface-card {
+  margin-bottom: 14px;
+}
+
+.stage-head,
+.explain-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.stage-head h2,
+.explain-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.status-badge,
+.explain-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-completed {
+  background: var(--safe-bg);
+  color: var(--safe);
+  border: 1px solid var(--safe-border);
+}
+
+.status-failed {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border: 1px solid var(--bad-border);
+}
+
+.status-unavailable {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+
+.status-not-performed {
+  background: var(--purple-soft);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.explain-badge {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border: 1px solid var(--border);
+}
+
+.stage-summary {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+.indicator-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-main);
+  font-size: 13.5px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Explanations List */
+.reasons-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.reasons-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #FAFAFC;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);
+  font-size: 13.5px;
+}
+
+.reasons-list li.up {
+  border-left-color: var(--bad);
+}
+
+.reasons-list li.down {
+  border-left-color: var(--safe);
+}
+
+.reasons-list li.rule {
+  border-left-color: var(--warn);
+}
+
+.reason-src {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Tech Metrics Details */
+.tech-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--purple);
+  font-size: 14px;
+}
+
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.kv th,
+table.kv td {
+  padding: 7px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+table.kv th {
+  color: var(--text-secondary);
+  font-weight: 500;
+  width: 42%;
+}
+
+@media (max-width: 760px) {
+  .stages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .verdict-hero {
+    align-items: flex-start;
+  }
+
+  .score-metric {
+    text-align: left;
+  }
+}

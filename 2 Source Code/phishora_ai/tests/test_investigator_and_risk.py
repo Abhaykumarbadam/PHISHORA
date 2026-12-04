@@ -117,3 +117,44 @@ def test_page_reliability_gate():
     assert not page_reliability(202, "")[0]
     assert page_reliability(202, "Order received")[0]
     assert page_reliability(200, "Security check - verify your account")[0]   # phishing-style titles are not excused
+
+
+def test_guarded_create_connection_timeout_calling_conventions(monkeypatch):
+    """Public and private modes must accept positional and keyword timeout without duplicate-arg TypeError."""
+    import time as _time
+    from phishora import investigator
+
+    calls = []
+
+    def fake_orig(address, *args, **kwargs):
+        calls.append((address, args, kwargs))
+        return "mock-sock"
+
+    monkeypatch.setattr(investigator, "_original_create_connection", fake_orig)
+    monkeypatch.setattr(
+        investigator,
+        "_resolve_addrinfo",
+        lambda host, port, *_a, **_k: [(2, 1, 6, "", ("93.184.216.34", port))],
+    )
+
+    # Public mode with deadline + urllib3 positional timeout (plus socket_options kwarg)
+    monkeypatch.setattr(config, "ALLOW_PRIVATE_HOSTS", False)
+    investigator._deadline_state.deadline = _time.perf_counter() + 4.0
+    try:
+        res1 = investigator._guarded_create_connection(("example.com", 443), 8.0, socket_options=[])
+        res2 = investigator._guarded_create_connection(("example.com", 443), timeout=8.0, source_address=None)
+    finally:
+        investigator._deadline_state.deadline = None
+
+    assert res1 == "mock-sock" and res2 == "mock-sock"
+    assert calls[0][0] == ("93.184.216.34", 443) and 0 < calls[0][1][0] <= 4.0
+    assert calls[1][0] == ("93.184.216.34", 443) and 0 < calls[1][1][0] <= 4.0
+    assert "timeout" not in calls[0][2] and "timeout" not in calls[1][2]
+
+    # Private mode preserves pass-through for both positional and keyword timeout
+    calls.clear()
+    monkeypatch.setattr(config, "ALLOW_PRIVATE_HOSTS", True)
+    assert investigator._guarded_create_connection(("127.0.0.1", 8080), 5.0) == "mock-sock"
+    assert investigator._guarded_create_connection(("127.0.0.1", 8080), timeout=5.0) == "mock-sock"
+    assert calls[0] == (("127.0.0.1", 8080), (5.0,), {})
+    assert calls[1] == (("127.0.0.1", 8080), (5.0,), {})

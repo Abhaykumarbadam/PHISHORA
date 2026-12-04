@@ -1,27 +1,57 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Phishora AI{% endblock %}</title>
+  <title>{% block title %}PHISHORA AI — Scan. Detect. Stay Safe.{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 </head>
-<body>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="{{ url_for('index') }}">Phishora AI<small>phishing link checker</small></a>
-      <nav>
-        <a href="{{ url_for('index') }}" {% if request.endpoint in ('index','scan') %}aria-current="page"{% endif %}>Check a link</a>
-        <a href="{{ url_for('history') }}" {% if request.endpoint == 'history' %}aria-current="page"{% endif %}>History</a>
-        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>How it works</a>
+
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="{{ url_for('index') }}" data-panel-nav="0">
+        <img class="brand-mark" src="{{ url_for('static', filename='img/phishora-mark.svg') }}" alt="" width="28"
+          height="31">
+        <span class="brand-wordmark">PHISHORA <span class="brand-ai">AI</span></span>
+      </a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="{{ url_for('index') }}" data-panel-nav="0"
+          {% if request.endpoint in ('index', 'scan') %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('about') }}#about-project" data-panel-nav="2">About</a>
+        <a href="{{ url_for('about') }}" data-panel-nav="1"
+          {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>How It Works</a>
+        <a href="{{ url_for('history') }}" data-panel-nav="3"
+          {% if request.endpoint == 'history' %}aria-current="page"{% endif %}>History</a>
       </nav>
     </div>
   </header>
-  <main class="wrap">
+
+  <main class="{% block main_class %}wrap page-content{% endblock %}">
     {% block content %}{% endblock %}
   </main>
-  <footer class="wrap">Phishora AI v{{ version }}. Pages are inspected passively: nothing is submitted and no scripts are run.</footer>
+
+  <footer class="site-footer">
+    <div class="footer-rule" aria-hidden="true">
+      <span class="footer-emblem">
+        <img src="{{ url_for('static', filename='img/phishora-mark.svg') }}" alt="" width="18" height="20">
+      </span>
+    </div>
+    <p class="footer-caption">POWERED BY ADVANCED AI &bull; BUILT FOR A SAFER INTERNET</p>
+  </footer>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
+
 </html>

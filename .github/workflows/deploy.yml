@@ -1,0 +1,63 @@
+name: Deploy Phishora AI Static Frontend to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "frontend-dist/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate static frontend bundle
+        run: |
+          test -f frontend-dist/.nojekyll
+          test -f frontend-dist/index.html
+          test -f frontend-dist/about.html
+          test -f frontend-dist/history.html
+          test -f frontend-dist/static/js/apiConfig.js
+          test -f frontend-dist/static/js/main.js
+          test -f frontend-dist/static/style.css
+          test -f frontend-dist/static/css/dashboard.css
+          test -f frontend-dist/static/img/phishora-mark.svg
+          # Ensure no backend source, models, databases, or secrets leaked into artifact
+          if find frontend-dist -type f \( -name '*.py' -o -name '*.pyc' -o -name '*.sqlite3' -o -name '*.db' -o -name '*.json' -o -name '*.joblib' -o -name '.env*' -o -name '*.yml' -o -name '*.yaml' \) | grep -q .; then
+            echo "ERROR: Prohibited non-frontend file found inside frontend-dist/"
+            exit 1
+          fi
+          # Enforce subpath-safe relative references across generated HTML pages
+          if grep -rnE '(src|href|action)="/[^/]' frontend-dist/*.html; then
+            echo "ERROR: Root-absolute links break GitHub Pages project subpaths."
+            exit 1
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static frontend artifact only
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend-dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

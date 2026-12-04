@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+.venv*/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+*.env
+
+# Local SQLite databases, journal sidecars, backups, and runtime directories
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+2 Source Code/phishora_ai/var/
+2 Source Code/phishora_ai/backups/
+
+# Temporary runtime files and OS clutter
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

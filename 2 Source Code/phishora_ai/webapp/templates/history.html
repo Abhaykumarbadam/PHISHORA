@@ -1,27 +1,48 @@
 {% extends "base.html" %}
-{% block title %}History - Phishora AI{% endblock %}
+{% block title %}Scan History — PHISHORA AI{% endblock %}
 {% block content %}
-<h1>Checked links</h1>
-<p class="lede">{% if public %}The links you have checked in this browser.{% else %}The most recent 100 checks made on this computer.{% endif %}</p>
-<div class="stats">
-  <div><b>{{ stats.get('Safe', 0) }}</b>Safe</div>
-  <div><b>{{ stats.get('Suspicious', 0) }}</b>Suspicious</div>
-  <div><b>{{ stats.get('Phishing', 0) }}</b>Phishing</div>
-</div>
-{% if scans %}
-<table class="list">
-  <tr><th>When (UTC)</th><th>Link</th><th>Result</th><th>Risk</th><th>Page inspected</th></tr>
-  {% for s in scans %}
-  <tr>
-    <td>{{ s.created_at.replace('T', ' ')[:16] }}</td>
-    <td class="mono"><a href="{{ url_for('scan', scan_id=s.id) }}">{{ s.url[:70] }}{% if s.url|length > 70 %}…{% endif %}</a></td>
-    <td><span class="pill {{ s.verdict }}">{{ s.verdict }}</span></td>
-    <td>{{ '%.0f'|format(s.score) }}</td>
-    <td>{{ 'Yes' if s.stage2_run else 'No' }}</td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p class="empty">No links checked yet. <a href="{{ url_for('index') }}">Check your first link</a>.</p>
-{% endif %}
+<section class="standalone-section">
+  <div class="panel-heading-group">
+    <span class="section-eyebrow">Audit Log</span>
+    <h1 class="page-title">Scan History</h1>
+    <p class="lede">
+      {% if public %}Links recorded inside your isolated visitor session cookie via server-rendered scans.{% else %}Most recent scans stored in local SQLite history.{% endif %}
+    </p>
+  </div>
+
+  <div class="stats">
+    <div><b>{{ stats.get('Safe', 0) }}</b>Safe</div>
+    <div><b>{{ stats.get('Suspicious', 0) }}</b>Suspicious</div>
+    <div><b>{{ stats.get('Phishing', 0) }}</b>Phishing</div>
+  </div>
+
+  {% if scans %}
+  <div class="table-scroll">
+    <table class="list">
+      <thead>
+        <tr><th>When (UTC)</th><th>Target URL</th><th>Result</th><th>Risk</th><th>Stage 2</th></tr>
+      </thead>
+      <tbody>
+        {% for s in scans %}
+        <tr>
+          <td>{{ s.created_at.replace('T', ' ')[:16] }}</td>
+          <td class="mono"><a href="{{ url_for('scan', scan_id=s.id) }}">{{ s.url[:70] }}{% if s.url|length > 70 %}&hellip;{% endif %}</a></td>
+          <td><span class="pill {{ s.verdict }}">{{ s.verdict }}</span></td>
+          <td>{{ '%.0f'|format(s.score) }}</td>
+          <td>{{ 'Yes' if s.stage2_run else 'No' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    {% if public %}
+    No visitor-cookie scans recorded yet. Async API checks remain inside your active scanner tab until cleared; <a href="{{ url_for('index') }}">return to the scanner</a> to analyze a link.
+    {% else %}
+    No server-recorded scans yet. <a href="{{ url_for('index') }}">Return to the scanner</a> to analyze a URL.
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
 {% endblock %}

@@ -1,100 +1,568 @@
 {% extends "base.html" %}
-{% block title %}{% if result %}{{ result.verdict }} - {% endif %}Phishora AI{% endblock %}
+{% block title %}{% if result %}{{ result.verdict }} — {% endif %}PHISHORA AI{% endblock %}
+{% block body_class %}page-shell-locked{% endblock %}
+{% block main_class %}panels-viewport{% endblock %}
+
 {% block content %}
-<h1>Is this link safe to open?</h1>
-<p class="lede">Paste a link from an e-mail, SMS or chat. Phishora checks the address first and, when it looks risky, inspects the page without logging in or submitting anything.</p>
+<div id="panels-track" class="panels-track" data-active-panel="0">
 
-<form class="check" method="post" action="{{ url_for('index') }}">
-  <label for="url">Link to check</label>
-  <div class="row">
-    <input type="text" id="url" name="url" value="{{ raw }}" placeholder="https://example.com/login" autocomplete="off" spellcheck="false" required>
-    <button type="submit">Check link</button>
-  </div>
-  <div class="opts" role="radiogroup" aria-label="Page inspection">
-    <label><input type="radio" name="deep" value="auto" checked> Inspect the page only if the address looks risky</label>
-    <label><input type="radio" name="deep" value="always"> Always inspect the page</label>
-    <label><input type="radio" name="deep" value="never"> Address only</label>
-  </div>
-</form>
+  <!-- ==================== PANEL 1: HOME (HERO + SCANNER + LIVE RESULTS) ==================== -->
+  <section id="panel-home"
+           class="panel-slide panel-home{% if result or error %} is-workspace-active{% endif %}"
+           data-panel-index="0"
+           data-panel-slug="home"
+           aria-label="Home — Phishora AI Scanner">
 
-{% if error %}<div class="error" role="alert"><b>This link can't be checked.</b> {{ error }}</div>{% endif %}
-
-{% if result %}
-<section class="verdict v-{{ result.verdict }}" aria-live="polite">
-  <div class="head">
-    <div class="word">{{ result.verdict }}</div>
-    <div class="score"><b>{{ '%.0f'|format(result.score) }}</b><span> / 100 risk</span></div>
-    <div class="sub">
-      {% if result.verdict == 'Phishing' %}Do not open this link or enter any information on it.
-      {% elif result.verdict == 'Suspicious' %}Treat this link with caution and verify it through an official channel.
-      {% else %}No significant warning signs were found.{% endif %}
+    <!-- Subtle Cybersecurity Circuit-Board Side Traces -->
+    <div class="circuit-backdrop" aria-hidden="true">
+      <svg class="circuit-svg circuit-left" viewBox="0 0 280 420" fill="none">
+        <path d="M0 110 H72 L106 76 H178" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="178" cy="76" r="3.5" fill="#C700C7"/>
+        <path d="M0 164 H56 L92 198 H152" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="152" cy="198" r="3" fill="#EBC0EB"/>
+        <path d="M0 246 H86 L124 212 H204" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="204" cy="212" r="4" fill="#C700C7"/>
+        <path d="M0 304 H58 L88 334 H158" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="158" cy="334" r="3.2" fill="#EBC0EB"/>
+        <path d="M0 356 H98" stroke="#EBC0EB" stroke-width="1.2"/>
+        <circle cx="98" cy="356" r="2.8" fill="#EBC0EB"/>
+      </svg>
+      <svg class="circuit-svg circuit-right" viewBox="0 0 280 420" fill="none">
+        <path d="M280 110 H208 L174 76 H102" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="102" cy="76" r="3.5" fill="#C700C7"/>
+        <path d="M280 164 H224 L188 198 H128" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="128" cy="198" r="3" fill="#EBC0EB"/>
+        <path d="M280 246 H194 L156 212 H76" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="76" cy="212" r="4" fill="#C700C7"/>
+        <path d="M280 304 H222 L192 334 H122" stroke="#EBC0EB" stroke-width="1.4"/>
+        <circle cx="122" cy="334" r="3.2" fill="#EBC0EB"/>
+        <path d="M280 356 H182" stroke="#EBC0EB" stroke-width="1.2"/>
+        <circle cx="182" cy="356" r="2.8" fill="#EBC0EB"/>
+      </svg>
     </div>
-  </div>
-  <div class="scale" aria-hidden="true">
-    <div class="bar">
-      <i style="width:{{ safe_upper }}%;background:var(--safe)"></i>
-      <i style="width:{{ phish_lower - safe_upper }}%;background:var(--warn)"></i>
-      <i style="width:{{ 100 - phish_lower }}%;background:var(--bad)"></i>
+
+    <div class="panel-scroll home-scroll-box">
+      <div class="home-center-frame">
+
+        <header id="home-hero-stage"
+                class="hero-stage{% if not (result or error) %} intro-pending{% endif %}"
+                aria-labelledby="hero-title">
+
+          <div id="demo-mode-badge" class="demo-mode-badge hidden">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span>Developer Demonstration Mode · Mock Data Active (?demo=1)</span>
+          </div>
+
+          <!-- 1. Shield / Lock Emblem + Concentric Rings & Side Circuit Arms -->
+          <div id="hero-emblem-wrap" class="hero-emblem-wrap" aria-hidden="true">
+            <svg class="emblem-wing emblem-wing-left" viewBox="0 0 180 48" fill="none">
+              <path d="M180 24 H116 L96 10 H44" stroke="#EBC0EB" stroke-width="1.4"/>
+              <circle cx="44" cy="10" r="3" fill="#C700C7"/>
+              <path d="M180 32 H126 L104 40 H18" stroke="#EBC0EB" stroke-width="1.2"/>
+              <circle cx="18" cy="40" r="3" fill="#EBC0EB"/>
+            </svg>
+
+            <div class="emblem-medallion" id="emblem-medallion">
+              <svg class="emblem-rings" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="54" stroke="#EBC0EB" stroke-width="1" stroke-dasharray="38 14 22 18"/>
+                <circle cx="60" cy="60" r="44" stroke="#E9DCE9" stroke-width="1.2" stroke-dasharray="60 20"/>
+              </svg>
+              <img class="emblem-shield" src="{{ url_for('static', filename='img/phishora-mark.svg') }}" alt="" width="46" height="51">
+            </div>
+
+            <svg class="emblem-wing emblem-wing-right" viewBox="0 0 180 48" fill="none">
+              <path d="M0 24 H64 L84 10 H136" stroke="#EBC0EB" stroke-width="1.4"/>
+              <circle cx="136" cy="10" r="3" fill="#C700C7"/>
+              <path d="M0 32 H54 L76 40 H162" stroke="#EBC0EB" stroke-width="1.2"/>
+              <circle cx="162" cy="40" r="3" fill="#EBC0EB"/>
+            </svg>
+          </div>
+
+          <!-- 2. PHISHORA AI Title (letter-by-letter reveal) -->
+          <h1 id="hero-title" class="hero-title" data-title-text="PHISHORA AI">PHISHORA AI</h1>
+
+          <!-- 3. Tagline -->
+          <p id="hero-tagline" class="hero-tagline">Scan. Detect. Stay Safe.</p>
+
+          <!-- 4. URL Scanner -->
+          <div id="hero-scanner-wrap" class="scanner-wrap">
+            <form id="scanner-form" class="scanner-form" method="post" action="{{ url_for('index') }}" novalidate>
+              <label for="url" class="sr-only">Check link — Enter a URL to check for phishing</label>
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9"></ellipse>
+                  <path d="M3.6 9.2h16.8M3.6 14.8h16.8"></path>
+                </svg>
+                <input
+                  type="text"
+                  id="url"
+                  name="url"
+                  value="{{ raw }}"
+                  placeholder="Enter a URL to check for phishing..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="client-validation-error"
+                >
+                <button type="button" id="clear-url-btn" class="btn-clear hidden" aria-label="Clear search input" title="Clear input">&times;</button>
+                <button type="submit" id="scan-submit-btn" class="btn-primary">
+                  <svg class="btn-scan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5"></circle>
+                    <path d="M20 20l-3.8-3.8" stroke-linecap="round"></path>
+                  </svg>
+                  <span class="btn-scan-label">Scan URL</span>
+                </button>
+              </div>
+
+              <div class="scanner-controls">
+                <div class="opts" role="radiogroup" aria-label="Inspection depth">
+                  <label><input type="radio" name="deep" value="auto" checked> Auto (inspect risky URLs)</label>
+                  <label><input type="radio" name="deep" value="always"> Always inspect page</label>
+                  <label><input type="radio" name="deep" value="never"> Stage 1 URL only</label>
+                </div>
+              </div>
+
+              <!-- Shown only when explicitly enabled via ?demo=1 -->
+              <div id="demo-presets-bar" class="demo-presets hidden" aria-label="Developer Demonstration Scenarios">
+                <span class="demo-presets-label">Demo (?demo=1):</span>
+                <button type="button" class="chip-btn" data-demo-preset="safe">Safe URL</button>
+                <button type="button" class="chip-btn" data-demo-preset="suspicious">Suspicious</button>
+                <button type="button" class="chip-btn" data-demo-preset="phishing">Phishing URL</button>
+                <button type="button" class="chip-btn" data-demo-preset="stage2_failed">Stage 2 Failed</button>
+                <button type="button" class="chip-btn" data-demo-preset="timeout">Timeout</button>
+                <button type="button" class="chip-btn" data-demo-preset="api_error">API Error</button>
+              </div>
+            </form>
+
+            <div id="client-validation-error" class="error-banner hidden" role="alert"></div>
+            {% if error %}<div class="error-banner" role="alert"><strong>Unable to inspect link:</strong> {{ error }}</div>{% endif %}
+          </div>
+        </header>
+
+        <!-- Scan Progress, Alerts, & Results Workspace -->
+        <div class="home-workspace">
+          <section id="scan-progress-card" class="scan-progress-card hidden" aria-live="polite" aria-label="Scanning progress">
+            <div class="scan-progress-head">
+              <h2 class="scan-progress-title">Analyzing Target URL</h2>
+              <span id="scan-progress-badge" class="demo-mode-badge" style="margin:0">Live Passive Analysis</span>
+            </div>
+            <div id="scan-target-url" class="scan-target-url"></div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="scan-progress-fill" class="progress-fill"></div>
+            </div>
+            <ul id="scan-steps-list" class="scan-steps"></ul>
+            <div class="scan-progress-actions">
+              <button type="button" id="cancel-scan-btn" class="btn-secondary hidden">Cancel scan</button>
+            </div>
+          </section>
+
+          <section id="scan-state-alert" class="state-alert-card hidden" role="alert">
+            <h2 id="alert-title">Request Failed</h2>
+            <p id="alert-message"></p>
+            <button type="button" id="alert-retry-btn" class="btn-secondary">Scan another URL</button>
+          </section>
+
+          <section id="results-dashboard" class="dashboard-shell hidden" aria-live="polite" aria-label="Analysis Results Dashboard">
+            <div class="demo-toolbar">
+              <div id="dashboard-toolbar-info" class="demo-toolbar-info">Live Passive Analysis Result — Phishora AI Detection Pipeline</div>
+              <div class="demo-toolbar-actions">
+                <button type="button" id="scan-another-btn" class="btn-secondary">Scan another URL</button>
+              </div>
+            </div>
+
+            <article id="result-verdict-card" class="verdict-card v-Safe">
+              <div class="verdict-hero">
+                <div>
+                  <div class="verdict-kicker">Overall Classification</div>
+                  <div id="result-verdict-word" class="verdict-word">Safe</div>
+                </div>
+                <div class="score-metric">
+                  <b id="result-score-value">0</b>
+                  <span>/ 100 risk score</span>
+                </div>
+              </div>
+
+              <div class="risk-scale-wrap">
+                <div class="risk-scale" aria-hidden="true">
+                  <div class="risk-bar">
+                    <i style="width:{{ safe_upper }}%;background:var(--safe)"></i>
+                    <i style="width:{{ phish_lower - safe_upper }}%;background:var(--warn)"></i>
+                    <i style="width:{{ 100 - phish_lower }}%;background:var(--bad)"></i>
+                  </div>
+                  <div id="result-risk-marker" class="risk-marker" style="left:0%"></div>
+                  <div class="risk-ticks">
+                    <span>0 Safe</span>
+                    <span>{{ safe_upper|int }} Suspicious</span>
+                    <span>{{ phish_lower|int }} Phishing</span>
+                    <span>100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="recommendation-box">
+                <strong>Recommended Action</strong>
+                <p id="result-recommendation-text"></p>
+                <p id="result-recommendation-note" class="recommendation-disclaimer"></p>
+              </div>
+
+              <div class="dissect-box">
+                <p class="dissect-label">Destination Host Anatomy</p>
+                <div id="result-dissect-url" class="url-dissect-line"></div>
+                <div class="dissect-host-note">Target host domain: <code id="result-dissect-host"></code></div>
+                <div class="url-meta-grid">
+                  <div class="url-meta-row">
+                    <span class="url-meta-label">Submitted URL:</span>
+                    <span id="meta-submitted-url" class="url-meta-value"></span>
+                  </div>
+                  <div class="url-meta-row">
+                    <span class="url-meta-label">Normalized URL:</span>
+                    <span id="meta-normalized-url" class="url-meta-value"></span>
+                  </div>
+                  <div id="meta-final-row" class="url-meta-row hidden">
+                    <span class="url-meta-label">Final Destination:</span>
+                    <span id="meta-final-url" class="url-meta-value"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div id="live-notes-container"></div>
+
+            <div class="stages-grid">
+              <article class="stage-card">
+                <div class="stage-head">
+                  <h2>Stage 1 — URL Analysis</h2>
+                  <span id="result-stage1-status" class="status-badge status-completed">Completed</span>
+                </div>
+                <p id="result-stage1-summary" class="stage-summary"></p>
+                <ul id="result-stage1-indicators" class="indicator-list"></ul>
+              </article>
+
+              <article class="stage-card">
+                <div class="stage-head">
+                  <h2>Stage 2 — Webpage Inspection</h2>
+                  <span id="result-stage2-status" class="status-badge status-not-performed">Not performed</span>
+                </div>
+                <p id="result-stage2-summary" class="stage-summary"></p>
+                <ul id="result-stage2-indicators" class="indicator-list"></ul>
+              </article>
+            </div>
+
+            <article class="explain-card">
+              <div class="explain-head">
+                <h2>Explainability — Why This Risk Score Was Assigned</h2>
+                <span id="explain-badge" class="explain-badge">TreeSHAP &amp; Rule Explainability</span>
+              </div>
+              <ul id="result-explain-list" class="reasons-list"></ul>
+              <p id="result-explain-empty" class="empty-state hidden">No individual explanation drivers were returned for this scan.</p>
+            </article>
+
+            <article id="result-forms-card" class="surface-card hidden">
+              <h2 class="section-heading" style="margin-bottom:10px">Forms Observed on Page</h2>
+              <div class="table-scroll">
+                <table class="list">
+                  <thead>
+                    <tr><th>Form Action</th><th>Method</th><th>Password Field</th><th>Other Domain</th></tr>
+                  </thead>
+                  <tbody id="result-forms-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <details id="result-tech-details" class="tech-details hidden">
+              <summary>Technical Inspection Metrics &amp; URL Features</summary>
+              <div class="table-scroll" style="margin-top:12px">
+                <table class="kv">
+                  <tbody id="result-tech-tbody"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          {% if result %}
+          <section id="ssr-result-section" class="dashboard-shell" aria-live="polite" aria-label="Server Scan Result">
+            <article class="verdict-card v-{{ result.verdict }}">
+              <div class="verdict-hero">
+                <div>
+                  <div class="verdict-kicker">Overall Classification</div>
+                  <div class="verdict-word">{{ result.verdict }}</div>
+                </div>
+                <div class="score-metric">
+                  <b>{{ '%.0f'|format(result.score) }}</b>
+                  <span>/ 100 risk score</span>
+                </div>
+              </div>
+
+              <div class="risk-scale-wrap">
+                <div class="risk-scale" aria-hidden="true">
+                  <div class="risk-bar">
+                    <i style="width:{{ safe_upper }}%;background:var(--safe)"></i>
+                    <i style="width:{{ phish_lower - safe_upper }}%;background:var(--warn)"></i>
+                    <i style="width:{{ 100 - phish_lower }}%;background:var(--bad)"></i>
+                  </div>
+                  <div class="risk-marker" style="left:{{ result.score }}%"></div>
+                  <div class="risk-ticks">
+                    <span>0 Safe</span>
+                    <span>{{ safe_upper|int }} Suspicious</span>
+                    <span>{{ phish_lower|int }} Phishing</span>
+                    <span>100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="recommendation-box">
+                <strong>Recommended Action</strong>
+                <p>
+                  {% if result.verdict == 'Phishing' %}This website has a high phishing risk. Avoid entering personal or financial information.
+                  {% elif result.verdict == 'Suspicious' %}This website contains indicators that require further verification.
+                  {% else %}No significant phishing indicators were detected. Continue to exercise normal caution.{% endif %}
+                </p>
+              </div>
+
+              <div class="dissect-box">
+                <p class="dissect-label">Destination Host Anatomy</p>
+                <div class="url-dissect-line">{% for kind, text in parts %}<span class="seg-{{ kind }}">{{ text }}</span>{% endfor %}</div>
+                {% for kind, text in parts if kind == 'domain' %}
+                <div class="dissect-host-note">Target host domain: <code>{{ text }}</code></div>
+                {% endfor %}
+              </div>
+            </article>
+
+            {% for n in result.notes %}<div class="note-banner">{{ n }}</div>{% endfor %}
+
+            <div class="stages-grid">
+              <article class="stage-card">
+                <div class="stage-head">
+                  <h2>Stage 1 — URL Analysis</h2>
+                  <span class="status-badge status-completed">Completed</span>
+                </div>
+                <p class="stage-summary">{{ '%.1f'|format(result.p_url * 100) }}% phishing probability · {{ result.model_label or result.model }} · {{ result.stage1_ms }} ms</p>
+              </article>
+              <article class="stage-card">
+                <div class="stage-head">
+                  <h2>Stage 2 — Webpage Inspection</h2>
+                  {% if not result.stage2_run %}
+                  <span class="status-badge status-not-performed">Not performed</span>
+                  {% elif not result.stage2_fetched %}
+                  <span class="status-badge status-failed">Failed</span>
+                  {% elif result.p_page is none %}
+                  <span class="status-badge status-unavailable">Unavailable</span>
+                  {% else %}
+                  <span class="status-badge status-completed">Completed</span>
+                  {% endif %}
+                </div>
+                <p class="stage-summary">
+                  {% if not result.stage2_run %}Not triggered (below threshold or disabled).
+                  {% elif not result.stage2_fetched %}Target webpage could not be fetched.
+                  {% elif result.p_page is none %}Page content withheld from scoring.
+                  {% else %}{{ '%.1f'|format(result.p_page * 100) }}% phishing probability · {{ '%.0f'|format(result.page.elapsed_ms) }} ms{% endif %}
+                </p>
+              </article>
+            </div>
+
+            <article class="explain-card">
+              <div class="explain-head">
+                <h2>Why Phishora Reached This Result</h2>
+              </div>
+              <ul class="reasons-list">
+                {% for r in result.rule_reasons %}<li class="rule"><span>{{ r }}</span><span class="reason-src">page inspection rule</span></li>{% endfor %}
+                {% for r in result.url_reasons %}<li class="{{ 'up' if r.contribution > 0 else 'down' }}"><span>{{ r.text }}</span><span class="reason-src">url · {{ r.direction }} risk</span></li>{% endfor %}
+                {% for r in result.page_reasons %}<li class="{{ 'up' if r.contribution > 0 else 'down' }}"><span>{{ r.text }}</span><span class="reason-src">page · {{ r.direction }} risk</span></li>{% endfor %}
+              </ul>
+              {% if not result.rule_reasons and not result.url_reasons and not result.page_reasons %}<p class="empty-state">No individual factor stood out.</p>{% endif %}
+            </article>
+          </section>
+          {% endif %}
+        </div>
+
+      </div>
     </div>
-    <div class="marker" style="left:{{ result.score }}%"></div>
-    <div class="ticks"><span>0 Safe</span><span>{{ safe_upper|int }}</span><span>{{ phish_lower|int }}</span><span>Phishing 100</span></div>
-  </div>
-  <div class="dissect">
-    <p>Where this link really goes</p>
-    <div class="url">{% for kind, text in parts %}<span class="seg-{{ kind }}">{{ text }}</span>{% endfor %}</div>
-    {% for kind, text in parts if kind == 'domain' %}
-    <div class="real">The site that controls this page is <code>{{ text }}</code>.</div>
-    {% endfor %}
-  </div>
-</section>
+  </section>
 
-{% for n in result.notes %}<div class="note">{{ n }}</div>{% endfor %}
+  <!-- ==================== PANEL 2: HOW IT WORKS (HORIZONTAL PIPELINE) ==================== -->
+  <section id="panel-how-it-works"
+           class="panel-slide panel-info"
+           data-panel-index="1"
+           data-panel-slug="how-it-works"
+           aria-label="How It Works">
+    <div class="panel-scroll">
+      <div class="panel-container">
+        <div class="panel-heading-group">
+          <span class="section-eyebrow">Detection Architecture</span>
+          <h2 class="panel-title">Two-Stage Passive Inspection Pipeline</h2>
+          <p class="panel-lede">Every submitted link flows through explainable URL screening, SSRF-guarded page inspection, and deterministic score fusion.</p>
+        </div>
 
-<h2>Why Phishora reached this result</h2>
-<ul class="reasons">
-  {% for r in result.rule_reasons %}<li class="rule"><span class="src">page inspection</span>{{ r }}</li>{% endfor %}
-  {% for r in result.url_reasons %}
-  <li class="{{ 'up' if r.contribution > 0 else 'down' }}"><span class="src">address · {{ r.direction }} risk</span>{{ r.text }}</li>
-  {% endfor %}
-  {% for r in result.page_reasons %}
-  <li class="{{ 'up' if r.contribution > 0 else 'down' }}"><span class="src">page · {{ r.direction }} risk</span>{{ r.text }}</li>
-  {% endfor %}
-</ul>
-{% if not result.rule_reasons and not result.url_reasons and not result.page_reasons %}<p class="empty">No individual factor stood out.</p>{% endif %}
+        <div class="pipeline-diagram">
+          <article class="pipeline-step">
+            <div class="step-num">01</div>
+            <h3>Stage 1 — URL Analysis</h3>
+            <ul>
+              <li>Lexical &amp; structural extraction across 40 engineered URL features.</li>
+              <li>URL XGBoost classifier scores domain, brand tokens, TLD, and entropy in milliseconds.</li>
+              <li>Exact TreeSHAP values explain which URL traits raised or lowered risk.</li>
+            </ul>
+          </article>
 
-<h2>Details</h2>
-<table class="kv">
-  <tr><th>Checked address</th><td class="mono">{{ result.url }}</td></tr>
-  <tr><th>Address model (Stage 1)</th><td>{{ '%.1f'|format(result.p_url * 100) }}% likely phishing · {{ result.model_label or result.model }} · {{ result.stage1_ms }} ms</td></tr>
-  <tr><th>Page inspection (Stage 2)</th><td>
-    {% if not result.stage2_run %}Not needed
-    {% elif not result.stage2_fetched %}Page could not be fetched
-    {% elif result.p_page is none %}Page content not used (see note above)
-    {% else %}{{ '%.1f'|format(result.p_page * 100) }}% likely phishing · {{ '%.0f'|format(result.page.elapsed_ms) }} ms{% endif %}</td></tr>
-  <tr><th>Warning-rule points</th><td>{{ result.rule_points }}</td></tr>
-  <tr><th>Total time</th><td>{{ result.total_ms }} ms</td></tr>
-  {% if result.page and result.page.fetched %}
-  <tr><th>Final page address</th><td class="mono">{{ result.page.final_url }}</td></tr>
-  <tr><th>Page title</th><td>{{ result.page.title or '(none)' }}</td></tr>
-  <tr><th>Redirects followed</th><td>{{ result.page.redirect_chain|length - 1 }}</td></tr>
-  {% endif %}
-</table>
+          <div class="pipeline-connector" aria-hidden="true"><span class="connector-dot"></span></div>
 
-{% if result.page and result.page.forms %}
-<h2>Forms found on the page</h2>
-<table class="list">
-  <tr><th>Sends data to</th><th>Method</th><th>Password field</th><th>Other domain</th></tr>
-  {% for f in result.page.forms %}
-  <tr><td class="mono">{{ f.action }}</td><td>{{ f.method|upper }}</td><td>{{ 'Yes' if f.has_password else 'No' }}</td><td>{{ 'Yes' if f.external else 'No' }}</td></tr>
-  {% endfor %}
-</table>
-{% endif %}
+          <article class="pipeline-step">
+            <div class="step-num">02</div>
+            <h3>Stage 2 — Webpage Inspection</h3>
+            <ul>
+              <li>Triggered when Stage 1 likelihood reaches &ge; {{ '%.0f'|format(tau * 100) }}% or when Always Inspect is selected.</li>
+              <li>Passive HTTP retrieval under SSRF protections extracts 25 live DOM features.</li>
+              <li>Webpage XGBoost classifier and heuristic rules evaluate external credential forms &amp; spoofing.</li>
+            </ul>
+          </article>
 
-<details>
-  <summary>All address features</summary>
-  <table class="kv" style="margin-top:10px">
-    {% for k, v in result.url_features.items() %}<tr><th class="mono">{{ k }}</th><td>{{ '%.3g'|format(v) }}</td></tr>{% endfor %}
-  </table>
-</details>
-{% endif %}
+          <div class="pipeline-connector" aria-hidden="true"><span class="connector-dot"></span></div>
+
+          <article class="pipeline-step">
+            <div class="step-num">03</div>
+            <h3>Stage 3 — Risk Assessment</h3>
+            <ul>
+              <li>Weighted fusion combines {{ '%.0f'|format(alpha * 100) }}% URL + {{ '%.0f'|format((1 - alpha) * 100) }}% webpage probability with rule points.</li>
+              <li>Outputs calibrated 0–100 score alongside unified human-readable driver evidence.</li>
+              <li>Maps transparently to <strong>Safe</strong> (&lt; {{ safe_upper|int }}), <strong>Suspicious</strong> ({{ safe_upper|int }}–{{ phish_lower|int - 1 }}), or <strong>Phishing</strong> (&ge; {{ phish_lower|int }}).</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel-inline-footer">
+          <button type="button" class="btn-secondary" data-panel-nav="0">Back to Scanner</button>
+          <a href="{{ url_for('about') }}" class="text-link">Open full documentation view &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL 3: ABOUT PHISHORA ==================== -->
+  <section id="panel-about"
+           class="panel-slide panel-info"
+           data-panel-index="2"
+           data-panel-slug="about"
+           aria-label="About Phishora AI">
+    <div class="panel-scroll">
+      <div class="panel-container">
+        <div class="panel-heading-group">
+          <span class="section-eyebrow">About The Project</span>
+          <h2 class="panel-title">Transparent Phishing Intelligence Before You Click</h2>
+          <p class="panel-lede">Built to identify credential-harvesting and brand-impersonation sites with verifiable technical evidence rather than black-box labels.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-block">
+            <h3>What Phishora AI Does</h3>
+            <p>Phishora AI inspects suspicious web addresses and retrieved HTML documents in seconds, flagging deceptive domains, external password forms, hidden iframes, and mismatched titles.</p>
+            <h3 style="margin-top: 16px;">Why Phishing Detection Matters</h3>
+            <p>Modern credential theft combines legitimate-looking subdomains, abused TLDs, and lookalike login forms. Early pre-click screening helps prevent inadvertent credential exposure.</p>
+          </article>
+
+          <article class="about-block">
+            <h3>Two-Stage &amp; Explainable Design</h3>
+            <ul>
+              <li><strong>Fast Stage 1 Screening:</strong> Immediately evaluates link structure without contacting benign targets unnecessarily.</li>
+              <li><strong>Targeted Stage 2 Inspection:</strong> Safely fetches HTML passively via SSRF-hardened sockets—never running untrusted scripts or submitting credentials.</li>
+              <li><strong>TreeSHAP Attribution:</strong> Surfaces the exact URL and webpage indicators that drove every risk score.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel-inline-footer">
+          <button type="button" class="btn-secondary" data-panel-nav="0">Try a URL Scan</button>
+          <a href="{{ url_for('about') }}#about-project" class="text-link">View standalone About page &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL 4: HISTORY ==================== -->
+  <section id="panel-history"
+           class="panel-slide panel-info"
+           data-panel-index="3"
+           data-panel-slug="history"
+           aria-label="Scan History">
+    <div class="panel-scroll">
+      <div class="panel-container">
+        <div class="panel-heading-group panel-history-head">
+          <div>
+            <span class="section-eyebrow">Inspection Records</span>
+            <h2 class="panel-title">Recent &amp; Recorded Scans</h2>
+            <p class="panel-lede">
+              {% if public %}Current tab API checks appear below alongside your isolated visitor-cookie history.{% else %}Live session scans and server SQLite history records.{% endif %}
+            </p>
+          </div>
+          <div class="history-head-actions">
+            <a href="{{ url_for('history') }}" class="btn-secondary">Full History Page</a>
+            <button type="button" id="session-history-clear" class="btn-secondary hidden">Clear Tab List</button>
+          </div>
+        </div>
+
+        <!-- Session Tab Results -->
+        <div class="history-subsection">
+          <h3 class="sub-label">This Browser Session</h3>
+          <div id="session-history-empty" class="empty-state compact-empty">
+            No scans run in this browser tab yet. Submit any URL on Home to view real-time predictions here.
+          </div>
+          <div id="session-history-table-wrap" class="table-scroll compact-table hidden">
+            <table class="list">
+              <thead>
+                <tr><th>Time</th><th>Target URL</th><th>Classification</th><th>Score</th><th>Stage 2</th></tr>
+              </thead>
+              <tbody id="session-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Server-Persisted Scans -->
+        <div class="history-subsection">
+          <div class="history-server-head">
+            <h3 class="sub-label">Server SQLite History</h3>
+            <span class="stats-inline">
+              Safe <b>{{ stats.get('Safe', 0) }}</b> &middot;
+              Suspicious <b>{{ stats.get('Suspicious', 0) }}</b> &middot;
+              Phishing <b>{{ stats.get('Phishing', 0) }}</b>
+            </span>
+          </div>
+          {% if scans %}
+          <div class="table-scroll compact-table">
+            <table class="list">
+              <thead>
+                <tr><th>When (UTC)</th><th>Target URL</th><th>Result</th><th>Risk</th><th>Stage 2</th></tr>
+              </thead>
+              <tbody>
+                {% for s in scans[:8] %}
+                <tr>
+                  <td>{{ s.created_at.replace('T', ' ')[:16] }}</td>
+                  <td class="mono"><a href="{{ url_for('scan', scan_id=s.id) }}">{{ s.url[:62] }}{% if s.url|length > 62 %}&hellip;{% endif %}</a></td>
+                  <td><span class="pill {{ s.verdict }}">{{ s.verdict }}</span></td>
+                  <td>{{ '%.0f'|format(s.score) }}</td>
+                  <td>{{ 'Yes' if s.stage2_run else 'No' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="empty-state compact-empty">
+            {% if public %}Server history is isolated by visitor session cookie in public mode; browser-tab API results remain listed above.{% else %}No persisted scans in SQLite yet.{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Subtle Horizontal Panel Navigation Dots -->
+<div class="panel-dots-bar" aria-label="Section switcher">
+  <button type="button" id="panel-prev-btn" class="panel-arrow-btn" aria-label="Previous section" title="Previous section">&larr;</button>
+  <button type="button" class="panel-dot is-active" data-panel-nav="0" aria-label="Home"></button>
+  <button type="button" class="panel-dot" data-panel-nav="1" aria-label="How It Works"></button>
+  <button type="button" class="panel-dot" data-panel-nav="2" aria-label="About"></button>
+  <button type="button" class="panel-dot" data-panel-nav="3" aria-label="History"></button>
+  <button type="button" id="panel-next-btn" class="panel-arrow-btn" aria-label="Next section" title="Next section">&rarr;</button>
+</div>
 {% endblock %}

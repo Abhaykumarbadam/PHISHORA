@@ -40,6 +40,11 @@ RATE_LIMIT = int(os.environ.get("PHISHORA_RATE_LIMIT", "20"))   # analyses per I
 # Who may embed the site in a frame. Hugging Face Spaces shows apps inside an iframe on
 # huggingface.co, so set PHISHORA_FRAME_ANCESTORS=https://huggingface.co there.
 FRAME_ANCESTORS = os.environ.get("PHISHORA_FRAME_ANCESTORS", "'none'")
+CORS_ORIGINS: frozenset[str] = frozenset(
+    o.strip().rstrip("/")
+    for o in os.environ.get("PHISHORA_CORS_ORIGINS", "").split(",")
+    if o.strip() and o.strip() != "*"
+)
 if PUBLIC:
     app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SECURE=True,
                       SESSION_COOKIE_SAMESITE="Lax" if FRAME_ANCESTORS == "'none'" else "None")
@@ -96,10 +101,19 @@ def security_headers(resp):
     if FRAME_ANCESTORS == "'none'":
         resp.headers.setdefault("X-Frame-Options", "DENY")
     resp.headers.setdefault("Referrer-Policy", "no-referrer")
-    # 'unsafe-inline' is needed only for style attributes (risk-scale widths); no inline scripts exist
+    # Static modules only under 'self'; 'unsafe-inline' style-src covers risk-scale bar widths only
     resp.headers.setdefault("Content-Security-Policy",
-                            "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+                            "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; "
+                            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                             f"font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors {FRAME_ANCESTORS}")
+    if request.path in ("/api/analyze", "/health") and CORS_ORIGINS:
+        origin = (request.headers.get("Origin") or "").strip().rstrip("/")
+        if origin in CORS_ORIGINS:
+            resp.headers["Access-Control-Allow-Origin"] = origin
+            resp.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS" if request.path == "/health" else "POST, OPTIONS"
+            resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Accept"
+            resp.headers["Access-Control-Max-Age"] = "600"
+            resp.headers.add("Vary", "Origin")
     return resp
 
 
@@ -132,10 +146,28 @@ def url_parts(url: str) -> list[tuple[str, str]]:
     return parts
 
 
+def _history_context() -> tuple[list[dict], dict]:
+    """Return scan history and summary counts respecting public visitor isolation."""
+    if PUBLIC:
+        ids = set(session.get("mine", []))
+        scans = [s for s in db.recent(500) if s["id"] in ids]
+        stats: dict[str, int] = {}
+        for s in scans:
+            stats[s["verdict"]] = stats.get(s["verdict"], 0) + 1
+        return scans, stats
+    return db.recent(100), db.stats()
+
+
 @app.context_processor
 def inject_globals():
-    return {"version": __version__, "safe_upper": config.get("SAFE_UPPER"),
-            "phish_lower": config.get("PHISHING_LOWER"), "public": PUBLIC}
+    return {
+        "version": __version__,
+        "safe_upper": config.get("SAFE_UPPER"),
+        "phish_lower": config.get("PHISHING_LOWER"),
+        "tau": config.get("ESCALATION_THRESHOLD"),
+        "alpha": config.get("URL_WEIGHT"),
+        "public": PUBLIC,
+    }
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -145,7 +177,9 @@ def index():
         raw = request.form.get("url", "")
         deep = request.form.get("deep", "auto")
         if rate_limited():
+            scans, stats = _history_context()
             return render_template("index.html", result=None, raw=raw, parts=None,
+                                   scans=scans, stats=stats,
                                    error=f"Too many checks from your network. Wait a minute and try again (limit {RATE_LIMIT} per minute)."), 429
         result = analyzer().analyze(raw, deep=deep if deep in ("auto", "always", "never") else "auto")
         if not result["ok"]:
@@ -153,7 +187,9 @@ def index():
         else:
             result["id"] = db.save_scan(result)
             remember(result["id"])
+    scans, stats = _history_context()
     return render_template("index.html", result=result, error=error, raw=raw,
+                           scans=scans, stats=stats,
                            parts=url_parts(result["url"]) if result else None)
 
 
@@ -163,20 +199,16 @@ def scan(scan_id: int):
     if result is None:
         return redirect(url_for("history"))
     result["id"] = scan_id
+    scans, stats = _history_context()
     return render_template("index.html", result=result, error=None, raw=result["input"],
+                           scans=scans, stats=stats,
                            parts=url_parts(result["url"]))
 
 
 @app.route("/history")
 def history():
-    if PUBLIC:
-        ids = set(session.get("mine", []))
-        scans = [s for s in db.recent(500) if s["id"] in ids]
-        stats = {}
-        for s in scans:
-            stats[s["verdict"]] = stats.get(s["verdict"], 0) + 1
-        return render_template("history.html", scans=scans, stats=stats)
-    return render_template("history.html", scans=db.recent(100), stats=db.stats())
+    scans, stats = _history_context()
+    return render_template("history.html", scans=scans, stats=stats)
 
 
 @app.route("/about")
@@ -184,8 +216,10 @@ def about():
     return render_template("about.html", tau=config.get("ESCALATION_THRESHOLD"), alpha=config.get("URL_WEIGHT"))
 
 
-@app.post("/api/analyze")
+@app.route("/api/analyze", methods=["POST", "OPTIONS"])
 def api_analyze():
+    if request.method == "OPTIONS":
+        return ("", 204)
     if rate_limited():
         return jsonify({"ok": False, "error": f"Rate limit exceeded ({RATE_LIMIT} per minute)"}), 429
     if request.is_json:
@@ -222,8 +256,10 @@ def api_history():
     return jsonify(db.recent(limit))
 
 
-@app.get("/health")
+@app.route("/health", methods=["GET", "OPTIONS"])
 def health():
+    if request.method == "OPTIONS":
+        return ("", 204)
     return {"status": "ok", "version": __version__}
 
 

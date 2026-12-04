@@ -1,14 +1,28 @@
-# Render Blueprint: New > Blueprint > connect the GitHub repository that contains this file.
+# Render Blueprint when Render Root Directory is set to 2 Source Code/phishora_ai.
 services:
   - type: web
-    name: phishora-ai
+    name: phishora-ai-backend
     runtime: docker
-    plan: free
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    plan: standard # 1 CPU / 2 GB RAM (recommended over 512 MB for 2 Gunicorn XGBoost workers)
     healthCheckPath: /health
+    disk:
+      name: phishora-sqlite-data
+      mountPath: /app/var
+      sizeGB: 1
     envVars:
       - key: PHISHORA_PUBLIC
         value: "1"
       - key: PHISHORA_SECRET_KEY
         generateValue: true
+      - key: PHISHORA_DB
+        value: /app/var/phishora_history.sqlite3
       - key: PHISHORA_RATE_LIMIT
         value: "20"
+      - key: PHISHORA_TRUST_PROXY
+        value: "1"
+      - key: PHISHORA_PROXY_HOPS
+        value: "1"
+      - key: PHISHORA_CORS_ORIGINS
+        value: https://abhaykumarbadam.github.io

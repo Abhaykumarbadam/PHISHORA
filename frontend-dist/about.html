@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none';">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works — PHISHORA AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./static/style.css">
+  <link rel="stylesheet" href="./static/css/dashboard.css">
+</head>
+
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html" data-panel-nav="0">
+        <img class="brand-mark" src="./static/img/phishora-mark.svg" alt="" width="28"
+          height="31">
+        <span class="brand-wordmark">PHISHORA <span class="brand-ai">AI</span></span>
+      </a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="./index.html" data-panel-nav="0"
+          >Home</a>
+        <a href="./about.html#about-project" data-panel-nav="2">About</a>
+        <a href="./about.html" data-panel-nav="1"
+          aria-current="page">How It Works</a>
+        <a href="./history.html" data-panel-nav="3"
+          >History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page-content">
+
+<section class="standalone-section">
+  <div class="panel-heading-group">
+    <span class="section-eyebrow">Detection Architecture</span>
+    <h1 class="page-title">How Phishora AI Analyzes Suspicious Links</h1>
+    <p class="lede">Two detection stages and deterministic inspection rules fuse into one transparent 0–100 phishing risk score.</p>
+  </div>
+
+  <div class="pipeline-diagram">
+    <article class="pipeline-step">
+      <div class="step-num">01</div>
+      <h2>Stage 1 — URL Analysis</h2>
+      <ul>
+        <li>40 lexical &amp; structural features extracted instantaneously from the URL.</li>
+        <li>XGBoost URL model computes initial phishing likelihood without contacting the site.</li>
+        <li>Exact TreeSHAP values explain which URL traits raised or lowered risk.</li>
+      </ul>
+    </article>
+
+    <div class="pipeline-connector" aria-hidden="true"><span class="connector-dot"></span></div>
+
+    <article class="pipeline-step">
+      <div class="step-num">02</div>
+      <h2>Stage 2 — Webpage Inspection</h2>
+      <ul>
+        <li>Passive HTTP retrieval runs when URL risk &ge; 3% (or Always Inspect).</li>
+        <li>Extracts 25 DOM &amp; credential features under SSRF private-IP protections.</li>
+        <li>Webpage XGBoost classifier plus heuristic brand/form checks evaluate live content.</li>
+      </ul>
+    </article>
+
+    <div class="pipeline-connector" aria-hidden="true"><span class="connector-dot"></span></div>
+
+    <article class="pipeline-step">
+      <div class="step-num">03</div>
+      <h2>Stage 3 — Risk Assessment</h2>
+      <ul>
+        <li>Fuses 40% URL model + 60% webpage score with rule adjustments.</li>
+        <li>Produces calibrated 0–100 phishing risk score with transparent driver attribution.</li>
+        <li>Classifies into <strong>Safe</strong> (&lt; 35), <strong>Suspicious</strong> (35–64), or <strong>Phishing</strong> (&ge; 65).</li>
+      </ul>
+    </article>
+  </div>
+
+  <div id="about-project" class="about-grid" style="margin-top: 28px;">
+    <article class="about-block">
+      <h3>About Phishora AI</h3>
+      <p>Phishora AI is an explainable two-stage phishing website detection system built to help users evaluate suspicious links before clicking or entering credentials.</p>
+      <p>Rather than exposing the user to deceptive pages or returning opaque yes/no flags, every decision links directly to measurable URL and webpage signals.</p>
+    </article>
+    <article class="about-block">
+      <h3>Operating Boundaries &amp; Safety</h3>
+      <ul>
+        <li>Passive HTTP retrieval never executes untrusted client scripts or submits user credentials.</li>
+        <li>Private, loopback, link-local, and cloud metadata addresses are strictly blocked (SSRF guard).</li>
+        <li>A <strong>Safe</strong> score reduces ambiguity but never replaces independent caution on unknown links.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-rule" aria-hidden="true">
+      <span class="footer-emblem">
+        <img src="./static/img/phishora-mark.svg" alt="" width="18" height="20">
+      </span>
+    </div>
+    <p class="footer-caption">POWERED BY ADVANCED AI &bull; BUILT FOR A SAFER INTERNET</p>
+  </footer>
+
+  <script type="module" src="./static/js/main.js"></script>
+</body>
+
+</html>

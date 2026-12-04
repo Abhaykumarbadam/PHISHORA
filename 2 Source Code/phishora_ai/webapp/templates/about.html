@@ -1,24 +1,63 @@
 {% extends "base.html" %}
-{% block title %}How it works - Phishora AI{% endblock %}
+{% block title %}How It Works — PHISHORA AI{% endblock %}
 {% block content %}
-<div class="prose">
-<h1>How Phishora checks a link</h1>
-<p class="lede">Two stages of evidence are combined into one risk score from 0 to 100.</p>
+<section class="standalone-section">
+  <div class="panel-heading-group">
+    <span class="section-eyebrow">Detection Architecture</span>
+    <h1 class="page-title">How Phishora AI Analyzes Suspicious Links</h1>
+    <p class="lede">Two detection stages and deterministic inspection rules fuse into one transparent 0–100 phishing risk score.</p>
+  </div>
 
-<h2>Stage 1: the address</h2>
-<p>Forty lexical and structural features of the address are measured, such as its length, the number of sub-domains, phishing-style words, brand names used by a site that does not own them, raw IP addresses and abused domain endings. An XGBoost model trained on more than 200,000 labelled addresses estimates how likely the link is to be phishing. This takes a few milliseconds and never contacts the site.</p>
+  <div class="pipeline-diagram">
+    <article class="pipeline-step">
+      <div class="step-num">01</div>
+      <h2>Stage 1 — URL Analysis</h2>
+      <ul>
+        <li>40 lexical &amp; structural features extracted instantaneously from the URL.</li>
+        <li>XGBoost URL model computes initial phishing likelihood without contacting the site.</li>
+        <li>Exact TreeSHAP values explain which URL traits raised or lowered risk.</li>
+      </ul>
+    </article>
 
-<h2>Stage 2: the page</h2>
-<p>If the address model gives a phishing probability of at least {{ '%.0f'|format(tau * 100) }}%, Phishora downloads the page once, the way a browser would, but without running its scripts, logging in or submitting forms. It looks for password forms that send data to another domain, hidden frames, redirects, obfuscated scripts, brand impersonation in the title, and the overall structure of the page.</p>
+    <div class="pipeline-connector" aria-hidden="true"><span class="connector-dot"></span></div>
 
-<h2>Combining the evidence</h2>
-<p>The two probabilities are weighted ({{ '%.0f'|format(alpha * 100) }}% address, {{ '%.0f'|format((1 - alpha) * 100) }}% page) and points are added for strong warning rules. A score below {{ safe_upper|int }} is Safe, {{ phish_lower|int }} or more is Phishing, and anything in between is Suspicious. Every result lists the factors that moved the score most.</p>
+    <article class="pipeline-step">
+      <div class="step-num">02</div>
+      <h2>Stage 2 — Webpage Inspection</h2>
+      <ul>
+        <li>Passive HTTP retrieval runs when URL risk &ge; {{ '%.0f'|format(tau * 100) }}% (or Always Inspect).</li>
+        <li>Extracts 25 DOM &amp; credential features under SSRF private-IP protections.</li>
+        <li>Webpage XGBoost classifier plus heuristic brand/form checks evaluate live content.</li>
+      </ul>
+    </article>
 
-<h2>Limits</h2>
-<ul>
-  <li>A Safe result is not a guarantee. New phishing techniques appear daily.</li>
-  <li>Pages that need JavaScript to show their content may be judged on less evidence.</li>
-  <li>Private network addresses are never fetched, to protect the computer running Phishora.</li>
-</ul>
-</div>
+    <div class="pipeline-connector" aria-hidden="true"><span class="connector-dot"></span></div>
+
+    <article class="pipeline-step">
+      <div class="step-num">03</div>
+      <h2>Stage 3 — Risk Assessment</h2>
+      <ul>
+        <li>Fuses {{ '%.0f'|format(alpha * 100) }}% URL model + {{ '%.0f'|format((1 - alpha) * 100) }}% webpage score with rule adjustments.</li>
+        <li>Produces calibrated 0–100 phishing risk score with transparent driver attribution.</li>
+        <li>Classifies into <strong>Safe</strong> (&lt; {{ safe_upper|int }}), <strong>Suspicious</strong> ({{ safe_upper|int }}–{{ phish_lower|int - 1 }}), or <strong>Phishing</strong> (&ge; {{ phish_lower|int }}).</li>
+      </ul>
+    </article>
+  </div>
+
+  <div id="about-project" class="about-grid" style="margin-top: 28px;">
+    <article class="about-block">
+      <h3>About Phishora AI</h3>
+      <p>Phishora AI is an explainable two-stage phishing website detection system built to help users evaluate suspicious links before clicking or entering credentials.</p>
+      <p>Rather than exposing the user to deceptive pages or returning opaque yes/no flags, every decision links directly to measurable URL and webpage signals.</p>
+    </article>
+    <article class="about-block">
+      <h3>Operating Boundaries &amp; Safety</h3>
+      <ul>
+        <li>Passive HTTP retrieval never executes untrusted client scripts or submits user credentials.</li>
+        <li>Private, loopback, link-local, and cloud metadata addresses are strictly blocked (SSRF guard).</li>
+        <li>A <strong>Safe</strong> score reduces ambiguity but never replaces independent caution on unknown links.</li>
+      </ul>
+    </article>
+  </div>
+</section>
 {% endblock %}
