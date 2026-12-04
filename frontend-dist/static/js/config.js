@@ -10,8 +10,9 @@ export const PHISHORA_CONFIG = Object.freeze({
   DEMO_MODE: false,
   API_BASE_URL: PHISHORA_API_BASE_URL,
   API_ANALYZE_ENDPOINT: "/api/analyze",
-  // Passive Stage 2 cumulative deadline is 8.0s + SQLite 5.0s inside Gunicorn 30s timeout.
-  REQUEST_TIMEOUT_MS: 25000,
+  API_HEALTH_ENDPOINT: "/health",
+  // Allows Render Free (~50-60s cold wake) while keeping Gunicorn active scan timeout at 30s.
+  REQUEST_TIMEOUT_MS: 65000,
   MAX_URL_LENGTH: 4096,
   SAFE_UPPER: 35,
   PHISHING_LOWER: 65,
@@ -42,6 +43,12 @@ export function getAnalyzeEndpoint() {
   const rawBase = typeof PHISHORA_CONFIG.API_BASE_URL === "string" ? PHISHORA_CONFIG.API_BASE_URL.trim() : "";
   const cleanBase = rawBase.replace(/\/+$/, "");
   return `${cleanBase}${PHISHORA_CONFIG.API_ANALYZE_ENDPOINT}`;
+}
+
+export function getHealthEndpoint() {
+  const rawBase = typeof PHISHORA_CONFIG.API_BASE_URL === "string" ? PHISHORA_CONFIG.API_BASE_URL.trim() : "";
+  const cleanBase = rawBase.replace(/\/+$/, "");
+  return `${cleanBase}${PHISHORA_CONFIG.API_HEALTH_ENDPOINT}`;
 }
 
 export function isDemoModeEnabled() {

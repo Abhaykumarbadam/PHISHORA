@@ -21,4 +21,4 @@ USER phishora
 ENV PHISHORA_DB=/app/var/phishora_history.sqlite3
 
 EXPOSE 7860
-CMD ["/bin/sh", "-c", "exec gunicorn --chdir webapp app:app --bind 0.0.0.0:${PORT:-7860} --workers 2 --threads 4 --timeout 30 --access-logfile -"]
+CMD ["/bin/sh", "-c", "exec gunicorn --chdir webapp app:app --bind 0.0.0.0:${PORT:-7860} --workers ${WEB_CONCURRENCY:-1} --threads 4 --timeout 30 --access-logfile -"]

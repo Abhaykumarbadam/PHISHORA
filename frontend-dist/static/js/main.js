@@ -3,7 +3,7 @@
  * Connects horizontal sliding panels, initial title/lock/scanner choreography,
  * and live Flask POST /api/analyze integration (?demo=1 opt-in only).
  */
-import { isDemoModeEnabled } from "./config.js";
+import { getHealthEndpoint, isDemoModeEnabled } from "./config.js";
 import { analyzeUrlLive } from "./apiClient.js";
 import { mapApiAnalyzeResponse } from "./responseMapper.js";
 import { initHeroChoreography } from "./heroTitle.js";
@@ -284,9 +284,24 @@ function initScannerApp() {
   updateClearButtonVisibility();
 }
 
+function triggerSilentWarmup() {
+  if (isDemoModeEnabled() || typeof fetch !== "function") return;
+  try {
+    void fetch(getHealthEndpoint(), {
+      method: "GET",
+      mode: "cors",
+      cache: "no-store",
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Non-blocking warm-up ping; ignore errors silently.
+  }
+}
+
 function bootstrap() {
   initResponsiveNav();
   initScannerApp();
+  triggerSilentWarmup();
 }
 
 if (document.readyState === "loading") {
